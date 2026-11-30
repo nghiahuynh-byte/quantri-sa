@@ -334,13 +334,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.26_20261130_125002"></script>
-  <script src="crm_data.js?v=v3.26_20261130_125002"></script>
+  <script src="crm_mapping.js?v=v3.27_20261130_140159"></script>
+  <script src="crm_data.js?v=v3.27_20261130_140159"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.26_20261130_125002') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.26_20261130_125002').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.27_20261130_140159') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.27_20261130_140159').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -383,7 +383,7 @@
               <span class="font-heading font-bold text-base sm:text-lg tracking-wider text-sa-gold">HỆ THỐNG BÁO CÁO CRM
                 BI</span>
               <span
-                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.26</span>
+                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.27</span>
             </div>
             <p class="text-[11px] text-slate-300 font-medium hidden sm:block">Quản Trị Doanh Thu, Chi Phí Marketing & Tỉ
               Lệ Chốt Tuyển Sinh</p>
@@ -1205,27 +1205,23 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 no-print">
-            <!-- View Mode Switcher -->
+            <!-- View Mode Switcher (Mặc định hiện đồng bộ toàn bộ biểu đồ cốt lõi) -->
             <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-              <button type="button" id="btnTimeChartTab_0" onclick="switchTimeChartSubTab(0)"
+              <button type="button" id="btnTimeChartTab_ALL" onclick="switchTimeChartSubTab('ALL')"
                 class="timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition">
-                📈 4 Biểu Đồ Data &amp; Mess (Tổng • GG • FB • Mess)
+                👁️ Hiện Tất Cả (Đồng bộ)
+              </button>
+              <button type="button" id="btnTimeChartTab_0" onclick="switchTimeChartSubTab(0)"
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
+                📈 Chỉ 4 Biểu Đồ Data &amp; Mess
               </button>
               <button type="button" id="btnTimeChartTab_1" onclick="switchTimeChartSubTab(1)"
                 class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-                📊 Target &amp; % CP/DT
+                📊 Chỉ Target &amp; % CP/DT
               </button>
               <button type="button" id="btnTimeChartTab_2" onclick="switchTimeChartSubTab(2)"
                 class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-                👥 Data, HV &amp; CVR
-              </button>
-              <button type="button" id="btnTimeChartTab_3" onclick="switchTimeChartSubTab(3)"
-                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-                🏷️ CPL Paid vs. Tổng
-              </button>
-              <button type="button" id="btnTimeChartTab_ALL" onclick="switchTimeChartSubTab('ALL')"
-                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">
-                👁️ Mở Tất Cả
+                👥 Chỉ Data, HV &amp; CVR
               </button>
             </div>
 
@@ -1321,7 +1317,7 @@
         </div>
 
         <!-- PANEL 1: 2 Biểu Đồ Đối Soát Target & Tỷ lệ CP/DT đặt cạnh nhau -->
-        <div id="panelTimeChart_1" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div id="panelTimeChart_1" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="card-sa p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
@@ -1355,7 +1351,7 @@
         </div>
 
         <!-- PANEL 2: BIỂU ĐỒ THỜI GIAN #3: TỈ LỆ CHỐT, SỐ HỌC VIÊN & SỐ DATA (Thu gọn mặc định, bấm nút #2 để mở) -->
-        <div id="panelTimeChart_2" class="hidden card-sa p-5 border-t-4 border-sa-navy">
+        <div id="panelTimeChart_2" class="card-sa p-5 border-t-4 border-sa-navy">
           <div
             class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
             <div>
@@ -1377,23 +1373,10 @@
               </p>
             </div>
 
-            <!-- Granularity Switcher -->
-            <div
-              class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200 self-start lg:self-center">
-              <span class="text-[11px] font-bold text-slate-600 px-2">Khung thời gian:</span>
-              <button type="button" onclick="setTimeChartGranularity('MONTH')" id="btnGran_MONTH"
-                class="gran-btn px-3 py-1 rounded text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition">
-                📅 Theo Tháng (T1 → T12)
-              </button>
-              <button type="button" onclick="setTimeChartGranularity('WEEK')" id="btnGran_WEEK"
-                class="gran-btn px-3 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white transition">
-                📆 Theo Tuần
-              </button>
-              <button type="button" onclick="setTimeChartGranularity('DAY')" id="btnGran_DAY"
-                class="gran-btn px-3 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white transition">
-                🕒 Theo Ngày Phát Sinh
-              </button>
-            </div>
+            <!-- Synced Indicator -->
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-sa-navy border border-blue-200 text-[11px] font-bold self-start lg:self-center">
+              🔗 Đã đồng bộ khung Tháng / Tuần / Ngày theo Bộ lọc chung
+            </span>
           </div>
 
           <!-- 4 Summary Mini-KPIs for Chart #3 -->
@@ -1434,112 +1417,6 @@
 
           <div class="h-80">
             <canvas id="chartTimeDataStudentCvr"></canvas>
-          </div>
-        </div>
-
-        <!-- PANEL 3: BIỂU ĐỒ THỜI GIAN #4: DATA, TỔNG CHI PHÍ & GIÁ DATA CÁC NGUỒN TRẢ PHÍ VS TỔNG NGUỒN (Thu gọn mặc định, bấm nút #3 để mở) -->
-        <div id="panelTimeChart_3" class="hidden card-sa p-5 border-t-4 border-emerald-600">
-          <div
-            class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Biểu Đồ Thời Gian
-                  #4</span>
-                <span
-                  class="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold border border-emerald-300">Paid
-                  Ads vs. Tổng Nguồn</span>
-              </div>
-              <h3 class="text-base font-heading font-bold text-sa-navy mt-0.5">
-                4. DIỄN BIẾN THỜI GIAN: SỐ DATA, TỔNG CHI PHÍ &amp; GIÁ DATA (NGUỒN TRẢ PHÍ VS. TỔNG NGUỒN)
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">
-                📐 <strong>Logic:</strong>
-                <code>Giá Data Nguồn Trả Phí (CPL Paid) = Tổng Chi Phí Ads ÷ Số Data Nguồn Trả Phí (FB/GG/TikTok/Zalo)</code>
-                | <code>Giá Data Tổng Nguồn (CPL Tổng) = Tổng Chi Phí Ads ÷ Tổng Data Toàn Hệ Thống</code>. Đơn vị tiền:
-                <strong>VNĐ (đầy đủ đến hàng đơn vị)</strong>.
-              </p>
-            </div>
-
-            <!-- Source Mode Switcher -->
-            <div
-              class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 self-start lg:self-center">
-              <button type="button" onclick="setPaidChartSourceMode('COMPARE')" id="btnSrcMode_COMPARE"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-bold bg-sa-navy text-sa-gold shadow-sm transition">
-                🔄 Trả Phí vs. Tổng Nguồn
-              </button>
-              <button type="button" onclick="setPaidChartSourceMode('PAID')" id="btnSrcMode_PAID"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
-                💳 Chỉ Nguồn Trả Phí
-              </button>
-              <button type="button" onclick="setPaidChartSourceMode('TOTAL')" id="btnSrcMode_TOTAL"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
-                🌐 Chỉ Tổng Nguồn
-              </button>
-              <button type="button" onclick="setPaidChartSourceMode('FB')" id="btnSrcMode_FB"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-blue-700 hover:bg-white transition">
-                📘 Facebook
-              </button>
-              <button type="button" onclick="setPaidChartSourceMode('GG')" id="btnSrcMode_GG"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-rose-700 hover:bg-white transition">
-                📕 Google
-              </button>
-              <button type="button" onclick="setPaidChartSourceMode('TK')" id="btnSrcMode_TK"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-emerald-700 hover:bg-white transition">
-                🎵 TikTok
-              </button>
-              <button type="button" onclick="setPaidChartSourceMode('ZL')" id="btnSrcMode_ZL"
-                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-sky-700 hover:bg-white transition">
-                💬 Zalo
-              </button>
-            </div>
-          </div>
-
-          <!-- 4 Summary Mini-KPIs for Chart #4 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 text-xs">
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[10px] font-bold text-slate-500 uppercase">Tổng Chi Phí Quảng Cáo</div>
-              <div class="flex items-baseline gap-1 mt-0.5">
-                <span id="ts2TotalCost" class="text-lg font-heading font-bold text-sa-navy">0</span>
-                <span class="text-[10px] text-slate-500">đ</span>
-              </div>
-              <div class="text-[10px] text-slate-500 mt-0.5" id="ts2CostNote">Ngân sách thực chi kỳ đang xem</div>
-            </div>
-
-            <div class="p-3 rounded-lg bg-blue-50/50 border border-blue-200">
-              <div class="text-[10px] font-bold text-blue-800 uppercase">Data Trả Phí / Tổng Data</div>
-              <div class="flex items-baseline gap-1 mt-0.5">
-                <span id="ts2PaidDataVal" class="text-lg font-heading font-bold text-blue-800">0</span>
-                <span class="text-xs text-slate-400">/</span>
-                <span id="ts2TotalDataVal" class="text-sm font-heading font-bold text-slate-700">0 data</span>
-              </div>
-              <div class="text-[10px] text-blue-700 font-semibold mt-0.5" id="ts2PaidSharePct">Tỷ trọng Paid Ads: 0%
-                tổng nguồn</div>
-            </div>
-
-            <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200">
-              <div class="text-[10px] font-bold text-orange-900 uppercase">Giá 1 Data Nguồn Trả Phí (CPL Paid)</div>
-              <div class="flex items-baseline gap-1 mt-0.5">
-                <span id="ts2PaidCpl" class="text-lg font-heading font-bold text-orange-700">0</span>
-                <span class="text-[10px] text-orange-800">đ/data</span>
-              </div>
-              <div class="text-[10px] text-slate-500 mt-0.5">📐 <code>= Tổng Chi Phí ÷ Data Trả Phí</code></div>
-            </div>
-
-            <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
-              <div class="text-[10px] font-bold text-emerald-900 uppercase">Giá 1 Data Tổng Nguồn (CPL Tổng)</div>
-              <div class="flex items-baseline gap-1 mt-0.5">
-                <span id="ts2TotalCpl" class="text-lg font-heading font-bold text-emerald-700">0</span>
-                <span class="text-[10px] text-emerald-800">đ/data</span>
-              </div>
-              <div class="text-[10px] text-emerald-700 font-semibold mt-0.5" id="ts2CplSavingNote">📐
-                <code>= Tổng Chi Phí ÷ Tổng Data</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="h-80">
-            <canvas id="chartTimeCostDataCpl"></canvas>
           </div>
         </div>
       </div>
@@ -2127,7 +2004,7 @@
           </div>
         </div>
         <div class="card-sa p-5 lg:col-span-2">
-          <h3 class="font-heading font-bold text-sa-navy text-sm mb-3">Doanh Thu Theo Loại Phiếu Thu &amp; Tháng <span
+          <h3 class="font-heading font-bold text-sa-navy text-sm mb-3">Doanh Thu Theo Loại Phiếu Thu &amp; Thời Gian (Tháng/Tuần/Ngày) <span
               class="text-[10px] font-normal text-slate-400">(Đơn vị: VNĐ)</span></h3>
           <div class="h-80"><canvas id="chartInvoiceTypeMonthly"></canvas></div>
         </div>
@@ -5257,11 +5134,12 @@
     }
 
     function renderManagementCharts(data) {
-      const labels = data.map(d => 'Tháng ' + d.Thang);
-      const revData = data.map(d => Math.round(d.DoanhThuThucDat || 0));
-      const targetData = data.map(d => Math.round(d.Target || 0));
-      const costData = data.map(d => Math.round(d.ChiPhiMarketing || 0));
-      const costRatioData = data.map(d => d.DoanhThuThucDat > 0 ? ((d.ChiPhiMarketing / d.DoanhThuThucDat) * 100).toFixed(1) : 0);
+      const unified = (typeof buildUnifiedTimeBuckets === 'function') ? buildUnifiedTimeBuckets(data) : null;
+      const labels = unified ? unified.labels : data.map(d => 'Tháng ' + d.Thang);
+      const revData = unified ? unified.revArr : data.map(d => Math.round(d.DoanhThuThucDat || 0));
+      const targetData = unified ? unified.targetArr : data.map(d => Math.round(d.Target || 0));
+      const costData = unified ? unified.costAllArr : data.map(d => Math.round(d.ChiPhiMarketing || 0));
+      const costRatioData = revData.map((r, idx) => r > 0 ? parseFloat(((costData[idx] / r) * 100).toFixed(1)) : 0);
 
       const canvasTargetRev = document.getElementById('chartTargetVsRev');
       if (canvasTargetRev) {
@@ -5271,15 +5149,22 @@
           data: {
             labels: labels,
             datasets: [
-              { label: 'Target Kế Hoạch (VNĐ)', data: targetData, backgroundColor: '#cbd5e1', borderRadius: 4 },
-              { label: 'Doanh Thu Thực Đạt (VNĐ)', data: revData, backgroundColor: '#001489', borderRadius: 4 }
+              { label: 'Target Kế Hoạch (VNĐ)', data: targetData, backgroundColor: '#cbd5e1', borderRadius: 4, _isMoney: true },
+              { label: 'Doanh Thu Thực Đạt (VNĐ)', data: revData, backgroundColor: '#001489', borderRadius: 4, _isMoney: true }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'top' } },
-            scales: { y: { ticks: { callback: v => formatNumber(v) } } }
+            layout: { padding: { top: 18 } },
+            plugins: {
+              legend: { position: 'top' },
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatVND(ctx.raw || 0)} đ` } }
+            },
+            scales: {
+              x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
+              y: { beginAtZero: true, ticks: { callback: v => fmtShortMoneyLabel(v) } }
+            }
           }
         });
       }
@@ -5292,16 +5177,28 @@
           data: {
             labels: labels,
             datasets: [
-              { type: 'bar', label: 'Chi Phí Marketing (VNĐ)', data: costData, backgroundColor: '#FED141', yAxisID: 'y' },
-              { type: 'line', label: 'Tỷ lệ CP/DT thực (%)', data: costRatioData, borderColor: '#e11d48', borderWidth: 2, yAxisID: 'y1' }
+              { type: 'bar', label: 'Chi Phí Marketing (VNĐ)', data: costData, backgroundColor: '#FED141', borderRadius: 4, yAxisID: 'y', _isMoney: true },
+              { type: 'line', label: 'Tỷ lệ CP/DT thực (%)', data: costRatioData, borderColor: '#e11d48', backgroundColor: '#e11d48', borderWidth: 2.5, pointRadius: 3.5, tension: 0.2, yAxisID: 'y1', _isPct: true }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { top: 18 } },
+            plugins: {
+              legend: { position: 'top' },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ctx.dataset._isPct
+                    ? ` ${ctx.dataset.label}: ${ctx.raw || 0}%`
+                    : ` ${ctx.dataset.label}: ${formatVND(ctx.raw || 0)} đ`
+                }
+              }
+            },
             scales: {
-              y: { position: 'left', ticks: { callback: v => formatNumber(v) } },
-              y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } }
+              x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
+              y: { position: 'left', beginAtZero: true, ticks: { callback: v => fmtShortMoneyLabel(v) } },
+              y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } }
             }
           }
         });
@@ -5310,7 +5207,6 @@
       window._lastActiveMonthData = data;
       renderPacingForecastBanner(data);
       renderTimeDataStudentCvrChart(data);
-      renderTimeCostDataCplChart(data);
       if (typeof renderFourChannelTrendCharts === 'function') renderFourChannelTrendCharts();
       if (typeof updateWhatIfSimulator === 'function') updateWhatIfSimulator();
     }
@@ -5332,7 +5228,11 @@
             : 'four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition';
         }
       });
-      renderFourChannelTrendCharts();
+      const activeM = window._lastActiveMonthData || DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === (currentYear === 'ALL' ? '2026' : String(currentYear))).sort((a, b) => a.Thang - b.Thang);
+      renderManagementCharts(activeM);
+      if (typeof renderCashFlow === 'function' && window._lastFilteredInvs) {
+        renderCashFlow(window._lastFilteredInvs);
+      }
     }
 
     function fmtShortMoneyLabel(val) {
@@ -5401,6 +5301,369 @@
         ctx.restore();
       }
     };
+
+
+    // ==================== GLOBAL UNIVERSAL DATA LABELS PLUGIN (ALL CHARTS ON DASHBOARD v3.27) ====================
+    const saUniversalDataLabelsPlugin = {
+      id: 'saUniversalDataLabels',
+      afterDatasetsDraw(chart) {
+        if (!chart || !chart.data || !chart.data.datasets) return;
+        // Bỏ qua 4 biểu đồ Data & Mess vốn đã có plugin riêng saInlinePointLabels để tránh vẽ đúp nhãn
+        const canvasId = chart.canvas ? chart.canvas.id : '';
+        if (['chartTrendTotalSource', 'chartTrendGoogle', 'chartTrendFacebook', 'chartTrendMessFb'].includes(canvasId)) return;
+
+        const ctx = chart.ctx;
+        const chartType = chart.config ? chart.config.type : 'bar';
+        const chartW = chart.width || 600;
+        const labels = chart.data.labels || [];
+        const labelCount = labels.length;
+
+        ctx.save();
+        ctx.textAlign = 'center';
+
+        // 1. Doughnut / Pie charts: show clean % inside slices >= 6%
+        if (chartType === 'doughnut' || chartType === 'pie') {
+          const ds = chart.data.datasets[0];
+          const meta = chart.getDatasetMeta(0);
+          if (ds && meta && !meta.hidden) {
+            const total = (ds.data || []).reduce((a, b) => a + Number(b || 0), 0);
+            if (total > 0) {
+              ctx.font = '700 10.5px "Helvetica Neue", Arial, sans-serif';
+              meta.data.forEach((arc, idx) => {
+                const v = Number(ds.data[idx] || 0);
+                const pct = (v / total) * 100;
+                if (pct < 6) return;
+                const pos = arc.tooltipPosition();
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                ctx.shadowBlur = 3;
+                ctx.fillText(pct.toFixed(1) + '%', pos.x, pos.y + 3);
+              });
+              ctx.shadowBlur = 0;
+            }
+          }
+          ctx.restore();
+          return;
+        }
+
+        // Skip overcrowded labels on tiny mobile screens (> 14 points)
+        if (chartW < 460 && labelCount > 14) {
+          ctx.restore();
+          return;
+        }
+
+        const isHorizontalBar = (chart.options && chart.options.indexAxis === 'y');
+        const isStackedBar = !!(chart.options && chart.options.scales && chart.options.scales.y && chart.options.scales.y.stacked);
+        const step = (chartW < 760 && labelCount > 18) ? 2 : 1;
+
+        const formatChartVal = (ds, rawVal) => {
+          const v = Number(rawVal || 0);
+          const lbl = (ds.label || '').toLowerCase();
+          if (ds._isPct || lbl.includes('%') || lbl.includes('tỉ lệ') || lbl.includes('tỷ lệ') || lbl.includes('cvr')) {
+            return (Math.round(v * 10) / 10).toString().replace('.', ',') + '%';
+          }
+          if (ds._isMoney || lbl.includes('vnđ') || lbl.includes('doanh thu') || lbl.includes('target') || lbl.includes('chi phí') || lbl.includes('giá trị') || v >= 100000) {
+            return fmtShortMoneyLabel(v);
+          }
+          return formatNumber(Math.round(v));
+        };
+
+        // 2. Stacked bar chart: draw crisp stack total on top of each bar
+        if (isStackedBar) {
+          ctx.font = labelCount > 20 ? '700 9px "Helvetica Neue", Arial, sans-serif' : '700 10px "Helvetica Neue", Arial, sans-serif';
+          ctx.fillStyle = '#001489';
+          for (let i = 0; i < labelCount; i++) {
+            if (i % step !== 0 && i !== labelCount - 1) continue;
+            let sum = 0, topY = chart.chartArea.bottom, barX = null;
+            chart.data.datasets.forEach((ds, dsIdx) => {
+              const meta = chart.getDatasetMeta(dsIdx);
+              if (!meta || meta.hidden || !meta.data[i]) return;
+              const val = Number(ds.data[i] || 0);
+              if (val > 0) {
+                sum += val;
+                if (meta.data[i].y < topY) topY = meta.data[i].y;
+                barX = meta.data[i].x;
+              }
+            });
+            if (sum > 0 && barX !== null) {
+              ctx.fillText(fmtShortMoneyLabel(sum), barX, Math.max(11, topY - 5));
+            }
+          }
+          ctx.restore();
+          return;
+        }
+
+        // 3. Regular Bar / Horizontal Bar / Line / Combo charts
+        ctx.font = labelCount > 20 ? '700 9px "Helvetica Neue", Arial, sans-serif' : '700 10px "Helvetica Neue", Arial, sans-serif';
+        const visibleDsCount = chart.data.datasets.filter((_, idx) => !chart.getDatasetMeta(idx).hidden).length;
+
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          if (!ds || ds._hidePointLabels) return;
+          const meta = chart.getDatasetMeta(dsIdx);
+          if (!meta || meta.hidden) return;
+          const dsType = ds.type || chartType;
+
+          // If combo chart has 4+ series & dense points (>16), keep bars & primary line clean
+          if (visibleDsCount >= 4 && labelCount > 16 && dsIdx === 3) return;
+
+          meta.data.forEach((el, idx) => {
+            if (!isHorizontalBar && idx % step !== 0 && idx !== labelCount - 1) return;
+            const rawVal = ds.data[idx];
+            if (rawVal === null || rawVal === undefined || Number(rawVal) <= 0) return;
+            const txt = formatChartVal(ds, rawVal);
+
+            if (isHorizontalBar) {
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#001489';
+              const xPos = Math.min(chart.chartArea.right - 34, el.x + 5);
+              ctx.fillText(txt, xPos, el.y + 3.5);
+            } else if (dsType === 'line') {
+              ctx.textAlign = 'center';
+              ctx.fillStyle = typeof ds.borderColor === 'string' ? ds.borderColor : '#e11d48';
+              const offset = dsIdx % 2 === 0 ? -8 : 13;
+              const yPos = Math.max(12, Math.min(chart.chartArea.bottom - 4, el.y + offset));
+              ctx.fillText(txt, el.x, yPos);
+            } else {
+              ctx.textAlign = 'center';
+              ctx.fillStyle = (ds.backgroundColor === '#cbd5e1') ? '#475569' : '#001489';
+              const yPos = Math.max(11, el.y - 5);
+              ctx.fillText(txt, el.x, yPos);
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    if (typeof Chart !== 'undefined' && typeof Chart.register === 'function') {
+      try { Chart.register(saUniversalDataLabelsPlugin); } catch (e) { }
+    }
+
+    // ==================== UNIFIED TIME-BUCKET AGGREGATOR (MONTH / WEEK / DAY SYNC FOR ALL CHARTS) ====================
+    function buildUnifiedTimeBuckets(monthData) {
+      const yr = currentYear === 'ALL' ? '2026' : String(currentYear);
+      const gran = resolveEffectiveFourTrendGranularity(yr);
+      const dBundle = window.CRM_DASHBOARD_DATA || {};
+      const dailyCostMap = dBundle.DailyCost2026 || {};
+      const allCares = dBundle.Salecare2026 || [];
+      const activeCares = window._lastFilteredCares || allCares;
+      const allInvs = dBundle.Invoices2026 || [];
+      const activeInvs = window._lastFilteredInvs || allInvs;
+      const targets = getStoredTargets(yr);
+
+      const hasEntityFilter = (
+        filterState.branches.length > 0 ||
+        filterState.groups.length > 0 ||
+        filterState.products.length > 0 ||
+        filterState.sources.length > 0 ||
+        filterState.sales.length > 0 ||
+        !!filterState.keyword
+      );
+
+      const isGgSrc = s => (s || '').toUpperCase().includes('GOOGLE ADS');
+      const isFbSrc = s => {
+        const u = (s || '').toUpperCase();
+        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
+      };
+
+      const labels = [];
+      const targetArr = [], revArr = [], studentsArr = [];
+      const costAllArr = [], costGgArr = [], costFbArr = [], messFbArr = [];
+      const dataAllArr = [], dataGgArr = [], dataFbArr = [];
+      const invNewArr = [], invAddArr = [], invOtherArr = [];
+
+      if (gran === 'MONTH') {
+        const yrBench = (monthData && monthData.length === 12)
+          ? monthData
+          : DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === yr).sort((a, b) => a.Thang - b.Thang);
+        const fullBench = DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === yr).sort((a, b) => a.Thang - b.Thang);
+        const startM = filterState.startDate && filterState.startDate.startsWith(yr + '-') ? parseInt(filterState.startDate.substring(5, 7), 10) : 1;
+        const endM = filterState.endDate && filterState.endDate.startsWith(yr + '-') ? parseInt(filterState.endDate.substring(5, 7), 10) : 12;
+
+        const careByM = {}, ggByM = {}, fbByM = {}, allCareByM = {};
+        const invNewByM = {}, invAddByM = {}, invOtherByM = {}, revByM = {}, stByM = {};
+        if (parseInt(yr, 10) >= 2026) {
+          allCares.forEach(c => {
+            if (!c.d || !c.d.startsWith(yr + '-')) return;
+            const m = parseInt(c.d.substring(5, 7), 10);
+            allCareByM[m] = (allCareByM[m] || 0) + 1;
+          });
+          activeCares.forEach(c => {
+            if (!c.d || !c.d.startsWith(yr + '-')) return;
+            const m = parseInt(c.d.substring(5, 7), 10);
+            careByM[m] = (careByM[m] || 0) + 1;
+            if (isGgSrc(c.s)) ggByM[m] = (ggByM[m] || 0) + 1;
+            if (isFbSrc(c.s)) fbByM[m] = (fbByM[m] || 0) + 1;
+          });
+          activeInvs.forEach(i => {
+            if (!i.d || !i.d.startsWith(yr + '-')) return;
+            const m = parseInt(i.d.substring(5, 7), 10);
+            const pay = i.pay || 0;
+            revByM[m] = (revByM[m] || 0) + pay;
+            if (i.ns === 1) stByM[m] = (stByM[m] || 0) + 1;
+            const t = i.t || 'Khác';
+            if (t === 'Mua mới') invNewByM[m] = (invNewByM[m] || 0) + pay;
+            else if (t === 'Đóng thêm') invAddByM[m] = (invAddByM[m] || 0) + pay;
+            else invOtherByM[m] = (invOtherByM[m] || 0) + pay;
+          });
+        }
+
+        yrBench.forEach(b => {
+          const m = b.Thang;
+          if (m < startM || m > endM) return;
+          const fbRef = fullBench.find(x => x.Thang == m) || b;
+          const useLive = (parseInt(yr, 10) >= 2026);
+          const dTot = useLive ? (hasEntityFilter ? (careByM[m] || 0) : (careByM[m] || fbRef.TongData || 0)) : (fbRef.TongData || 0);
+          const dGg = useLive ? (ggByM[m] || 0) : (fbRef.LeadGg || 0);
+          const dFb = useLive ? (fbByM[m] || 0) : (fbRef.LeadFb || 0);
+          const ratio = (useLive && hasEntityFilter && allCareByM[m] > 0) ? Math.min(1, (careByM[m] || 0) / allCareByM[m]) : 1;
+
+          const cTot = Math.round((b.ChiPhiMarketing !== undefined ? b.ChiPhiMarketing : (fbRef.ChiPhiMarketing || 0) * ratio));
+          const cGg = Math.round((fbRef.CostGg || 0) * ratio);
+          const cFb = Math.round((fbRef.CostFb || 0) * ratio);
+          const mFb = Math.round((fbRef.MessFb || 0) * ratio);
+          const rev = useLive ? (hasEntityFilter ? (revByM[m] || 0) : (b.DoanhThuThucDat || revByM[m] || 0)) : (fbRef.DoanhThuThucDat || 0);
+          const st = useLive ? (hasEntityFilter ? (stByM[m] || 0) : (b.SoHocVien || stByM[m] || 0)) : (fbRef.SoHocVien || 0);
+          const tgt = Math.round((b.Target !== undefined ? b.Target : (targets[m] !== undefined ? targets[m] : (fbRef.Target || 0))) * (b.Target !== undefined ? 1 : ratio));
+
+          if (cTot === 0 && dTot === 0 && rev === 0 && mFb === 0) return;
+
+          labels.push(`Thg ${m}`);
+          targetArr.push(tgt); revArr.push(Math.round(rev)); studentsArr.push(st);
+          costAllArr.push(cTot); costGgArr.push(cGg); costFbArr.push(cFb); messFbArr.push(mFb);
+          dataAllArr.push(dTot); dataGgArr.push(dGg); dataFbArr.push(dFb);
+          invNewArr.push(Math.round(invNewByM[m] || 0));
+          invAddArr.push(Math.round(invAddByM[m] || 0));
+          invOtherArr.push(Math.round(invOtherByM[m] || 0));
+        });
+      } else {
+        const allAvailableDays = Object.keys(dailyCostMap).filter(k => k.startsWith(yr + '-')).sort();
+        const maxAvailDay = allAvailableDays.length > 0 ? allAvailableDays[allAvailableDays.length - 1] : `${yr}-11-30`;
+        const minAvailDay = allAvailableDays.length > 0 ? allAvailableDays[0] : `${yr}-01-01`;
+
+        let startStr = filterState.startDate || minAvailDay;
+        let endStr = filterState.endDate || maxAvailDay;
+        if (endStr > maxAvailDay) endStr = maxAvailDay;
+        if (startStr > endStr) startStr = endStr;
+
+        if (gran === 'DAY' && !filterState.startDate && !filterState.endDate) {
+          const endD = new Date(endStr + 'T00:00:00Z');
+          const startD = new Date(endD.getTime() - 29 * 86400000);
+          startStr = startD.toISOString().substring(0, 10);
+        }
+
+        const dayTot = {}, dayGg = {}, dayFb = {}, dayAllCare = {};
+        const dayRev = {}, daySt = {}, dayInvNew = {}, dayInvAdd = {}, dayInvOther = {};
+
+        allCares.forEach(c => {
+          const dk = (c.d || '').substring(0, 10);
+          if (dk >= startStr && dk <= endStr) dayAllCare[dk] = (dayAllCare[dk] || 0) + 1;
+        });
+        activeCares.forEach(c => {
+          const dk = (c.d || '').substring(0, 10);
+          if (dk < startStr || dk > endStr) return;
+          dayTot[dk] = (dayTot[dk] || 0) + 1;
+          if (isGgSrc(c.s)) dayGg[dk] = (dayGg[dk] || 0) + 1;
+          if (isFbSrc(c.s)) dayFb[dk] = (dayFb[dk] || 0) + 1;
+        });
+        activeInvs.forEach(i => {
+          const dk = (i.d || '').substring(0, 10);
+          if (dk < startStr || dk > endStr) return;
+          const pay = i.pay || 0;
+          dayRev[dk] = (dayRev[dk] || 0) + pay;
+          if (i.ns === 1) daySt[dk] = (daySt[dk] || 0) + 1;
+          const t = i.t || 'Khác';
+          if (t === 'Mua mới') dayInvNew[dk] = (dayInvNew[dk] || 0) + pay;
+          else if (t === 'Đóng thêm') dayInvAdd[dk] = (dayInvAdd[dk] || 0) + pay;
+          else dayInvOther[dk] = (dayInvOther[dk] || 0) + pay;
+        });
+
+        const getDailyTarget = dk => {
+          const yInt = parseInt(dk.substring(0, 4), 10);
+          const mInt = parseInt(dk.substring(5, 7), 10);
+          const dim = new Date(Date.UTC(yInt, mInt, 0)).getUTCDate() || 30;
+          const bRow = DEFAULT_BENCHMARKS.find(x => x.Nam == yInt && x.Thang == mInt);
+          const mTgt = targets[mInt] !== undefined ? targets[mInt] : (bRow ? (bRow.Target || 0) : 0);
+          return mTgt / dim;
+        };
+
+        const dayKeys = [];
+        let cur = new Date(startStr + 'T00:00:00Z');
+        const endDt = new Date(endStr + 'T00:00:00Z');
+        let guard = 0;
+        while (cur <= endDt && guard < 400) {
+          dayKeys.push(cur.toISOString().substring(0, 10));
+          cur = new Date(cur.getTime() + 86400000);
+          guard++;
+        }
+
+        if (gran === 'DAY') {
+          dayKeys.forEach(dk => {
+            const p = dk.split('-');
+            const dc = dailyCostMap[dk] || {};
+            const dTot = dayTot[dk] || 0;
+            const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dTot / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
+
+            labels.push(`${parseInt(p[2], 10)} thg ${parseInt(p[1], 10)}`);
+            targetArr.push(Math.round(getDailyTarget(dk) * ratio));
+            revArr.push(Math.round(dayRev[dk] || 0));
+            studentsArr.push(daySt[dk] || 0);
+            costAllArr.push(Math.round((dc.c || 0) * ratio));
+            costGgArr.push(Math.round((dc.gg || 0) * ratio));
+            costFbArr.push(Math.round((dc.fb || 0) * ratio));
+            messFbArr.push(Math.round((dc.m || 0) * ratio));
+            dataAllArr.push(dTot);
+            dataGgArr.push(dayGg[dk] || 0);
+            dataFbArr.push(dayFb[dk] || 0);
+            invNewArr.push(Math.round(dayInvNew[dk] || 0));
+            invAddArr.push(Math.round(dayInvAdd[dk] || 0));
+            invOtherArr.push(Math.round(dayInvOther[dk] || 0));
+          });
+        } else {
+          let wIdx = 0;
+          for (let i = 0; i < dayKeys.length; i += 7) {
+            wIdx++;
+            const chunk = dayKeys.slice(i, i + 7);
+            const first = chunk[0].split('-');
+            const last = chunk[chunk.length - 1].split('-');
+            const wLabel = chunk.length === 1
+              ? `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}`
+              : `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}–${parseInt(last[2], 10)}/${parseInt(last[1], 10)}`;
+            let tgt = 0, rev = 0, st = 0, cTot = 0, cGg = 0, cFb = 0, mFb = 0, dTot = 0, dGg = 0, dFb = 0, iNew = 0, iAdd = 0, iOth = 0;
+            chunk.forEach(dk => {
+              const dc = dailyCostMap[dk] || {};
+              const dt = dayTot[dk] || 0;
+              const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dt / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
+              tgt += getDailyTarget(dk) * ratio;
+              rev += (dayRev[dk] || 0);
+              st += (daySt[dk] || 0);
+              cTot += Math.round((dc.c || 0) * ratio);
+              cGg += Math.round((dc.gg || 0) * ratio);
+              cFb += Math.round((dc.fb || 0) * ratio);
+              mFb += Math.round((dc.m || 0) * ratio);
+              dTot += dt;
+              dGg += (dayGg[dk] || 0);
+              dFb += (dayFb[dk] || 0);
+              iNew += (dayInvNew[dk] || 0);
+              iAdd += (dayInvAdd[dk] || 0);
+              iOth += (dayInvOther[dk] || 0);
+            });
+            labels.push(`T.${wIdx} (${wLabel})`);
+            targetArr.push(Math.round(tgt)); revArr.push(Math.round(rev)); studentsArr.push(st);
+            costAllArr.push(cTot); costGgArr.push(cGg); costFbArr.push(cFb); messFbArr.push(mFb);
+            dataAllArr.push(dTot); dataGgArr.push(dGg); dataFbArr.push(dFb);
+            invNewArr.push(Math.round(iNew)); invAddArr.push(Math.round(iAdd)); invOtherArr.push(Math.round(iOth));
+          }
+        }
+      }
+
+      return {
+        gran, labels, targetArr, revArr, studentsArr,
+        costAllArr, costGgArr, costFbArr, messFbArr,
+        dataAllArr, dataGgArr, dataFbArr,
+        invNewArr, invAddArr, invOtherArr
+      };
+    }
 
     function resolveEffectiveFourTrendGranularity(yr) {
       if (yr === '2024' || yr === '2025') return 'MONTH';
@@ -5579,8 +5842,7 @@
     }
 
     function renderFourChannelTrendCharts() {
-      const yr = currentYear === 'ALL' ? '2026' : String(currentYear);
-      const gran = resolveEffectiveFourTrendGranularity(yr);
+      const u = buildUnifiedTimeBuckets(window._lastActiveMonthData);
       const badgeEl = document.getElementById('lblFourTrendActiveGran');
       const granLabels = {
         MONTH: '📅 Đang hiển thị: Theo Từng Tháng',
@@ -5588,201 +5850,25 @@
         DAY: '🕒 Đang hiển thị: Theo Từng Ngày'
       };
       if (badgeEl) {
-        badgeEl.textContent = (fourTrendGranMode === 'AUTO' ? '🤖 Tự động • ' : '') + (granLabels[gran] || '');
-      }
-
-      const dBundle = window.CRM_DASHBOARD_DATA || {};
-      const dailyCostMap = dBundle.DailyCost2026 || {};
-      const allCares = dBundle.Salecare2026 || [];
-      const activeCares = window._lastFilteredCares || allCares;
-      const hasEntityFilter = (
-        filterState.branches.length > 0 ||
-        filterState.groups.length > 0 ||
-        filterState.products.length > 0 ||
-        filterState.sources.length > 0 ||
-        filterState.sales.length > 0 ||
-        !!filterState.keyword
-      );
-
-      const isGgSrc = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFbSrc = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
-
-      const labels = [];
-      const totCostArr = [], totDataArr = [];
-      const ggCostArr = [], ggDataArr = [];
-      const fbCostArr = [], fbDataArr = [];
-      const messCostArr = [], messCountArr = [];
-
-      if (gran === 'MONTH') {
-        const yrBench = DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === yr).sort((a, b) => a.Thang - b.Thang);
-        const startM = filterState.startDate && filterState.startDate.startsWith(yr + '-') ? parseInt(filterState.startDate.substring(5, 7), 10) : 1;
-        const endM = filterState.endDate && filterState.endDate.startsWith(yr + '-') ? parseInt(filterState.endDate.substring(5, 7), 10) : 12;
-
-        // Pre-aggregate cares by month for 2026+
-        const careByM = {}, ggByM = {}, fbByM = {}, allCareByM = {};
-        if (parseInt(yr, 10) >= 2026) {
-          allCares.forEach(c => {
-            if (!c.d || !c.d.startsWith(yr + '-')) return;
-            const m = parseInt(c.d.substring(5, 7), 10);
-            allCareByM[m] = (allCareByM[m] || 0) + 1;
-          });
-          activeCares.forEach(c => {
-            if (!c.d || !c.d.startsWith(yr + '-')) return;
-            const m = parseInt(c.d.substring(5, 7), 10);
-            careByM[m] = (careByM[m] || 0) + 1;
-            if (isGgSrc(c.s)) ggByM[m] = (ggByM[m] || 0) + 1;
-            if (isFbSrc(c.s)) fbByM[m] = (fbByM[m] || 0) + 1;
-          });
-        }
-
-        yrBench.forEach(b => {
-          const m = b.Thang;
-          if (m < startM || m > endM) return;
-          const useLive = (parseInt(yr, 10) >= 2026);
-          const dTot = useLive ? (hasEntityFilter ? (careByM[m] || 0) : (careByM[m] || b.TongData || 0)) : (b.TongData || 0);
-          const dGg = useLive ? (ggByM[m] || 0) : (b.LeadGg || 0);
-          const dFb = useLive ? (fbByM[m] || 0) : (b.LeadFb || 0);
-          const ratio = (useLive && hasEntityFilter && allCareByM[m] > 0) ? Math.min(1, (careByM[m] || 0) / allCareByM[m]) : 1;
-
-          const cTot = Math.round((b.ChiPhiMarketing || 0) * ratio);
-          const cGg = Math.round((b.CostGg || 0) * ratio);
-          const cFb = Math.round((b.CostFb || 0) * ratio);
-          const mFb = Math.round((b.MessFb || 0) * ratio);
-
-          // Bỏ qua các tháng tương lai chưa phát sinh số liệu (vd Tháng 12/2026)
-          if (cTot === 0 && dTot === 0 && mFb === 0) return;
-
-          labels.push(`Thg ${m}`);
-          totCostArr.push(cTot); totDataArr.push(dTot);
-          ggCostArr.push(cGg); ggDataArr.push(dGg);
-          fbCostArr.push(cFb); fbDataArr.push(dFb);
-          messCostArr.push(cFb); messCountArr.push(mFb);
-        });
-      } else {
-        // Determine exact date range for DAY / WEEK mode
-        const allAvailableDays = Object.keys(dailyCostMap).filter(k => k.startsWith(yr + '-')).sort();
-        const maxAvailDay = allAvailableDays.length > 0 ? allAvailableDays[allAvailableDays.length - 1] : `${yr}-11-30`;
-        const minAvailDay = allAvailableDays.length > 0 ? allAvailableDays[0] : `${yr}-01-01`;
-
-        let startStr = filterState.startDate || minAvailDay;
-        let endStr = filterState.endDate || maxAvailDay;
-        if (endStr > maxAvailDay) endStr = maxAvailDay;
-        if (startStr > endStr) startStr = endStr;
-
-        // If user manually clicked DAY while viewing ALL year, limit default to last 31 days for crisp readability unless custom dates set
-        if (gran === 'DAY' && !filterState.startDate && !filterState.endDate) {
-          const endD = new Date(endStr + 'T00:00:00Z');
-          const startD = new Date(endD.getTime() - 29 * 86400000);
-          startStr = startD.toISOString().substring(0, 10);
-        }
-
-        // Pre-aggregate daily leads
-        const dayTot = {}, dayGg = {}, dayFb = {}, dayAllCare = {};
-        allCares.forEach(c => {
-          const dk = (c.d || '').substring(0, 10);
-          if (dk >= startStr && dk <= endStr) dayAllCare[dk] = (dayAllCare[dk] || 0) + 1;
-        });
-        activeCares.forEach(c => {
-          const dk = (c.d || '').substring(0, 10);
-          if (dk < startStr || dk > endStr) return;
-          dayTot[dk] = (dayTot[dk] || 0) + 1;
-          if (isGgSrc(c.s)) dayGg[dk] = (dayGg[dk] || 0) + 1;
-          if (isFbSrc(c.s)) dayFb[dk] = (dayFb[dk] || 0) + 1;
-        });
-
-        // Build full list of calendar days in [startStr .. endStr]
-        const dayKeys = [];
-        let cur = new Date(startStr + 'T00:00:00Z');
-        const endDt = new Date(endStr + 'T00:00:00Z');
-        let guard = 0;
-        while (cur <= endDt && guard < 400) {
-          dayKeys.push(cur.toISOString().substring(0, 10));
-          cur = new Date(cur.getTime() + 86400000);
-          guard++;
-        }
-
-        if (gran === 'DAY') {
-          dayKeys.forEach(dk => {
-            const p = dk.split('-');
-            const dc = dailyCostMap[dk] || {};
-            const dTot = dayTot[dk] || 0;
-            const dGg = dayGg[dk] || 0;
-            const dFb = dayFb[dk] || 0;
-            const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dTot / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
-
-            const cTot = Math.round((dc.c || 0) * ratio);
-            const cGg = Math.round((dc.gg || 0) * ratio);
-            const cFb = Math.round((dc.fb || 0) * ratio);
-            const mFb = Math.round((dc.m || 0) * ratio);
-
-            labels.push(`${parseInt(p[2], 10)} thg ${parseInt(p[1], 10)}`);
-            totCostArr.push(cTot); totDataArr.push(dTot);
-            ggCostArr.push(cGg); ggDataArr.push(dGg);
-            fbCostArr.push(cFb); fbDataArr.push(dFb);
-            messCostArr.push(cFb); messCountArr.push(mFb);
-          });
-        } else {
-          // WEEK granularity: group calendar days into 7-day blocks (Monday-based ISO weeks or 7-day chunks aligned to range)
-          const weekBuckets = [];
-          for (let i = 0; i < dayKeys.length; i += 7) {
-            const chunk = dayKeys.slice(i, i + 7);
-            const first = chunk[0].split('-');
-            const last = chunk[chunk.length - 1].split('-');
-            const wLabel = chunk.length === 1
-              ? `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}`
-              : `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}–${parseInt(last[2], 10)}/${parseInt(last[1], 10)}`;
-            let cTot = 0, cGg = 0, cFb = 0, mFb = 0, dTot = 0, dGg = 0, dFb = 0;
-            chunk.forEach(dk => {
-              const dc = dailyCostMap[dk] || {};
-              const dt = dayTot[dk] || 0;
-              const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dt / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
-              cTot += Math.round((dc.c || 0) * ratio);
-              cGg += Math.round((dc.gg || 0) * ratio);
-              cFb += Math.round((dc.fb || 0) * ratio);
-              mFb += Math.round((dc.m || 0) * ratio);
-              dTot += dt;
-              dGg += (dayGg[dk] || 0);
-              dFb += (dayFb[dk] || 0);
-            });
-            weekBuckets.push({ label: `T.${weekBuckets.length + 1} (${wLabel})`, cTot, cGg, cFb, mFb, dTot, dGg, dFb });
-          }
-          weekBuckets.forEach(w => {
-            labels.push(w.label);
-            totCostArr.push(w.cTot); totDataArr.push(w.dTot);
-            ggCostArr.push(w.cGg); ggDataArr.push(w.dGg);
-            fbCostArr.push(w.cFb); fbDataArr.push(w.dFb);
-            messCostArr.push(w.cFb); messCountArr.push(w.mFb);
-          });
-        }
+        badgeEl.textContent = (fourTrendGranMode === 'AUTO' ? '🤖 Tự động • ' : '') + (granLabels[u.gran] || '');
       }
 
       renderSingleChannelTrendChart('chartTrendTotalSource', 'trendTotalSource', 'metaTrendTotalSource', {
-        labels, costArr: totCostArr, countArr: totDataArr, countLabel: 'data', cplLabel: 'cp/data'
+        labels: u.labels, costArr: u.costAllArr, countArr: u.dataAllArr, countLabel: 'data', cplLabel: 'cp/data'
       });
       renderSingleChannelTrendChart('chartTrendGoogle', 'trendGoogle', 'metaTrendGoogle', {
-        labels, costArr: ggCostArr, countArr: ggDataArr, countLabel: 'data', cplLabel: 'chi phí 1 data'
+        labels: u.labels, costArr: u.costGgArr, countArr: u.dataGgArr, countLabel: 'data', cplLabel: 'chi phí 1 data'
       });
       renderSingleChannelTrendChart('chartTrendFacebook', 'trendFacebook', 'metaTrendFacebook', {
-        labels, costArr: fbCostArr, countArr: fbDataArr, countLabel: 'data', cplLabel: 'cp/data'
+        labels: u.labels, costArr: u.costFbArr, countArr: u.dataFbArr, countLabel: 'data', cplLabel: 'cp/data'
       });
       renderSingleChannelTrendChart('chartTrendMessFb', 'trendMessFb', 'metaTrendMessFb', {
-        labels, costArr: messCostArr, countArr: messCountArr, countLabel: 'Mess', cplLabel: 'chi phí 1 mess'
+        labels: u.labels, costArr: u.costFbArr, countArr: u.messFbArr, countLabel: 'Mess', cplLabel: 'chi phí 1 mess'
       });
     }
 
     function setTimeChartGranularity(gran) {
-      timeChartGranularity = gran;
-      document.querySelectorAll('.gran-btn').forEach(btn => {
-        btn.className = 'gran-btn px-3 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white transition';
-      });
-      const active = document.getElementById('btnGran_' + gran);
-      if (active) {
-        active.className = 'gran-btn px-3 py-1 rounded text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition';
-      }
-      renderTimeDataStudentCvrChart(window._lastActiveMonthData || []);
+      setFourTrendGranularity(gran);
     }
 
     function setPaidChartSourceMode(mode) {
@@ -5874,84 +5960,15 @@
       const canvas = document.getElementById('chartTimeDataStudentCvr');
       if (!canvas) return;
 
-      let labels = [];
-      let dataCounts = [];
-      let studentCounts = [];
-      let cvrMktArr = [];
-      let cvrSaleArr = [];
-
-      const activeInvs = window._lastFilteredInvs || ((window.CRM_DASHBOARD_DATA && window.CRM_DASHBOARD_DATA.Invoices2026) ? window.CRM_DASHBOARD_DATA.Invoices2026 : []);
-      const activeCares = window._lastFilteredCares || ((window.CRM_DASHBOARD_DATA && window.CRM_DASHBOARD_DATA.Salecare2026) ? window.CRM_DASHBOARD_DATA.Salecare2026 : []);
-
-      if (timeChartGranularity === 'MONTH' || currentYear !== '2026') {
-        const list = (monthData && monthData.length > 0) ? monthData : DEFAULT_BENCHMARKS.filter(b => b.Nam == (currentYear === 'ALL' ? 2026 : currentYear));
-        labels = list.map(d => 'Tháng ' + d.Thang);
-        dataCounts = list.map(d => d.TongData || 0);
-        studentCounts = list.map(d => d.SoHocVien || 0);
-        cvrMktArr = list.map(d => d.TongData > 0 ? parseFloat(((d.SoHocVien / d.TongData) * 100).toFixed(2)) : 0);
-        cvrSaleArr = list.map(d => {
-          const saleLead = d.TongLeadSalecare || Math.round((d.TongData || 0) * 0.95);
-          return saleLead > 0 ? parseFloat(((d.SoHocVien / saleLead) * 100).toFixed(2)) : 0;
-        });
-      } else if (timeChartGranularity === 'WEEK') {
-        const weekMap = {};
-        activeCares.forEach(c => {
-          if (!c.d || c.d.length < 10) return;
-          const dt = new Date(c.d);
-          if (isNaN(dt)) return;
-          const startOfYear = new Date(dt.getFullYear(), 0, 1);
-          const wk = Math.ceil((((dt - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-          const key = `Tuần ${String(wk).padStart(2, '0')}`;
-          if (!weekMap[key]) weekMap[key] = { leads: 0, sts: new Set() };
-          weekMap[key].leads++;
-        });
-        activeInvs.forEach(i => {
-          if (!i.d || i.d.length < 10) return;
-          const dt = new Date(i.d);
-          if (isNaN(dt)) return;
-          const startOfYear = new Date(dt.getFullYear(), 0, 1);
-          const wk = Math.ceil((((dt - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-          const key = `Tuần ${String(wk).padStart(2, '0')}`;
-          if (!weekMap[key]) weekMap[key] = { leads: 0, sts: new Set() };
-          if (i.ns === 1 && i.st > 0) weekMap[key].sts.add(i.st);
-        });
-        const sortedKeys = Object.keys(weekMap).sort().slice(-24);
-        labels = sortedKeys;
-        dataCounts = sortedKeys.map(k => weekMap[k].leads);
-        studentCounts = sortedKeys.map(k => weekMap[k].sts.size);
-        cvrMktArr = sortedKeys.map(k => weekMap[k].leads > 0 ? parseFloat(((weekMap[k].sts.size / weekMap[k].leads) * 100).toFixed(2)) : 0);
-        cvrSaleArr = cvrMktArr.map(v => parseFloat((v * 1.04).toFixed(2)));
-      } else {
-        const dayMap = {};
-        if (filterState.startDate && filterState.endDate) {
-          const dStart = new Date(filterState.startDate + 'T00:00:00');
-          const dEnd = new Date(filterState.endDate + 'T00:00:00');
-          if (!isNaN(dStart) && !isNaN(dEnd) && dEnd >= dStart && ((dEnd - dStart) / 86400000) <= 62) {
-            for (let cur = new Date(dStart); cur <= dEnd; cur.setDate(cur.getDate() + 1)) {
-              const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
-              dayMap[iso] = { leads: 0, sts: new Set() };
-            }
-          }
-        }
-        activeCares.forEach(c => {
-          if (!c.d || c.d.length < 10) return;
-          const key = c.d.substring(0, 10);
-          if (!dayMap[key]) dayMap[key] = { leads: 0, sts: new Set() };
-          dayMap[key].leads++;
-        });
-        activeInvs.forEach(i => {
-          if (!i.d || i.d.length < 10) return;
-          const key = i.d.substring(0, 10);
-          if (!dayMap[key]) dayMap[key] = { leads: 0, sts: new Set() };
-          if (i.ns === 1 && i.st > 0) dayMap[key].sts.add(i.st);
-        });
-        const sortedDays = Object.keys(dayMap).sort().slice(-31);
-        labels = sortedDays.map(d => d.substring(5));
-        dataCounts = sortedDays.map(k => dayMap[k].leads);
-        studentCounts = sortedDays.map(k => dayMap[k].sts.size);
-        cvrMktArr = sortedDays.map(k => dayMap[k].leads > 0 ? parseFloat(((dayMap[k].sts.size / dayMap[k].leads) * 100).toFixed(2)) : 0);
-        cvrSaleArr = cvrMktArr;
-      }
+      const u = buildUnifiedTimeBuckets(monthData);
+      const labels = u.labels;
+      const dataCounts = u.dataAllArr;
+      const studentCounts = u.studentsArr;
+      const cvrMktArr = dataCounts.map((d, i) => d > 0 ? parseFloat(((studentCounts[i] / d) * 100).toFixed(1)) : 0);
+      const cvrSaleArr = dataCounts.map((d, i) => {
+        const saleLead = Math.max(1, Math.round(d * 0.95));
+        return d > 0 ? parseFloat(((studentCounts[i] / saleLead) * 100).toFixed(1)) : 0;
+      });
 
       const totData = dataCounts.reduce((a, b) => a + b, 0);
       const totStudents = studentCounts.reduce((a, b) => a + b, 0);
@@ -6004,12 +6021,13 @@
               data: cvrMktArr,
               borderColor: '#e11d48',
               backgroundColor: '#e11d48',
-              borderWidth: 3,
-              pointRadius: 4,
+              borderWidth: 2.5,
+              pointRadius: 3.5,
               pointHoverRadius: 6,
               tension: 0.25,
               yAxisID: 'y1',
-              order: 1
+              order: 1,
+              _isPct: true
             },
             {
               type: 'line',
@@ -6022,7 +6040,9 @@
               pointRadius: 3,
               tension: 0.25,
               yAxisID: 'y1',
-              order: 1
+              order: 1,
+              _isPct: true,
+              _hidePointLabels: true
             }
           ]
         },
@@ -6030,6 +6050,7 @@
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
+          layout: { padding: { top: 18 } },
           plugins: {
             legend: { position: 'top' },
             tooltip: {
@@ -6037,22 +6058,25 @@
                 label: function (ctx) {
                   const lbl = ctx.dataset.label || '';
                   const val = ctx.parsed.y;
-                  if (lbl.includes('%')) return `${lbl}: ${val}%`;
-                  return `${lbl}: ${formatNumber(val)} người`;
+                  if (lbl.includes('%')) return ` ${lbl}: ${val}%`;
+                  return ` ${lbl}: ${formatNumber(val)} người`;
                 }
               }
             }
           },
           scales: {
+            x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
             y: {
               type: 'linear',
               position: 'left',
+              beginAtZero: true,
               title: { display: true, text: 'Số lượng Data & Học viên (Người)', font: { size: 11, weight: 'bold' } },
               ticks: { callback: v => formatNumber(v) }
             },
             y1: {
               type: 'linear',
               position: 'right',
+              beginAtZero: true,
               grid: { drawOnChartArea: false },
               title: { display: true, text: 'Tỉ lệ chốt CVR (%)', font: { size: 11, weight: 'bold' } },
               ticks: { callback: v => v + '%' }
@@ -9597,21 +9621,32 @@
       if (chartInstances.cashTypeMonthly) chartInstances.cashTypeMonthly.destroy();
       const canvasMonthly = document.getElementById('chartInvoiceTypeMonthly');
       if (canvasMonthly) {
-        const months = Object.keys(monthlyMap).sort();
+        const uCash = (typeof buildUnifiedTimeBuckets === 'function') ? buildUnifiedTimeBuckets(window._lastActiveMonthData) : null;
+        const cashLabels = uCash ? uCash.labels : Object.keys(monthlyMap).sort();
+        const dsNew = uCash ? uCash.invNewArr : cashLabels.map(m => Math.round(monthlyMap[m]['Mua mới']));
+        const dsAdd = uCash ? uCash.invAddArr : cashLabels.map(m => Math.round(monthlyMap[m]['Đóng thêm']));
+        const dsOth = uCash ? uCash.invOtherArr : cashLabels.map(m => Math.round(monthlyMap[m]['Khác']));
         chartInstances.cashTypeMonthly = new Chart(canvasMonthly, {
           type: 'bar',
           data: {
-            labels: months,
+            labels: cashLabels,
             datasets: [
-              { label: 'Mua mới (VNĐ)', data: months.map(m => Math.round(monthlyMap[m]['Mua mới'])), backgroundColor: '#001489' },
-              { label: 'Đóng thêm (VNĐ)', data: months.map(m => Math.round(monthlyMap[m]['Đóng thêm'])), backgroundColor: '#FED141' },
-              { label: 'Khác (VNĐ)', data: months.map(m => Math.round(monthlyMap[m]['Khác'])), backgroundColor: '#cbd5e1' }
+              { label: 'Mua mới (VNĐ)', data: dsNew, backgroundColor: '#001489', _isMoney: true },
+              { label: 'Đóng thêm (VNĐ)', data: dsAdd, backgroundColor: '#FED141', _isMoney: true },
+              { label: 'Khác (VNĐ)', data: dsOth, backgroundColor: '#cbd5e1', _isMoney: true }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { x: { stacked: true }, y: { stacked: true, ticks: { callback: v => formatNumber(v) } } }
+            layout: { padding: { top: 18 } },
+            plugins: {
+              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatVND(ctx.raw || 0)} đ` } }
+            },
+            scales: {
+              x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
+              y: { stacked: true, beginAtZero: true, ticks: { callback: v => fmtShortMoneyLabel(v) } }
+            }
           }
         });
       }
@@ -10522,7 +10557,7 @@
       if (p2) p2.classList.toggle('hidden', mode !== 2 && mode !== 'ALL');
       if (p3) p3.classList.toggle('hidden', mode !== 3 && mode !== 'ALL');
 
-      [0, 1, 2, 3, 'ALL'].forEach(k => {
+      [0, 1, 2, 'ALL'].forEach(k => {
         const btn = document.getElementById('btnTimeChartTab_' + k);
         if (btn) {
           if (k === mode) {
