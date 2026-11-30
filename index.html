@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -133,7 +133,7 @@
         position: static !important;
       }
 
-      header .max-w-7xl {
+      header .max-w-\[1480px\] {
         padding-left: 0.75rem !important;
         padding-right: 0.75rem !important;
         padding-top: 0.5rem !important;
@@ -157,7 +157,7 @@
         z-index: 45 !important;
       }
 
-      nav .max-w-7xl {
+      nav .max-w-\[1480px\] {
         padding-left: 0.5rem !important;
         padding-right: 0.5rem !important;
       }
@@ -334,13 +334,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.25_20261130_121953"></script>
-  <script src="crm_data.js?v=v3.25_20261130_121953"></script>
+  <script src="crm_mapping.js?v=v3.26_20261130_125002"></script>
+  <script src="crm_data.js?v=v3.26_20261130_125002"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.25_20261130_121953') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.25_20261130_121953').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.26_20261130_125002') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.26_20261130_125002').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -369,7 +369,7 @@
 
   <!-- ==================== HEADER (BRAND STYLE GUIDE: NAVY & GOLD) ==================== -->
   <header class="bg-sa-navy text-white shadow-lg sticky top-0 z-50 border-b-2 border-sa-gold no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
         <!-- Logo & Title -->
@@ -383,7 +383,7 @@
               <span class="font-heading font-bold text-base sm:text-lg tracking-wider text-sa-gold">HỆ THỐNG BÁO CÁO CRM
                 BI</span>
               <span
-                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.25</span>
+                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.26</span>
             </div>
             <p class="text-[11px] text-slate-300 font-medium hidden sm:block">Quản Trị Doanh Thu, Chi Phí Marketing & Tỉ
               Lệ Chốt Tuyển Sinh</p>
@@ -577,7 +577,7 @@
 
   <!-- ==================== MAIN NAVIGATION TABS (CONSOLIDATED 6 CORE EXECUTIVE TABS) ==================== -->
   <nav class="bg-white border-b-2 border-sa-borderGray shadow-sm sticky top-[73px] z-40 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex space-x-1 sm:space-x-2 overflow-x-auto custom-scrollbar py-2">
         <button onclick="switchTab('tab-pnl')" id="nav-tab-pnl"
           class="tab-btn tab-active px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-sa-navy bg-slate-100 hover:bg-slate-200">
@@ -585,7 +585,7 @@
         </button>
         <button onclick="switchTab('tab-multiyear')" id="nav-tab-multiyear"
           class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300">
-          📈 2. So Sánh Cùng Kỳ &amp; Liền Kề
+          📈 2. Sổ P&amp;L 12 Tháng &amp; So Sánh Chu Kỳ
         </button>
         <button onclick="switchTab('tab-channel')" id="nav-tab-channel"
           class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-slate-600 hover:bg-slate-100">
@@ -615,7 +615,7 @@
   </nav>
 
   <!-- ==================== CONTENT BODY ==================== -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+  <main class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
 
     <!-- ==================== INTERACTIVE FILTER TOOLBAR (MULTI-SELECT & INSTANT SEARCH) ==================== -->
     <section
@@ -1013,86 +1013,7 @@
     <!-- ========================================================================= -->
     <section id="tab-pnl" class="tab-content space-y-5">
 
-      <!-- ==================== PHÂN KHU 1.1: BẢNG TỔNG HỢP QUẢN TRỊ P&L 12 THÁNG & 4 QUÝ (ĐƯA LÊN ĐẦU TIÊN ĐỂ THEO DÕI TRỰC DIỆN) ==================== -->
-      <div class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-sa-navy/15 pb-2">
-          <div class="flex items-center gap-2">
-            <span
-              class="px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase shadow-sm">PHÂN
-              KHU 1.1</span>
-            <h2 class="text-base sm:text-lg font-heading font-bold text-sa-navy uppercase">
-              SỔ QUẢN TRỊ TỔNG HỢP P&amp;L 12 THÁNG &amp; 4 QUÝ (<span id="tableYearTitle">2026</span>)
-            </h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <button type="button"
-              onclick="document.getElementById('wrapCollapsiblePacingSim').classList.toggle('hidden')"
-              class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
-              🎛️ Mở / Thu gọn: Dự Báo Cuối Kỳ &amp; Mô Phỏng Kịch Bản What-If
-            </button>
-            <button onclick="switchTab('tab-multiyear')"
-              class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
-              ⚖️ So Sánh 3 Tháng / 3 Tuần Liền Kề &amp; Cùng Kỳ
-            </button>
-            <button onclick="exportCurrentTableExcel()"
-              class="bg-sa-navy hover:bg-sa-navyDark text-sa-gold text-xs font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
-              📥 Xuất Sổ Quản Trị Ra Excel
-            </button>
-          </div>
-        </div>
 
-        <div class="card-sa p-4">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
-            <p class="text-[11px] text-slate-600">
-              📐 <strong>Chuẩn hiển thị:</strong> Đơn vị tiền <strong>VNĐ đầy đủ đến hàng đơn vị</strong>. 👆
-              <strong>Đối soát 1-Click:</strong> Bấm trực tiếp vào con số ở dòng <span
-                class="underline decoration-sa-gold font-bold text-sa-navy">Tổng data</span> hoặc <span
-                class="underline decoration-sa-gold font-bold text-sa-navy">Số học viên mới</span> để mở danh sách chi
-              tiết từng hồ sơ.
-            </p>
-          </div>
-
-          <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
-            <table id="tblManagement" class="min-w-full text-xs text-left divide-y divide-slate-200">
-              <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] tracking-wider uppercase">
-                <tr>
-                  <th class="py-3 px-3 sticky left-0 bg-sa-navy z-20 border-r border-slate-700 min-w-[210px]">CHỈ SỐ
-                    QUẢN TRỊ &amp; CÔNG THỨC</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 1</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 2</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 3</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ I</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 4</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 5</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 6</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ II</th>
-                  <th
-                    class="py-3 px-2 text-center min-w-[105px] bg-sa-navyDark text-yellow-300 border-x border-slate-700">
-                    QUÝ I + II</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 7</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 8</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 9</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ III</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 10</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 11</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 12</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ IV</th>
-                  <th
-                    class="py-3 px-3 text-center min-w-[120px] bg-sa-gold text-sa-navy font-bold border-l border-yellow-500">
-                    CẢ NĂM</th>
-                </tr>
-              </thead>
-              <tbody id="tblManagementBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
-                <!-- Dynamically populated via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
 
       <!-- ==================== NGĂN KÉO THU GỌN MẶC ĐỊNH: DỰ BÁO PACING & BỘ MÔ PHỎNG KỊCH BẢN WHAT-IF ==================== -->
       <div id="wrapCollapsiblePacingSim" class="hidden space-y-4">
@@ -1266,41 +1187,141 @@
         </div>
       </div>
 
-      <!-- ==================== PHÂN KHU 1.3: HỆ THỐNG BIỂU ĐỒ XU HƯỚNG THỜI GIAN (GOM GỌN 1 KHUNG CHUYỂN ĐỔI NHANH v3.23) ==================== -->
+      <!-- ==================== PHÂN KHU 1.1: HỆ THỐNG BIỂU ĐỒ XU HƯỚNG THỜI GIAN FULL-WIDTH (v3.26) ==================== -->
       <div class="space-y-4" id="sectionPnlCharts">
         <div
-          class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 border-b-2 border-sa-navy/15 pb-2">
-          <div class="flex items-center gap-2">
+          class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 border-b-2 border-sa-navy/15 pb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <span
               class="px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase shadow-sm">PHÂN
-              KHU 1.2</span>
+              KHU 1.1</span>
             <h2 class="text-base sm:text-lg font-heading font-bold text-sa-navy uppercase">
-              BIỂU ĐỒ XU HƯỚNG THỜI GIAN (CHỌN GÓC NHÌN ĐỂ XEM GỌN GÀNG)
+              BIỂU ĐỒ XU HƯỚNG THỜI GIAN
             </h2>
+            <span id="lblFourTrendActiveGran"
+              class="px-2.5 py-0.5 rounded-full bg-blue-50 text-sa-navy border border-blue-200 text-[11px] font-bold">
+              ⚡ Tự động theo bộ lọc
+            </span>
           </div>
-          <!-- 4-in-1 Time Chart Switcher Buttons -->
-          <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 no-print">
-            <button type="button" id="btnTimeChartTab_1" onclick="switchTimeChartSubTab(1)"
-              class="timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition">
-              📊 1. Doanh Thu, Target &amp; % CP/DT
+
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <!-- View Mode Switcher -->
+            <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button type="button" id="btnTimeChartTab_0" onclick="switchTimeChartSubTab(0)"
+                class="timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition">
+                📈 4 Biểu Đồ Data &amp; Mess (Tổng • GG • FB • Mess)
+              </button>
+              <button type="button" id="btnTimeChartTab_1" onclick="switchTimeChartSubTab(1)"
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
+                📊 Target &amp; % CP/DT
+              </button>
+              <button type="button" id="btnTimeChartTab_2" onclick="switchTimeChartSubTab(2)"
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
+                👥 Data, HV &amp; CVR
+              </button>
+              <button type="button" id="btnTimeChartTab_3" onclick="switchTimeChartSubTab(3)"
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
+                🏷️ CPL Paid vs. Tổng
+              </button>
+              <button type="button" id="btnTimeChartTab_ALL" onclick="switchTimeChartSubTab('ALL')"
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">
+                👁️ Mở Tất Cả
+              </button>
+            </div>
+
+            <button type="button"
+              onclick="document.getElementById('wrapCollapsiblePacingSim').classList.toggle('hidden')"
+              class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+              🎛️ Dự Báo &amp; What-If
             </button>
-            <button type="button" id="btnTimeChartTab_2" onclick="switchTimeChartSubTab(2)"
-              class="timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-              👥 2. Số Data, Học Viên &amp; Tỷ Lệ Chốt (Tháng/Tuần/Ngày)
-            </button>
-            <button type="button" id="btnTimeChartTab_3" onclick="switchTimeChartSubTab(3)"
-              class="timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-              🏷️ 3. Giá Data Nguồn Trả Phí vs. Tổng Nguồn
-            </button>
-            <button type="button" id="btnTimeChartTab_ALL" onclick="switchTimeChartSubTab('ALL')"
-              class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">
-              👁️ Mở Tất Cả
+            <button type="button" onclick="switchTab('tab-multiyear')"
+              class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+              📋 Mở Sổ P&amp;L 12 Tháng (Tab 2)
             </button>
           </div>
         </div>
 
-        <!-- PANEL 1: 2 Biểu Đồ Đối Soát Target & Tỷ lệ CP/DT đặt cạnh nhau (Mặc định hiển thị) -->
-        <div id="panelTimeChart_1" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- PANEL 0 (MẶC ĐỊNH HIỂN THỊ FULL-WIDTH): 4 BIỂU ĐỒ DATA TỔNG NGUỒN, DATA GOOGLE, DATA FACEBOOK & MESS FACEBOOK -->
+        <div id="panelTimeChart_0" class="space-y-4">
+          <div class="card-sa p-3 bg-gradient-to-r from-slate-50 via-white to-blue-50/40 flex flex-wrap items-center justify-between gap-2 no-print">
+            <div class="text-[11px] text-slate-600">
+              📐 <strong>Trục thời gian thông minh:</strong> Tự động nhảy theo bộ lọc (<strong>Cả năm / nhiều tháng ➔ Từng Tháng</strong> | <strong>Lọc tuần ➔ Từng Tuần</strong> | <strong>Lọc tháng cụ thể / khoảng ngày ➔ Từng Ngày</strong>). Rê chuột hoặc chạm vào từng điểm để xem chính xác từng đồng.
+            </div>
+            <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 shrink-0">
+              <button type="button" id="btnFourGran_AUTO" onclick="setFourTrendGranularity('AUTO')"
+                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-bold bg-sa-navy text-sa-gold shadow-sm transition">
+                🤖 Tự động
+              </button>
+              <button type="button" id="btnFourGran_MONTH" onclick="setFourTrendGranularity('MONTH')"
+                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
+                📅 Theo Tháng
+              </button>
+              <button type="button" id="btnFourGran_WEEK" onclick="setFourTrendGranularity('WEEK')"
+                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
+                📆 Theo Tuần
+              </button>
+              <button type="button" id="btnFourGran_DAY" onclick="setFourTrendGranularity('DAY')"
+                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
+                🕒 Theo Ngày
+              </button>
+            </div>
+          </div>
+
+          <!-- Chart 1: DATA TỔNG NGUỒN -->
+          <div class="card-sa p-3 sm:p-4 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
+                DATA TỔNG NGUỒN
+              </div>
+              <div id="metaTrendTotalSource" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
+            </div>
+            <div class="h-[290px] sm:h-[340px] w-full">
+              <canvas id="chartTrendTotalSource"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: DATA GOOGLE -->
+          <div class="card-sa p-3 sm:p-4 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
+                DATA GOOGLE
+              </div>
+              <div id="metaTrendGoogle" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
+            </div>
+            <div class="h-[290px] sm:h-[340px] w-full">
+              <canvas id="chartTrendGoogle"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: DATA FACEBOOK -->
+          <div class="card-sa p-3 sm:p-4 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
+                DATA FACEBOOK
+              </div>
+              <div id="metaTrendFacebook" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
+            </div>
+            <div class="h-[290px] sm:h-[340px] w-full">
+              <canvas id="chartTrendFacebook"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: MESS FACEBOOK -->
+          <div class="card-sa p-3 sm:p-4 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
+                MESS FACEBOOK
+              </div>
+              <div id="metaTrendMessFb" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
+            </div>
+            <div class="h-[290px] sm:h-[340px] w-full">
+              <canvas id="chartTrendMessFb"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 1: 2 Biểu Đồ Đối Soát Target & Tỷ lệ CP/DT đặt cạnh nhau -->
+        <div id="panelTimeChart_1" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="card-sa p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
@@ -2578,6 +2599,80 @@
     <!-- TAB 2: SO SÁNH CÙNG KỲ, 3 THÁNG/TUẦN LIỀN KỀ & 3 CHU KỲ NĂM -->
     <!-- ========================================================================= -->
     <section id="tab-multiyear" class="tab-content hidden space-y-6">
+
+      <!-- ==================== SỔ P&amp;L ĐỦ 12 THÁNG: BẢNG TỔNG HỢP QUẢN TRỊ P&L 12 THÁNG & 4 QUÝ (ĐƯA LÊN ĐẦU TIÊN ĐỂ THEO DÕI TRỰC DIỆN) ==================== -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-sa-navy/15 pb-2">
+          <div class="flex items-center gap-2">
+            <span
+              class="px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase shadow-sm">SỔ P&amp;L ĐỦ 12 THÁNG</span>
+            <h2 class="text-base sm:text-lg font-heading font-bold text-sa-navy uppercase">
+              SỔ QUẢN TRỊ TỔNG HỢP P&amp;L 12 THÁNG &amp; 4 QUÝ (<span id="tableYearTitle">2026</span>)
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 text-[11px] font-bold">
+              ✅ Luôn hiển thị đủ 12 Tháng &amp; 4 Quý (không bị cắt khi lọc ngày/tháng)
+            </span>
+            <button onclick="exportCurrentTableExcel()"
+              class="bg-sa-navy hover:bg-sa-navyDark text-sa-gold text-xs font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+              📥 Xuất Sổ Quản Trị Ra Excel
+            </button>
+          </div>
+        </div>
+
+        <div class="card-sa p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
+            <p class="text-[11px] text-slate-600">
+              📐 <strong>Chuẩn hiển thị:</strong> Đơn vị tiền <strong>VNĐ đầy đủ đến hàng đơn vị</strong>. 👆
+              <strong>Đối soát 1-Click:</strong> Bấm trực tiếp vào con số ở dòng <span
+                class="underline decoration-sa-gold font-bold text-sa-navy">Tổng data</span> hoặc <span
+                class="underline decoration-sa-gold font-bold text-sa-navy">Số học viên mới</span> để mở danh sách chi
+              tiết từng hồ sơ.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
+            <table id="tblManagement" class="min-w-full text-xs text-left divide-y divide-slate-200">
+              <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] tracking-wider uppercase">
+                <tr>
+                  <th class="py-3 px-3 sticky left-0 bg-sa-navy z-20 border-r border-slate-700 min-w-[210px]">CHỈ SỐ
+                    QUẢN TRỊ &amp; CÔNG THỨC</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 1</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 2</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 3</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ I</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 4</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 5</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 6</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ II</th>
+                  <th
+                    class="py-3 px-2 text-center min-w-[105px] bg-sa-navyDark text-yellow-300 border-x border-slate-700">
+                    QUÝ I + II</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 7</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 8</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 9</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ III</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 10</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 11</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 12</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ IV</th>
+                  <th
+                    class="py-3 px-3 text-center min-w-[120px] bg-sa-gold text-sa-navy font-bold border-l border-yellow-500">
+                    CẢ NĂM</th>
+                </tr>
+              </thead>
+              <tbody id="tblManagementBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
       <!-- BỘ SO SÁNH CÙNG KỲ & KỲ LIỀN KỀ TÙY CHỌN (FLEXIBLE PERIOD COMPARATOR) -->
       <div id="flexComparePanel"
         class="card-sa p-5 border-t-4 border-sa-gold bg-gradient-to-br from-white via-yellow-50/15 to-slate-50/40 space-y-4">
@@ -3398,7 +3493,7 @@
   </main>
   <!-- ==================== FOOTER ==================== -->
   <footer class="bg-white border-t border-sa-borderGray py-4 text-center text-xs text-slate-500 no-print">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="max-w-[1480px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center space-x-2">
         <span class="font-heading font-bold text-sa-navy">SEOUL ACADEMY</span>
         <span>— Hệ Thống Đào Tạo Thẩm Mỹ Quốc Tế</span>
@@ -5216,11 +5311,467 @@
       renderPacingForecastBanner(data);
       renderTimeDataStudentCvrChart(data);
       renderTimeCostDataCplChart(data);
+      if (typeof renderFourChannelTrendCharts === 'function') renderFourChannelTrendCharts();
       if (typeof updateWhatIfSimulator === 'function') updateWhatIfSimulator();
     }
 
     let timeChartGranularity = 'MONTH';
     let paidChartSourceMode = 'COMPARE';
+
+
+    // ==================== 4 FULL-WIDTH CHANNEL TREND CHARTS (v3.26: TỔNG • GOOGLE • FACEBOOK • MESS FB) ====================
+    let fourTrendGranMode = 'AUTO';
+
+    function setFourTrendGranularity(mode) {
+      fourTrendGranMode = mode || 'AUTO';
+      ['AUTO', 'MONTH', 'WEEK', 'DAY'].forEach(k => {
+        const btn = document.getElementById('btnFourGran_' + k);
+        if (btn) {
+          btn.className = (k === fourTrendGranMode)
+            ? 'four-gran-btn px-2.5 py-1 rounded text-[11px] font-bold bg-sa-navy text-sa-gold shadow-sm transition'
+            : 'four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition';
+        }
+      });
+      renderFourChannelTrendCharts();
+    }
+
+    function fmtShortMoneyLabel(val) {
+      const v = Math.round(Number(val || 0));
+      if (v <= 0) return '0';
+      if (v >= 1000000000) return (v / 1000000000).toFixed(1).replace('.', ',').replace(',0', '') + ' Tỷ';
+      if (v >= 1000000) return (v / 1000000).toFixed(1).replace('.', ',').replace(',0', '') + ' Tr';
+      if (v >= 1000) return (v / 1000).toFixed(1).replace('.', ',').replace(',0', '') + ' N';
+      return String(v);
+    }
+
+    function computeLinearTrendline(values) {
+      const pts = [];
+      for (let i = 0; i < values.length; i++) {
+        const v = Number(values[i] || 0);
+        if (v > 0) pts.push({ x: i, y: v });
+      }
+      if (pts.length < 2) return values.map(() => null);
+      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+      const n = pts.length;
+      pts.forEach(p => {
+        sumX += p.x;
+        sumY += p.y;
+        sumXY += p.x * p.y;
+        sumXX += p.x * p.x;
+      });
+      const denom = (n * sumXX - sumX * sumX);
+      if (denom === 0) return values.map(() => null);
+      const slope = (n * sumXY - sumX * sumY) / denom;
+      const intercept = (sumY - slope * sumX) / n;
+      return values.map((_, i) => Math.max(0, Math.round(intercept + slope * i)));
+    }
+
+    const saInlinePointLabelsPlugin = {
+      id: 'saInlinePointLabels',
+      afterDatasetsDraw(chart) {
+        const ctx = chart.ctx;
+        const chartWidth = chart.width || 800;
+        const labelCount = (chart.data && chart.data.labels) ? chart.data.labels.length : 0;
+        if (labelCount === 0) return;
+        // Trên màn hình điện thoại quá nhỏ có > 12 điểm thì ẩn nhãn chữ trực tiếp để không chồng chéo (chạm điểm vẫn hiện tooltip chính xác)
+        if (chartWidth < 540 && labelCount > 12) return;
+        const step = (chartWidth < 820 && labelCount > 20) ? 2 : 1;
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.font = labelCount > 22 ? '600 9px "Helvetica Neue", Arial, sans-serif' : '700 10px "Helvetica Neue", Arial, sans-serif';
+
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          if (!ds || ds._hidePointLabels) return;
+          const meta = chart.getDatasetMeta(dsIdx);
+          if (!meta || meta.hidden) return;
+          const color = ds.borderColor || '#001489';
+          const yOffset = ds._labelOffsetY !== undefined ? ds._labelOffsetY : -8;
+
+          meta.data.forEach((pt, idx) => {
+            if (idx % step !== 0 && idx !== labelCount - 1) return;
+            const rawVal = ds.data[idx];
+            if (rawVal === null || rawVal === undefined || Number(rawVal) <= 0) return;
+            const txt = ds._isMoney ? fmtShortMoneyLabel(rawVal) : formatNumber(rawVal);
+            ctx.fillStyle = color;
+            const drawY = Math.max(12, Math.min(chart.chartArea.bottom - 4, pt.y + yOffset));
+            ctx.fillText(txt, pt.x, drawY);
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    function resolveEffectiveFourTrendGranularity(yr) {
+      if (yr === '2024' || yr === '2025') return 'MONTH';
+      if (fourTrendGranMode !== 'AUTO') return fourTrendGranMode;
+
+      const preset = filterState.preset || 'ALL';
+      if (preset === 'ALL' || preset === '3MONTHS') return 'MONTH';
+      if (preset === '3WEEKS') return 'WEEK';
+      if (['TODAY', 'YESTERDAY', '3DAYS', '7DAYS', 'THIS_MONTH', 'LAST_MONTH'].includes(preset)) return 'DAY';
+
+      if (filterState.startDate && filterState.endDate) {
+        const sMs = new Date(filterState.startDate + 'T00:00:00Z').getTime();
+        const eMs = new Date(filterState.endDate + 'T00:00:00Z').getTime();
+        const spanDays = Math.round((eMs - sMs) / 86400000) + 1;
+        if (spanDays > 45) return 'MONTH';
+        return 'DAY';
+      }
+      return 'MONTH';
+    }
+
+    function renderSingleChannelTrendChart(canvasId, instanceKey, metaId, config) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (chartInstances[instanceKey]) {
+        chartInstances[instanceKey].destroy();
+        delete chartInstances[instanceKey];
+      }
+
+      const labels = config.labels || [];
+      const costArr = config.costArr || [];
+      const countArr = config.countArr || [];
+      const cplArr = costArr.map((c, i) => (countArr[i] > 0 ? Math.round(c / countArr[i]) : 0));
+      const trendArr = computeLinearTrendline(costArr);
+
+      const totCost = costArr.reduce((a, b) => a + (b || 0), 0);
+      const totCount = countArr.reduce((a, b) => a + (b || 0), 0);
+      const avgUnitCost = totCount > 0 ? Math.round(totCost / totCount) : 0;
+
+      const metaEl = document.getElementById(metaId);
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">Chi phí: <strong>${formatVND(totCost)} đ</strong></span>
+          <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">${config.countLabel}: <strong>${formatNumber(totCount)}</strong></span>
+          <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-800 border border-pink-200">${config.cplLabel}: <strong>${formatVND(avgUnitCost)} đ</strong></span>
+        `;
+      }
+
+      const maxMoney = Math.max(1000, ...costArr, ...cplArr);
+      const maxCount = Math.max(2, ...countArr);
+
+      chartInstances[instanceKey] = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Chi phí',
+              data: costArr,
+              borderColor: '#1d6fe2',
+              backgroundColor: 'rgba(29, 111, 226, 0.08)',
+              borderWidth: 2,
+              pointRadius: labels.length > 25 ? 3 : 4,
+              pointHoverRadius: 6,
+              pointBackgroundColor: '#1d6fe2',
+              tension: 0.12,
+              yAxisID: 'y',
+              _isMoney: true,
+              _labelOffsetY: -10
+            },
+            {
+              label: 'Xu hướng Chi phí',
+              data: trendArr,
+              borderColor: '#d97706',
+              borderWidth: 1.5,
+              borderDash: [4, 3],
+              pointRadius: 0,
+              pointHoverRadius: 0,
+              tension: 0,
+              yAxisID: 'y',
+              _hidePointLabels: true
+            },
+            {
+              label: config.countLabel,
+              data: countArr,
+              borderColor: '#14b8a6',
+              backgroundColor: 'rgba(20, 184, 166, 0.08)',
+              borderWidth: 2,
+              pointRadius: labels.length > 25 ? 3 : 4,
+              pointHoverRadius: 6,
+              pointBackgroundColor: '#14b8a6',
+              tension: 0.12,
+              yAxisID: 'y1',
+              _isMoney: false,
+              _labelOffsetY: -10
+            },
+            {
+              label: config.cplLabel,
+              data: cplArr,
+              borderColor: '#d61f85',
+              backgroundColor: 'rgba(214, 31, 133, 0.06)',
+              borderWidth: 2,
+              pointRadius: labels.length > 25 ? 3 : 4,
+              pointHoverRadius: 6,
+              pointBackgroundColor: '#d61f85',
+              tension: 0.12,
+              yAxisID: 'y',
+              _isMoney: true,
+              _labelOffsetY: 13
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          layout: { padding: { top: 18, right: 10, left: 4, bottom: 4 } },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                usePointStyle: true,
+                boxWidth: 8,
+                font: { size: 11, weight: 'bold' },
+                filter: item => item.text !== 'Xu hướng Chi phí'
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  if (ctx.dataset.label === 'Xu hướng Chi phí') return null;
+                  const val = Math.round(Number(ctx.raw || 0));
+                  return ctx.dataset._isMoney
+                    ? ` ${ctx.dataset.label}: ${formatVND(val)} đ`
+                    : ` ${ctx.dataset.label}: ${formatNumber(val)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(148, 163, 184, 0.18)' },
+              ticks: {
+                font: { size: 10.5 },
+                maxRotation: 0,
+                autoSkip: true,
+                maxTicksLimit: labels.length > 20 ? 16 : 15
+              }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              suggestedMax: Math.round(maxMoney * 1.15),
+              grid: { color: 'rgba(148, 163, 184, 0.22)' },
+              ticks: {
+                font: { size: 10.5 },
+                callback: v => fmtShortMoneyLabel(v)
+              }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              suggestedMax: Math.ceil(maxCount * 1.18),
+              grid: { drawOnChartArea: false },
+              ticks: {
+                font: { size: 10.5 },
+                precision: 0
+              }
+            }
+          }
+        },
+        plugins: [saInlinePointLabelsPlugin]
+      });
+    }
+
+    function renderFourChannelTrendCharts() {
+      const yr = currentYear === 'ALL' ? '2026' : String(currentYear);
+      const gran = resolveEffectiveFourTrendGranularity(yr);
+      const badgeEl = document.getElementById('lblFourTrendActiveGran');
+      const granLabels = {
+        MONTH: '📅 Đang hiển thị: Theo Từng Tháng',
+        WEEK: '📆 Đang hiển thị: Theo Từng Tuần',
+        DAY: '🕒 Đang hiển thị: Theo Từng Ngày'
+      };
+      if (badgeEl) {
+        badgeEl.textContent = (fourTrendGranMode === 'AUTO' ? '🤖 Tự động • ' : '') + (granLabels[gran] || '');
+      }
+
+      const dBundle = window.CRM_DASHBOARD_DATA || {};
+      const dailyCostMap = dBundle.DailyCost2026 || {};
+      const allCares = dBundle.Salecare2026 || [];
+      const activeCares = window._lastFilteredCares || allCares;
+      const hasEntityFilter = (
+        filterState.branches.length > 0 ||
+        filterState.groups.length > 0 ||
+        filterState.products.length > 0 ||
+        filterState.sources.length > 0 ||
+        filterState.sales.length > 0 ||
+        !!filterState.keyword
+      );
+
+      const isGgSrc = s => (s || '').toUpperCase().includes('GOOGLE ADS');
+      const isFbSrc = s => {
+        const u = (s || '').toUpperCase();
+        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
+      };
+
+      const labels = [];
+      const totCostArr = [], totDataArr = [];
+      const ggCostArr = [], ggDataArr = [];
+      const fbCostArr = [], fbDataArr = [];
+      const messCostArr = [], messCountArr = [];
+
+      if (gran === 'MONTH') {
+        const yrBench = DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === yr).sort((a, b) => a.Thang - b.Thang);
+        const startM = filterState.startDate && filterState.startDate.startsWith(yr + '-') ? parseInt(filterState.startDate.substring(5, 7), 10) : 1;
+        const endM = filterState.endDate && filterState.endDate.startsWith(yr + '-') ? parseInt(filterState.endDate.substring(5, 7), 10) : 12;
+
+        // Pre-aggregate cares by month for 2026+
+        const careByM = {}, ggByM = {}, fbByM = {}, allCareByM = {};
+        if (parseInt(yr, 10) >= 2026) {
+          allCares.forEach(c => {
+            if (!c.d || !c.d.startsWith(yr + '-')) return;
+            const m = parseInt(c.d.substring(5, 7), 10);
+            allCareByM[m] = (allCareByM[m] || 0) + 1;
+          });
+          activeCares.forEach(c => {
+            if (!c.d || !c.d.startsWith(yr + '-')) return;
+            const m = parseInt(c.d.substring(5, 7), 10);
+            careByM[m] = (careByM[m] || 0) + 1;
+            if (isGgSrc(c.s)) ggByM[m] = (ggByM[m] || 0) + 1;
+            if (isFbSrc(c.s)) fbByM[m] = (fbByM[m] || 0) + 1;
+          });
+        }
+
+        yrBench.forEach(b => {
+          const m = b.Thang;
+          if (m < startM || m > endM) return;
+          const useLive = (parseInt(yr, 10) >= 2026);
+          const dTot = useLive ? (hasEntityFilter ? (careByM[m] || 0) : (careByM[m] || b.TongData || 0)) : (b.TongData || 0);
+          const dGg = useLive ? (ggByM[m] || 0) : (b.LeadGg || 0);
+          const dFb = useLive ? (fbByM[m] || 0) : (b.LeadFb || 0);
+          const ratio = (useLive && hasEntityFilter && allCareByM[m] > 0) ? Math.min(1, (careByM[m] || 0) / allCareByM[m]) : 1;
+
+          const cTot = Math.round((b.ChiPhiMarketing || 0) * ratio);
+          const cGg = Math.round((b.CostGg || 0) * ratio);
+          const cFb = Math.round((b.CostFb || 0) * ratio);
+          const mFb = Math.round((b.MessFb || 0) * ratio);
+
+          // Bỏ qua các tháng tương lai chưa phát sinh số liệu (vd Tháng 12/2026)
+          if (cTot === 0 && dTot === 0 && mFb === 0) return;
+
+          labels.push(`Thg ${m}`);
+          totCostArr.push(cTot); totDataArr.push(dTot);
+          ggCostArr.push(cGg); ggDataArr.push(dGg);
+          fbCostArr.push(cFb); fbDataArr.push(dFb);
+          messCostArr.push(cFb); messCountArr.push(mFb);
+        });
+      } else {
+        // Determine exact date range for DAY / WEEK mode
+        const allAvailableDays = Object.keys(dailyCostMap).filter(k => k.startsWith(yr + '-')).sort();
+        const maxAvailDay = allAvailableDays.length > 0 ? allAvailableDays[allAvailableDays.length - 1] : `${yr}-11-30`;
+        const minAvailDay = allAvailableDays.length > 0 ? allAvailableDays[0] : `${yr}-01-01`;
+
+        let startStr = filterState.startDate || minAvailDay;
+        let endStr = filterState.endDate || maxAvailDay;
+        if (endStr > maxAvailDay) endStr = maxAvailDay;
+        if (startStr > endStr) startStr = endStr;
+
+        // If user manually clicked DAY while viewing ALL year, limit default to last 31 days for crisp readability unless custom dates set
+        if (gran === 'DAY' && !filterState.startDate && !filterState.endDate) {
+          const endD = new Date(endStr + 'T00:00:00Z');
+          const startD = new Date(endD.getTime() - 29 * 86400000);
+          startStr = startD.toISOString().substring(0, 10);
+        }
+
+        // Pre-aggregate daily leads
+        const dayTot = {}, dayGg = {}, dayFb = {}, dayAllCare = {};
+        allCares.forEach(c => {
+          const dk = (c.d || '').substring(0, 10);
+          if (dk >= startStr && dk <= endStr) dayAllCare[dk] = (dayAllCare[dk] || 0) + 1;
+        });
+        activeCares.forEach(c => {
+          const dk = (c.d || '').substring(0, 10);
+          if (dk < startStr || dk > endStr) return;
+          dayTot[dk] = (dayTot[dk] || 0) + 1;
+          if (isGgSrc(c.s)) dayGg[dk] = (dayGg[dk] || 0) + 1;
+          if (isFbSrc(c.s)) dayFb[dk] = (dayFb[dk] || 0) + 1;
+        });
+
+        // Build full list of calendar days in [startStr .. endStr]
+        const dayKeys = [];
+        let cur = new Date(startStr + 'T00:00:00Z');
+        const endDt = new Date(endStr + 'T00:00:00Z');
+        let guard = 0;
+        while (cur <= endDt && guard < 400) {
+          dayKeys.push(cur.toISOString().substring(0, 10));
+          cur = new Date(cur.getTime() + 86400000);
+          guard++;
+        }
+
+        if (gran === 'DAY') {
+          dayKeys.forEach(dk => {
+            const p = dk.split('-');
+            const dc = dailyCostMap[dk] || {};
+            const dTot = dayTot[dk] || 0;
+            const dGg = dayGg[dk] || 0;
+            const dFb = dayFb[dk] || 0;
+            const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dTot / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
+
+            const cTot = Math.round((dc.c || 0) * ratio);
+            const cGg = Math.round((dc.gg || 0) * ratio);
+            const cFb = Math.round((dc.fb || 0) * ratio);
+            const mFb = Math.round((dc.m || 0) * ratio);
+
+            labels.push(`${parseInt(p[2], 10)} thg ${parseInt(p[1], 10)}`);
+            totCostArr.push(cTot); totDataArr.push(dTot);
+            ggCostArr.push(cGg); ggDataArr.push(dGg);
+            fbCostArr.push(cFb); fbDataArr.push(dFb);
+            messCostArr.push(cFb); messCountArr.push(mFb);
+          });
+        } else {
+          // WEEK granularity: group calendar days into 7-day blocks (Monday-based ISO weeks or 7-day chunks aligned to range)
+          const weekBuckets = [];
+          for (let i = 0; i < dayKeys.length; i += 7) {
+            const chunk = dayKeys.slice(i, i + 7);
+            const first = chunk[0].split('-');
+            const last = chunk[chunk.length - 1].split('-');
+            const wLabel = chunk.length === 1
+              ? `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}`
+              : `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}–${parseInt(last[2], 10)}/${parseInt(last[1], 10)}`;
+            let cTot = 0, cGg = 0, cFb = 0, mFb = 0, dTot = 0, dGg = 0, dFb = 0;
+            chunk.forEach(dk => {
+              const dc = dailyCostMap[dk] || {};
+              const dt = dayTot[dk] || 0;
+              const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dt / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
+              cTot += Math.round((dc.c || 0) * ratio);
+              cGg += Math.round((dc.gg || 0) * ratio);
+              cFb += Math.round((dc.fb || 0) * ratio);
+              mFb += Math.round((dc.m || 0) * ratio);
+              dTot += dt;
+              dGg += (dayGg[dk] || 0);
+              dFb += (dayFb[dk] || 0);
+            });
+            weekBuckets.push({ label: `T.${weekBuckets.length + 1} (${wLabel})`, cTot, cGg, cFb, mFb, dTot, dGg, dFb });
+          }
+          weekBuckets.forEach(w => {
+            labels.push(w.label);
+            totCostArr.push(w.cTot); totDataArr.push(w.dTot);
+            ggCostArr.push(w.cGg); ggDataArr.push(w.dGg);
+            fbCostArr.push(w.cFb); fbDataArr.push(w.dFb);
+            messCostArr.push(w.cFb); messCountArr.push(w.mFb);
+          });
+        }
+      }
+
+      renderSingleChannelTrendChart('chartTrendTotalSource', 'trendTotalSource', 'metaTrendTotalSource', {
+        labels, costArr: totCostArr, countArr: totDataArr, countLabel: 'data', cplLabel: 'cp/data'
+      });
+      renderSingleChannelTrendChart('chartTrendGoogle', 'trendGoogle', 'metaTrendGoogle', {
+        labels, costArr: ggCostArr, countArr: ggDataArr, countLabel: 'data', cplLabel: 'chi phí 1 data'
+      });
+      renderSingleChannelTrendChart('chartTrendFacebook', 'trendFacebook', 'metaTrendFacebook', {
+        labels, costArr: fbCostArr, countArr: fbDataArr, countLabel: 'data', cplLabel: 'cp/data'
+      });
+      renderSingleChannelTrendChart('chartTrendMessFb', 'trendMessFb', 'metaTrendMessFb', {
+        labels, costArr: messCostArr, countArr: messCountArr, countLabel: 'Mess', cplLabel: 'chi phí 1 mess'
+      });
+    }
 
     function setTimeChartGranularity(gran) {
       timeChartGranularity = gran;
@@ -7450,6 +8001,7 @@
         const yrData = DEFAULT_BENCHMARKS.filter(b => b.Nam == yr).sort((a, b) => a.Thang - b.Thang);
         renderTimeDataStudentCvrChart(yrData);
         renderTimeCostDataCplChart(yrData);
+        if (typeof renderFourChannelTrendCharts === 'function') renderFourChannelTrendCharts();
       }
 
       // Đẩy việc vẽ các bảng/biểu đồ của các Tab phụ sang khung hình kế tiếp (requestAnimationFrame) để web mượt tức thì
@@ -7961,7 +8513,13 @@
       document.getElementById('kpiStudents').textContent = formatNumber(filteredStudents);
       document.getElementById('kpiRevPerStudent').textContent = formatVND(filteredRevPerStudent);
 
-      renderManagementTable(dynamicMonthData);
+      // Sổ Quản Trị P&L 12 Tháng & 4 Quý (Tab 2) luôn giữ đầy đủ 12 tháng + 4 quý của năm đang xem, không bị cắt theo bộ lọc ngày/tháng
+      const fullYearMgmtData = baseBench.map(b => {
+        const m = b.Thang;
+        const mTarget = targets[m] !== undefined ? targets[m] : (b.Target || 0);
+        return Object.assign({}, b, { Target: mTarget });
+      });
+      renderManagementTable(hasDateFilter ? fullYearMgmtData : dynamicMonthData);
       renderManagementCharts(dynamicMonthData);
     }
 
@@ -9955,22 +10513,28 @@
     }
 
     function switchTimeChartSubTab(mode) {
+      const p0 = document.getElementById('panelTimeChart_0');
       const p1 = document.getElementById('panelTimeChart_1');
       const p2 = document.getElementById('panelTimeChart_2');
       const p3 = document.getElementById('panelTimeChart_3');
+      if (p0) p0.classList.toggle('hidden', mode !== 0 && mode !== 'ALL');
       if (p1) p1.classList.toggle('hidden', mode !== 1 && mode !== 'ALL');
       if (p2) p2.classList.toggle('hidden', mode !== 2 && mode !== 'ALL');
       if (p3) p3.classList.toggle('hidden', mode !== 3 && mode !== 'ALL');
 
-      [1, 2, 3, 'ALL'].forEach(k => {
+      [0, 1, 2, 3, 'ALL'].forEach(k => {
         const btn = document.getElementById('btnTimeChartTab_' + k);
         if (btn) {
           if (k === mode) {
             btn.className = 'timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition';
           } else {
-            btn.className = 'timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition';
+            btn.className = 'timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition';
           }
         }
+      });
+
+      Object.values(chartInstances).forEach(c => {
+        if (c && typeof c.resize === 'function') c.resize();
       });
     }
 
