@@ -334,13 +334,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.27_20261130_140159"></script>
-  <script src="crm_data.js?v=v3.27_20261130_140159"></script>
+  <script src="crm_mapping.js?v=v3.27_20261130_140315"></script>
+  <script src="crm_data.js?v=v3.27_20261130_140315"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.27_20261130_140159') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.27_20261130_140159').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.27_20261130_140315') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.27_20261130_140315').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -6177,7 +6177,7 @@
       if (document.getElementById('ts2PaidCpl')) document.getElementById('ts2PaidCpl').textContent = formatVND(avgPaidCpl);
       if (document.getElementById('ts2TotalCpl')) document.getElementById('ts2TotalCpl').textContent = formatVND(avgTotalCpl);
       if (document.getElementById('ts2CplSavingNote')) {
-        document.getElementById('ts2CplSavingNote').innerHTML = `📐 Nguồn tự nhiên giúp giảm <strong>${savingPct}%</strong> giá CPL bình quân`;
+        if (document.getElementById('ts2CplSavingNote')) document.getElementById('ts2CplSavingNote').innerHTML = `📐 Nguồn tự nhiên giúp giảm <strong>${savingPct}%</strong> giá CPL bình quân`;
       }
 
       // Render Monthly Comparison Table (#tblPaidVsTotalMonthlyBody)
