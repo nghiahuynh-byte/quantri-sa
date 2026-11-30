@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -334,13 +334,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.29_20261130_143145"></script>
-  <script src="crm_data.js?v=v3.29_20261130_143145"></script>
+  <script src="crm_mapping.js?v=v3.30_20261130_145234"></script>
+  <script src="crm_data.js?v=v3.30_20261130_145234"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.29_20261130_143145') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.29_20261130_143145').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.30_20261130_145234') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.30_20261130_145234').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -383,7 +383,7 @@
               <span class="font-heading font-bold text-base sm:text-lg tracking-wider text-sa-gold">HỆ THỐNG BÁO CÁO CRM
                 BI</span>
               <span
-                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.29</span>
+                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.30</span>
             </div>
             <p class="text-[11px] text-slate-300 font-medium hidden sm:block">Quản Trị Doanh Thu, Chi Phí Marketing & Tỉ
               Lệ Chốt Tuyển Sinh</p>
