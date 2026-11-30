@@ -334,13 +334,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.27_20261130_140315"></script>
-  <script src="crm_data.js?v=v3.27_20261130_140315"></script>
+  <script src="crm_mapping.js?v=v3.28_20261130_141930"></script>
+  <script src="crm_data.js?v=v3.28_20261130_141930"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.27_20261130_140315') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.27_20261130_140315').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.28_20261130_141930') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.28_20261130_141930').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -383,7 +383,7 @@
               <span class="font-heading font-bold text-base sm:text-lg tracking-wider text-sa-gold">HỆ THỐNG BÁO CÁO CRM
                 BI</span>
               <span
-                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.27</span>
+                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.28</span>
             </div>
             <p class="text-[11px] text-slate-300 font-medium hidden sm:block">Quản Trị Doanh Thu, Chi Phí Marketing & Tỉ
               Lệ Chốt Tuyển Sinh</p>
@@ -1185,6 +1185,25 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ==================== CẢNH BÁO TỰ ĐỘNG BẤT THƯỜNG MKT (HÔM QUA VS. TB 7 NGÀY - v3.28) ==================== -->
+      <div id="mktAnomalyBanner" class="card-sa p-3.5 sm:p-4 bg-white border-l-4 border-sa-gold">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mktAnomalyBadge" class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-heading font-bold text-[11px] uppercase">
+              ✅ ĐANG QUÉT BẤT THƯỜNG MKT
+            </span>
+            <h3 class="text-sm sm:text-base font-heading font-bold text-sa-navy uppercase">
+              CẢNH BÁO BẤT THƯỜNG MKT (<span id="mktAnomalyDateLbl">Ngày gần nhất</span> vs. TB 7 Ngày Liền Trước)
+            </h3>
+          </div>
+          <span class="text-[10.5px] text-slate-500">
+            📐 <strong>Ngưỡng cảnh báo đỏ:</strong> Giá/Data (hoặc Mess) tăng <strong>&gt; +25%</strong> • Sản lượng Data/Mess giảm <strong>&lt; -30%</strong> • Chi tiền nhưng 0 số
+          </span>
+        </div>
+        <div id="mktAnomalyAlertsList" class="mt-2.5 space-y-1.5 text-xs"></div>
+        <div id="mktAnomalyCardsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 text-xs"></div>
       </div>
 
       <!-- ==================== PHÂN KHU 1.1: HỆ THỐNG BIỂU ĐỒ XU HƯỚNG THỜI GIAN FULL-WIDTH (v3.26) ==================== -->
@@ -5841,7 +5860,167 @@
       });
     }
 
+    // ==================== MKT ANOMALY DETECTOR (YESTERDAY VS. PRIOR 7-DAY AVERAGE - v3.28) ====================
+    function computeMktAnomalies(refDateStr = null) {
+      const dBundle = window.CRM_DASHBOARD_DATA || {};
+      const dailyCost = dBundle.DailyCost2026 || {};
+      const allCares = dBundle.Salecare2026 || [];
+      const allDays = Object.keys(dailyCost).filter(k => (dailyCost[k].c || 0) > 0).sort();
+      if (allDays.length < 2) return null;
+
+      // Mặc định chọn ngày trọn vẹn gần nhất (hôm qua VN hoặc ngày trước ngày cuối cùng nếu ngày cuối chi phí quá nhỏ đang chạy dở)
+      let targetDay = refDateStr;
+      if (!targetDay) {
+        const lastDay = allDays[allDays.length - 1];
+        const prevDay = allDays[allDays.length - 2];
+        const lastC = Number((dailyCost[lastDay] && dailyCost[lastDay].c) || 0);
+        const prevC = Number((dailyCost[prevDay] && dailyCost[prevDay].c) || 0);
+        targetDay = (prevC > 0 && lastC < prevC * 0.35) ? prevDay : lastDay;
+      }
+
+      const tMs = new Date(targetDay + 'T00:00:00Z').getTime();
+      const prev7Days = [];
+      for (let k = 1; k <= 7; k++) {
+        prev7Days.push(new Date(tMs - k * 86400000).toISOString().substring(0, 10));
+      }
+      const neededSet = new Set([targetDay, ...prev7Days]);
+
+      const isGg = s => (s || '').toUpperCase().includes('GOOGLE ADS');
+      const isFb = s => {
+        const u = (s || '').toUpperCase();
+        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
+      };
+
+      const careTot = {}, careFb = {}, careGg = {};
+      allCares.forEach(c => {
+        const dk = (c.d || '').substring(0, 10);
+        if (!neededSet.has(dk)) return;
+        careTot[dk] = (careTot[dk] || 0) + 1;
+        if (isFb(c.s)) careFb[dk] = (careFb[dk] || 0) + 1;
+        if (isGg(c.s)) careGg[dk] = (careGg[dk] || 0) + 1;
+      });
+
+      const defs = [
+        { key: 'TOTAL', name: 'Tổng Nguồn', unit: 'data', cKey: 'c', dMap: careTot, isMess: false },
+        { key: 'FB', name: 'Facebook Ads', unit: 'data', cKey: 'fb', dMap: careFb, isMess: false },
+        { key: 'GG', name: 'Google Ads', unit: 'data', cKey: 'gg', dMap: careGg, isMess: false },
+        { key: 'MESS', name: 'Mess Facebook', unit: 'mess', cKey: 'fb', dMap: null, isMess: true }
+      ];
+
+      const alerts = [];
+      const cards = [];
+
+      defs.forEach(def => {
+        const dcT = dailyCost[targetDay] || {};
+        const yCost = Number(dcT[def.cKey] || 0);
+        const yCnt = def.isMess ? Number(dcT.m || 0) : Number(def.dMap[targetDay] || 0);
+        let p7Cost = 0, p7Cnt = 0, p7Active = 0;
+        prev7Days.forEach(pd => {
+          const dc = dailyCost[pd] || {};
+          const pc = Number(dc[def.cKey] || 0);
+          const pn = def.isMess ? Number(dc.m || 0) : Number(def.dMap[pd] || 0);
+          if (pc > 0 || pn > 0) {
+            p7Cost += pc;
+            p7Cnt += pn;
+            p7Active++;
+          }
+        });
+        const avgCnt = p7Active > 0 ? (p7Cnt / p7Active) : 0;
+        const avgCpl = p7Cnt > 0 ? Math.round(p7Cost / p7Cnt) : 0;
+        const yCpl = yCnt > 0 ? Math.round(yCost / yCnt) : 0;
+        const cplPct = (avgCpl > 0 && yCpl > 0) ? Math.round(((yCpl - avgCpl) / avgCpl) * 100) : null;
+        const cntPct = avgCnt >= 1 ? Math.round(((yCnt - avgCnt) / avgCnt) * 100) : null;
+
+        let status = 'OK';
+        if (yCost > 100000 && yCnt === 0) {
+          status = 'ALERT';
+          alerts.push(`🔴 <strong>${def.name}:</strong> Chi <strong>${formatVND(yCost)} đ</strong> nhưng chưa phát sinh ${def.unit} nào (0 ${def.unit})!`);
+        } else {
+          if (cplPct !== null && cplPct > 25) {
+            status = 'ALERT';
+            alerts.push(`🔴 <strong>${def.name}:</strong> Giá/${def.unit} tăng nóng <strong>+${cplPct}%</strong> (${formatVND(yCpl)} đ vs TB 7 ngày ${formatVND(avgCpl)} đ)`);
+          }
+          if (cntPct !== null && cntPct < -30 && avgCnt >= 2) {
+            status = 'ALERT';
+            alerts.push(`🟠 <strong>${def.name}:</strong> Số ${def.unit} giảm mạnh <strong>${cntPct}%</strong> (${formatNumber(yCnt)} vs TB 7 ngày ${avgCnt.toFixed(1)})`);
+          }
+        }
+
+        cards.push({
+          ...def, yCost, yCnt, yCpl, avgCnt, avgCpl, cplPct, cntPct, status
+        });
+      });
+
+      const p = targetDay.split('-');
+      const dateDisplay = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : targetDay;
+      return { targetDay, dateDisplay, alerts, cards };
+    }
+
+    function renderMktAnomalyBanner() {
+      const banner = document.getElementById('mktAnomalyBanner');
+      if (!banner) return;
+      const res = computeMktAnomalies(null);
+      if (!res) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+
+      const lblDate = document.getElementById('mktAnomalyDateLbl');
+      const badge = document.getElementById('mktAnomalyBadge');
+      const listEl = document.getElementById('mktAnomalyAlertsList');
+      const gridEl = document.getElementById('mktAnomalyCardsGrid');
+      if (lblDate) lblDate.textContent = `Ngày ${res.dateDisplay}`;
+
+      if (res.alerts.length > 0) {
+        banner.className = 'card-sa p-3.5 sm:p-4 bg-rose-50/40 border-l-4 border-rose-600 shadow-sm';
+        if (badge) {
+          badge.className = 'px-2.5 py-1 rounded bg-rose-600 text-white font-heading font-bold text-[11px] uppercase animate-pulse';
+          badge.textContent = `🚨 ${res.alerts.length} CẢNH BÁO BẤT THƯỜNG`;
+        }
+        if (listEl) {
+          listEl.innerHTML = res.alerts.map(a => `<div class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-900">${a}</div>`).join('');
+        }
+      } else {
+        banner.className = 'card-sa p-3.5 sm:p-4 bg-emerald-50/30 border-l-4 border-emerald-500';
+        if (badge) {
+          badge.className = 'px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-heading font-bold text-[11px] uppercase';
+          badge.textContent = '✅ MKT ỔN ĐỊNH';
+        }
+        if (listEl) {
+          listEl.innerHTML = `<div class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 font-semibold">✅ Toàn bộ chỉ số Giá Data, Giá Mess &amp; Sản lượng ngày ${res.dateDisplay} đều nằm trong ngưỡng ổn định so với trung bình 7 ngày trước.</div>`;
+        }
+      }
+
+      if (gridEl) {
+        gridEl.innerHTML = res.cards.map(c => {
+          const isAlert = c.status === 'ALERT';
+          const cplDeltaHtml = c.cplPct === null ? '<span class="text-slate-400">--</span>'
+            : `<span class="${c.cplPct > 25 ? 'text-rose-600 font-extrabold' : (c.cplPct <= 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold')}">${c.cplPct > 0 ? '+' : ''}${c.cplPct}%</span>`;
+          const cntDeltaHtml = c.cntPct === null ? '<span class="text-slate-400">--</span>'
+            : `<span class="${c.cntPct < -30 ? 'text-rose-600 font-extrabold' : (c.cntPct >= 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold')}">${c.cntPct > 0 ? '+' : ''}${c.cntPct}%</span>`;
+          return `
+            <div class="p-2.5 rounded-lg bg-white border ${isAlert ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'}">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sa-navy text-[11px] uppercase">${c.name}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isAlert ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${isAlert ? '⚠️ Cần kiểm tra' : '✓ Ổn định'}</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-600">
+                <span>Giá/${c.unit}:</span>
+                <span><strong class="text-sa-navy">${formatVND(c.yCpl)} đ</strong> (${cplDeltaHtml})</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-600 mt-0.5">
+                <span>Số ${c.unit}:</span>
+                <span><strong class="text-teal-700">${formatNumber(c.yCnt)}</strong> vs TB ${c.avgCnt.toFixed(1)} (${cntDeltaHtml})</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
     function renderFourChannelTrendCharts() {
+      if (typeof renderMktAnomalyBanner === 'function') renderMktAnomalyBanner();
       const u = buildUnifiedTimeBuckets(window._lastActiveMonthData);
       const badgeEl = document.getElementById('lblFourTrendActiveGran');
       const granLabels = {
@@ -7759,6 +7938,11 @@
         ? `4. Chi phí Marketing: ${fmtVnd(fbGgCost)} (FB: ${fmtVnd(fbCost)} | GG: ${fmtVnd(ggCost)})\n   • Tổng gồm TikTok (${fmtVnd(tkCost)}): ${fmtVnd(totCost)}`
         : `4. Chi phí Marketing: ${fmtVnd(totCost)} (FB: ${fmtVnd(fbCost)} | GG: ${fmtVnd(ggCost)})`;
 
+      const anomWeb = (typeof computeMktAnomalies === 'function') ? computeMktAnomalies(targetDate) : null;
+      const anomWebLine = (anomWeb && anomWeb.alerts.length > 0)
+        ? ('🚨 CẢNH BÁO BẤT THƯỜNG MKT (vs TB 7 ngày):\n' + anomWeb.alerts.map(a => '  • ' + a.replace(/<[^>]+>/g, '')).join('\n'))
+        : '✅ Cảnh báo MKT: Giá Data/Mess & sản lượng ổn định so với TB 7 ngày.';
+
       const msg = [
         `📊 BÁO CÁO SỐ LIỆU NGÀY ${dateDisplay} - SEOUL ACADEMY`,
         `----------------------------------------`,
@@ -7767,6 +7951,7 @@
         `3. Doanh thu thực thu: ${fmtVnd(dayRev)} (${invoiceCount} phiếu thu)`,
         costLine,
         ``,
+        anomWebLine,
         `✅ Trạng thái dữ liệu: Đã kéo đúng và đủ 100% dữ liệu (API CRM & Sheet Chi phí), 0 lỗi.`,
         `🌐 Xem Dashboard: https://quantri.hethongseoulacademy.edu.vn/`
       ].join('\n');
