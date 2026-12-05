@@ -114,177 +114,6 @@
       z-index: 10;
     }
 
-    /* ==================== MOBILE-FIRST RESPONSIVE OPTIMIZATION (v3.25) ==================== */
-    html, body {
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @media (max-width: 768px) {
-      header {
-        position: static !important;
-      }
-
-      header .max-w-\[1480px\] {
-        padding-left: 0.75rem !important;
-        padding-right: 0.75rem !important;
-        padding-top: 0.5rem !important;
-        padding-bottom: 0.5rem !important;
-      }
-
-      #headerControlsBar {
-        gap: 0.375rem !important;
-      }
-
-      #headerControlsBar > button,
-      #headerControlsBar > div > button {
-        padding: 0.4rem 0.6rem !important;
-        font-size: 11px !important;
-        min-height: 34px;
-      }
-
-      nav {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 45 !important;
-      }
-
-      nav .max-w-\[1480px\] {
-        padding-left: 0.5rem !important;
-        padding-right: 0.5rem !important;
-      }
-
-      nav .tab-btn {
-        padding: 0.5rem 0.75rem !important;
-        font-size: 11.5px !important;
-        flex-shrink: 0;
-        min-height: 36px;
-      }
-
-      main {
-        padding-left: 0.625rem !important;
-        padding-right: 0.625rem !important;
-        padding-top: 0.75rem !important;
-        padding-bottom: 1.5rem !important;
-      }
-
-      .card-sa {
-        padding: 0.75rem !important;
-        border-radius: 0.625rem;
-      }
-
-      #timePresetStrip {
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 4px;
-        width: 100%;
-      }
-
-      #timePresetStrip button {
-        flex-shrink: 0 !important;
-        white-space: nowrap !important;
-        min-height: 32px;
-        padding: 0.3rem 0.6rem !important;
-      }
-
-      .multi-filter-wrapper > div[id^="menuFilter_"] {
-        position: fixed !important;
-        left: 0.75rem !important;
-        right: 0.75rem !important;
-        top: auto !important;
-        bottom: 1rem !important;
-        width: auto !important;
-        max-height: 60vh !important;
-        z-index: 80 !important;
-        box-shadow: 0 -8px 30px rgba(0, 20, 137, 0.25) !important;
-      }
-
-      #topKpiSection .card-sa {
-        padding: 0.625rem !important;
-      }
-
-      #topKpiSection .text-xl {
-        font-size: 0.95rem !important;
-        line-height: 1.25 !important;
-        word-break: break-word;
-        font-variant-numeric: tabular-nums;
-      }
-
-      #topKpiSection .text-\[9px\] {
-        font-size: 8.5px !important;
-        line-height: 1.25 !important;
-      }
-
-      .overflow-x-auto {
-        -webkit-overflow-scrolling: touch;
-      }
-
-      table th,
-      table td {
-        padding: 0.45rem 0.5rem !important;
-        font-size: 11px !important;
-        white-space: nowrap;
-      }
-
-      .overflow-x-auto table thead th:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 12;
-        background-color: #001489;
-        box-shadow: 2px 0 4px rgba(0, 0, 0, 0.12);
-      }
-
-      .overflow-x-auto table tbody td:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 5;
-        background-color: #ffffff;
-        box-shadow: 2px 0 4px rgba(0, 0, 0, 0.06);
-        max-width: 145px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .h-80 {
-        height: 15rem !important;
-      }
-      .h-72 {
-        height: 14rem !important;
-      }
-      .h-64 {
-        height: 13rem !important;
-      }
-
-      div[id^="modal"] > div {
-        max-width: calc(100vw - 1rem) !important;
-        max-height: 92vh !important;
-        margin: 0.5rem !important;
-      }
-
-      #menuHeaderToolsDropdown {
-        position: fixed !important;
-        left: 0.75rem !important;
-        right: 0.75rem !important;
-        width: auto !important;
-        top: auto !important;
-      }
-    }
-
-    @media (max-width: 400px) {
-      #topKpiSection .text-xl {
-        font-size: 0.85rem !important;
-      }
-    }
-
     /* Print / PDF Mode Styling (Chuẩn A4 cho Ban Giám Đốc) */
     @media print {
       body {
@@ -334,13 +163,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.30_20261204_085924"></script>
-  <script src="crm_data.js?v=v3.30_20261204_085924"></script>
+  <script src="crm_mapping.js?v=v3.27_20261205_070203"></script>
+  <script src="crm_data.js?v=v3.27_20261205_070203"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.30_20261204_085924') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.30_20261204_085924').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.27_20261205_070203') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.27_20261205_070203').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -369,7 +198,7 @@
 
   <!-- ==================== HEADER (BRAND STYLE GUIDE: NAVY & GOLD) ==================== -->
   <header class="bg-sa-navy text-white shadow-lg sticky top-0 z-50 border-b-2 border-sa-gold no-print">
-    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
         <!-- Logo & Title -->
@@ -383,7 +212,7 @@
               <span class="font-heading font-bold text-base sm:text-lg tracking-wider text-sa-gold">HỆ THỐNG BÁO CÁO CRM
                 BI</span>
               <span
-                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.30</span>
+                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.23</span>
             </div>
             <p class="text-[11px] text-slate-300 font-medium hidden sm:block">Quản Trị Doanh Thu, Chi Phí Marketing & Tỉ
               Lệ Chốt Tuyển Sinh</p>
@@ -391,7 +220,7 @@
         </div>
 
         <!-- Controls: Year Selector, Role Switcher, Actions -->
-        <div id="headerControlsBar" class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
 
           <!-- Year Selector -->
           <div class="flex items-center bg-sa-navyDark rounded-lg px-2 py-1 border border-slate-600">
@@ -484,11 +313,6 @@
                 class="w-full px-3.5 py-2 text-left hover:bg-blue-50 flex items-center gap-2 text-blue-700 font-bold">
                 <span>📲 Bắn Báo Cáo Telegram Ngay</span>
               </button>
-              <button type="button" id="btnConfigTelegramToken"
-                onclick="document.getElementById('menuHeaderToolsDropdown').classList.add('hidden'); configureAdminTelegramToken();"
-                class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-600 font-semibold">
-                <span>⚙️ Cấu Hình Bot Telegram (Admin)</span>
-              </button>
               <button type="button"
                 onclick="document.getElementById('menuHeaderToolsDropdown').classList.add('hidden'); triggerPrintExecutiveReport();"
                 class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-emerald-700 font-bold">
@@ -545,7 +369,8 @@
         class="mt-2.5 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between text-[11px] text-slate-300">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="hidden sm:inline">Dữ liệu tự động cập nhật: <strong>07:00 AM mỗi ngày</strong> (Cơ chế Rolling: Tháng hiện tại &amp; tháng trước đó)</span><span class="sm:hidden font-semibold">Auto 07:00 AM</span>
+          <span>Dữ liệu tự động cập nhật: <strong>07:00 AM mỗi ngày</strong> (Cơ chế Rolling: Tháng hiện tại &amp; tháng
+            trước đó)</span>
           <span class="text-sa-gold">| Cập nhật lúc: <span id="lblLastUpdated">2026-11-04 14:30</span></span>
           <span id="badgeLiveServerSync"
             class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold"
@@ -577,7 +402,7 @@
 
   <!-- ==================== MAIN NAVIGATION TABS (CONSOLIDATED 6 CORE EXECUTIVE TABS) ==================== -->
   <nav class="bg-white border-b-2 border-sa-borderGray shadow-sm sticky top-[73px] z-40 no-print">
-    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex space-x-1 sm:space-x-2 overflow-x-auto custom-scrollbar py-2">
         <button onclick="switchTab('tab-pnl')" id="nav-tab-pnl"
           class="tab-btn tab-active px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-sa-navy bg-slate-100 hover:bg-slate-200">
@@ -585,7 +410,7 @@
         </button>
         <button onclick="switchTab('tab-multiyear')" id="nav-tab-multiyear"
           class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300">
-          📈 2. Sổ P&amp;L 12 Tháng &amp; So Sánh Chu Kỳ
+          📈 2. So Sánh Cùng Kỳ &amp; Liền Kề
         </button>
         <button onclick="switchTab('tab-channel')" id="nav-tab-channel"
           class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-slate-600 hover:bg-slate-100">
@@ -615,7 +440,7 @@
   </nav>
 
   <!-- ==================== CONTENT BODY ==================== -->
-  <main class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
 
     <!-- ==================== INTERACTIVE FILTER TOOLBAR (MULTI-SELECT & INSTANT SEARCH) ==================== -->
     <section
@@ -624,8 +449,8 @@
 
         <!-- Row 1: Time Presets, Custom Date Range & Instant Universal Search -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
-          <div id="timePresetStrip" class="flex flex-wrap items-center gap-1.5 text-xs no-scrollbar">
-            <span class="font-bold text-sa-navy flex items-center gap-1 mr-1 shrink-0">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-bold text-sa-navy flex items-center gap-1 mr-1">
               <svg class="w-3.5 h-3.5 text-sa-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -653,6 +478,23 @@
             <button onclick="setTimePreset('LAST_MONTH')" id="preset-LAST_MONTH"
               class="preset-btn px-2 py-1 rounded border border-slate-300 hover:border-sa-navy text-[11px] font-medium transition">Tháng
               trước</button>
+            <select id="selQuickMonthFilter" onchange="onQuickMonthSelect(this.value)"
+              class="px-2 py-1 rounded border border-slate-300 bg-white text-sa-navy hover:border-sa-navy text-[11px] font-semibold transition cursor-pointer"
+              title="Chọn nhanh 1 tháng cụ thể để xem biểu đồ tăng giảm từng ngày của tháng đó">
+              <option value="">📅 Chọn Tháng (T1-T12)...</option>
+              <option value="1">Tháng 01 (Xem từng ngày)</option>
+              <option value="2">Tháng 02 (Xem từng ngày)</option>
+              <option value="3">Tháng 03 (Xem từng ngày)</option>
+              <option value="4">Tháng 04 (Xem từng ngày)</option>
+              <option value="5">Tháng 05 (Xem từng ngày)</option>
+              <option value="6">Tháng 06 (Xem từng ngày)</option>
+              <option value="7">Tháng 07 (Xem từng ngày)</option>
+              <option value="8">Tháng 08 (Xem từng ngày)</option>
+              <option value="9">Tháng 09 (Xem từng ngày)</option>
+              <option value="10">Tháng 10 (Xem từng ngày)</option>
+              <option value="11">Tháng 11 (Xem từng ngày)</option>
+              <option value="12">Tháng 12 (Xem từng ngày)</option>
+            </select>
             <button onclick="setTimePreset('3MONTHS')" id="preset-3MONTHS"
               class="preset-btn px-2.5 py-1 rounded border border-amber-300 bg-amber-50/60 text-amber-900 hover:border-sa-navy text-[11px] font-semibold transition"
               title="Lọc nhanh 3 tháng liền kề gần nhất (Tháng 8, 9, 10)">📅 3 tháng liền kề</button>
@@ -666,19 +508,7 @@
             </button>
           </div>
 
-          <div class="flex md:hidden items-center justify-between gap-2 w-full">
-            <button type="button" id="btnMobileFilterToggle" onclick="toggleMobileAdvancedFilters()"
-              class="flex items-center justify-center gap-1.5 bg-sa-navy text-sa-gold px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm border border-sa-gold/50 shrink-0">
-              <span>🎛️ Bộ Lọc Nâng Cao</span>
-              <span id="lblMobileFilterArrow">▾</span>
-            </button>
-            <button type="button" onclick="resetAllFilters()"
-              class="bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 shrink-0">
-              🔄 Đặt Lại
-            </button>
-          </div>
-
-          <div id="mobileDateRangeWrap" class="hidden md:flex flex-wrap items-center gap-1.5 text-xs w-full md:w-auto">
+          <div class="flex items-center gap-1.5 text-xs">
             <span class="text-slate-500 text-[11px]">Tùy chọn ngày:</span>
             <input type="date" id="filterStartDate" onchange="onCustomDateChange()"
               class="border border-slate-300 rounded px-2 py-0.5 text-xs text-slate-700 bg-white focus:outline-none focus:ring-1 focus:ring-sa-navy">
@@ -700,8 +530,8 @@
           </div>
         </div>
 
-        <!-- Row 2: Multi-Select Checkbox Dropdown Filters (Collapsible on Mobile) -->
-        <div id="mobileMultiFiltersWrap" class="hidden md:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+        <!-- Row 2: Multi-Select Checkbox Dropdown Filters -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
           <!-- Filter 1: Cơ Sở -->
           <div class="relative multi-filter-wrapper" id="wrapFilter_branch">
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Cơ Sở (Chọn
@@ -856,7 +686,7 @@
     </section>
 
     <!-- TOP KPI CARDS (INCLUDES EXPLICIT INLINE FORMULA LOGIC & THOUSAND-ROUNDED DISPLAY) -->
-    <section id="topKpiSection" class="grid grid-cols-2 lg:grid-cols-6 gap-2 sm:gap-3">
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
       <!-- Card 1: Doanh Thu Thực Đạt -->
       <div id="kpiCardRev" class="card-sa p-3.5 relative group flex flex-col justify-between">
         <div>
@@ -1013,7 +843,86 @@
     <!-- ========================================================================= -->
     <section id="tab-pnl" class="tab-content space-y-5">
 
+      <!-- ==================== PHÂN KHU 1.1: BẢNG TỔNG HỢP QUẢN TRỊ P&L 12 THÁNG & 4 QUÝ (ĐƯA LÊN ĐẦU TIÊN ĐỂ THEO DÕI TRỰC DIỆN) ==================== -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-sa-navy/15 pb-2">
+          <div class="flex items-center gap-2">
+            <span
+              class="px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase shadow-sm">PHÂN
+              KHU 1.1</span>
+            <h2 class="text-base sm:text-lg font-heading font-bold text-sa-navy uppercase">
+              SỔ QUẢN TRỊ TỔNG HỢP P&amp;L 12 THÁNG &amp; 4 QUÝ (<span id="tableYearTitle">2026</span>)
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button"
+              onclick="document.getElementById('wrapCollapsiblePacingSim').classList.toggle('hidden')"
+              class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+              🎛️ Mở / Thu gọn: Dự Báo Cuối Kỳ &amp; Mô Phỏng Kịch Bản What-If
+            </button>
+            <button onclick="switchTab('tab-multiyear')"
+              class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+              ⚖️ So Sánh 3 Tháng / 3 Tuần Liền Kề &amp; Cùng Kỳ
+            </button>
+            <button onclick="exportCurrentTableExcel()"
+              class="bg-sa-navy hover:bg-sa-navyDark text-sa-gold text-xs font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+              📥 Xuất Sổ Quản Trị Ra Excel
+            </button>
+          </div>
+        </div>
 
+        <div class="card-sa p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
+            <p class="text-[11px] text-slate-600">
+              📐 <strong>Chuẩn hiển thị:</strong> Đơn vị tiền <strong>VNĐ đầy đủ đến hàng đơn vị</strong>. 👆
+              <strong>Đối soát 1-Click:</strong> Bấm trực tiếp vào con số ở dòng <span
+                class="underline decoration-sa-gold font-bold text-sa-navy">Tổng data</span> hoặc <span
+                class="underline decoration-sa-gold font-bold text-sa-navy">Số học viên mới</span> để mở danh sách chi
+              tiết từng hồ sơ.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
+            <table id="tblManagement" class="min-w-full text-xs text-left divide-y divide-slate-200">
+              <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] tracking-wider uppercase">
+                <tr>
+                  <th class="py-3 px-3 sticky left-0 bg-sa-navy z-20 border-r border-slate-700 min-w-[210px]">CHỈ SỐ
+                    QUẢN TRỊ &amp; CÔNG THỨC</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 1</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 2</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 3</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ I</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 4</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 5</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 6</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ II</th>
+                  <th
+                    class="py-3 px-2 text-center min-w-[105px] bg-sa-navyDark text-yellow-300 border-x border-slate-700">
+                    QUÝ I + II</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 7</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 8</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 9</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ III</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 10</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 11</th>
+                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 12</th>
+                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
+                    QUÝ IV</th>
+                  <th
+                    class="py-3 px-3 text-center min-w-[120px] bg-sa-gold text-sa-navy font-bold border-l border-yellow-500">
+                    CẢ NĂM</th>
+                </tr>
+              </thead>
+              <tbody id="tblManagementBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
       <!-- ==================== NGĂN KÉO THU GỌN MẶC ĐỊNH: DỰ BÁO PACING & BỘ MÔ PHỎNG KỊCH BẢN WHAT-IF ==================== -->
       <div id="wrapCollapsiblePacingSim" class="hidden space-y-4">
@@ -1187,155 +1096,81 @@
         </div>
       </div>
 
-      <!-- ==================== CẢNH BÁO TỰ ĐỘNG BẤT THƯỜNG MKT (HÔM QUA VS. TB 7 NGÀY - v3.28) ==================== -->
-      <div id="mktAnomalyBanner" class="card-sa p-3.5 sm:p-4 bg-white border-l-4 border-sa-gold">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pb-2.5 border-b border-slate-200/80">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="mktAnomalyBadge" class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-heading font-bold text-[11px] uppercase">
-              ✅ ĐANG QUÉT BẤT THƯỜNG MKT
-            </span>
-            <h3 class="text-sm sm:text-base font-heading font-bold text-sa-navy uppercase">
-              CẢNH BÁO BẤT THƯỜNG MKT (<span id="mktAnomalyDateLbl">Ngày gần nhất</span> vs. TB 7 Ngày Liền Trước)
-            </h3>
-          </div>
-          <span class="text-[10.5px] text-slate-500">
-            📐 <strong>Ngưỡng cảnh báo đỏ:</strong> Giá/Data (hoặc Mess) tăng <strong>&gt; +25%</strong> • Sản lượng Data/Mess giảm <strong>&lt; -30%</strong> • Chi tiền nhưng 0 số
-          </span>
-        </div>
-        <div id="mktAnomalyAlertsList" class="mt-2.5 space-y-1.5 text-xs"></div>
-        <div id="mktAnomalyCardsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 text-xs"></div>
-      </div>
-
-      <!-- ==================== PHÂN KHU 1.1: HỆ THỐNG BIỂU ĐỒ XU HƯỚNG THỜI GIAN FULL-WIDTH (v3.26) ==================== -->
+      <!-- ==================== PHÂN KHU 1.3: HỆ THỐNG BIỂU ĐỒ XU HƯỚNG THỜI GIAN (GOM GỌN 1 KHUNG CHUYỂN ĐỔI NHANH v3.23) ==================== -->
       <div class="space-y-4" id="sectionPnlCharts">
         <div
           class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 border-b-2 border-sa-navy/15 pb-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span
               class="px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase shadow-sm">PHÂN
-              KHU 1.1</span>
+              KHU 1.2</span>
             <h2 class="text-base sm:text-lg font-heading font-bold text-sa-navy uppercase">
               BIỂU ĐỒ XU HƯỚNG THỜI GIAN
             </h2>
-            <span id="lblFourTrendActiveGran"
-              class="px-2.5 py-0.5 rounded-full bg-blue-50 text-sa-navy border border-blue-200 text-[11px] font-bold">
-              ⚡ Tự động theo bộ lọc
+            <span id="lblTimeChartGranBadge"
+              class="px-2 py-0.5 rounded bg-blue-50 text-sa-navy border border-blue-200 text-[11px] font-bold">
+              📅 Đang xem: Theo Tháng (T1 → T12)
             </span>
+            <button type="button" id="btnToggleChartLabels" onclick="toggleDirectChartLabels()"
+              class="no-print px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-[11px] font-bold shadow-sm transition flex items-center gap-1"
+              title="Bật/tắt hiển thị số liệu làm tròn trực tiếp bên trong biểu đồ">
+              🔢 Hiện số trên biểu đồ: BẬT
+            </button>
           </div>
-
-          <div class="flex flex-wrap items-center gap-1.5 no-print">
-            <!-- View Mode Switcher (Mặc định hiện đồng bộ toàn bộ biểu đồ cốt lõi) -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <!-- Unified Granularity Switcher (Applies to ALL 4 Time Charts) -->
+            <div class="flex flex-wrap items-center gap-1 bg-amber-50/80 p-1 rounded-xl border border-amber-300 shadow-sm">
+              <span class="text-[11px] font-bold text-sa-navy px-1.5">Đơn vị trục thời gian:</span>
+              <button type="button" onclick="setTimeChartGranularity('DAY')" id="btnGran_DAY"
+                class="gran-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition"
+                title="Xem tăng giảm theo từng ngày (Tự động bật khi lọc Tháng này / Tháng trước / Ngày cụ thể)">
+                🕒 Theo Ngày
+              </button>
+              <button type="button" onclick="setTimeChartGranularity('WEEK')" id="btnGran_WEEK"
+                class="gran-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
+                📆 Theo Tuần
+              </button>
+              <button type="button" onclick="setTimeChartGranularity('MONTH')" id="btnGran_MONTH"
+                class="gran-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition"
+                title="Xem theo 12 tháng (Tự động bật khi lọc Cả năm)">
+                📅 Theo Tháng (T1 → T12)
+              </button>
+            </div>
+            <!-- 4-in-1 Time Chart Switcher Buttons -->
             <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-              <button type="button" id="btnTimeChartTab_ALL" onclick="switchTimeChartSubTab('ALL')"
-                class="timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition">
-                👁️ Hiện Tất Cả (Đồng bộ)
-              </button>
-              <button type="button" id="btnTimeChartTab_0" onclick="switchTimeChartSubTab(0)"
-                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-                📈 Chỉ 4 Biểu Đồ Data &amp; Mess
-              </button>
               <button type="button" id="btnTimeChartTab_1" onclick="switchTimeChartSubTab(1)"
-                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-                📊 Chỉ Target &amp; % CP/DT
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition">
+                📊 1. Doanh Thu, Target &amp; % CP/DT
               </button>
               <button type="button" id="btnTimeChartTab_2" onclick="switchTimeChartSubTab(2)"
                 class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
-                👥 Chỉ Data, HV &amp; CVR
+                👥 2. Số Data, Học Viên &amp; Tỷ Lệ Chốt
               </button>
-            </div>
-
-            <button type="button"
-              onclick="document.getElementById('wrapCollapsiblePacingSim').classList.toggle('hidden')"
-              class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-              🎛️ Dự Báo &amp; What-If
-            </button>
-            <button type="button" onclick="switchTab('tab-multiyear')"
-              class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-              📋 Mở Sổ P&amp;L 12 Tháng (Tab 2)
-            </button>
-          </div>
-        </div>
-
-        <!-- PANEL 0 (MẶC ĐỊNH HIỂN THỊ FULL-WIDTH): 4 BIỂU ĐỒ DATA TỔNG NGUỒN, DATA GOOGLE, DATA FACEBOOK & MESS FACEBOOK -->
-        <div id="panelTimeChart_0" class="space-y-4">
-          <div class="card-sa p-3 bg-gradient-to-r from-slate-50 via-white to-blue-50/40 flex flex-wrap items-center justify-between gap-2 no-print">
-            <div class="text-[11px] text-slate-600">
-              📐 <strong>Trục thời gian thông minh:</strong> Tự động nhảy theo bộ lọc (<strong>Cả năm / nhiều tháng ➔ Từng Tháng</strong> | <strong>Lọc tuần ➔ Từng Tuần</strong> | <strong>Lọc tháng cụ thể / khoảng ngày ➔ Từng Ngày</strong>). Rê chuột hoặc chạm vào từng điểm để xem chính xác từng đồng.
-            </div>
-            <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 shrink-0">
-              <button type="button" id="btnFourGran_AUTO" onclick="setFourTrendGranularity('AUTO')"
-                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-bold bg-sa-navy text-sa-gold shadow-sm transition">
-                🤖 Tự động
+              <button type="button" id="btnTimeChartTab_3" onclick="switchTimeChartSubTab(3)"
+                class="timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition">
+                🏷️ 3. Giá Data Paid vs. Tổng
               </button>
-              <button type="button" id="btnFourGran_MONTH" onclick="setFourTrendGranularity('MONTH')"
-                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
-                📅 Theo Tháng
+              <button type="button" id="btnTimeChartTab_ALL" onclick="switchTimeChartSubTab('ALL')"
+                class="timechart-tab-btn px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">
+                👁️ Tất Cả
               </button>
-              <button type="button" id="btnFourGran_WEEK" onclick="setFourTrendGranularity('WEEK')"
-                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
-                📆 Theo Tuần
-              </button>
-              <button type="button" id="btnFourGran_DAY" onclick="setFourTrendGranularity('DAY')"
-                class="four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
-                🕒 Theo Ngày
-              </button>
-            </div>
-          </div>
-
-          <!-- Chart 1: DATA TỔNG NGUỒN -->
-          <div class="card-sa p-3 sm:p-4 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
-                DATA TỔNG NGUỒN
-              </div>
-              <div id="metaTrendTotalSource" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
-            </div>
-            <div class="h-[290px] sm:h-[340px] w-full">
-              <canvas id="chartTrendTotalSource"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 2: DATA GOOGLE -->
-          <div class="card-sa p-3 sm:p-4 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
-                DATA GOOGLE
-              </div>
-              <div id="metaTrendGoogle" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
-            </div>
-            <div class="h-[290px] sm:h-[340px] w-full">
-              <canvas id="chartTrendGoogle"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 3: DATA FACEBOOK -->
-          <div class="card-sa p-3 sm:p-4 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
-                DATA FACEBOOK
-              </div>
-              <div id="metaTrendFacebook" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
-            </div>
-            <div class="h-[290px] sm:h-[340px] w-full">
-              <canvas id="chartTrendFacebook"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 4: MESS FACEBOOK -->
-          <div class="card-sa p-3 sm:p-4 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="inline-flex items-center bg-sa-navy text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase px-5 py-1.5 rounded-sm shadow-sm">
-                MESS FACEBOOK
-              </div>
-              <div id="metaTrendMessFb" class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-700"></div>
-            </div>
-            <div class="h-[290px] sm:h-[340px] w-full">
-              <canvas id="chartTrendMessFb"></canvas>
             </div>
           </div>
         </div>
 
-        <!-- PANEL 1: 2 Biểu Đồ Đối Soát Target & Tỷ lệ CP/DT đặt cạnh nhau -->
+        <!-- Quick Peak / Average / Interactive Drill-Down Strip (v3.26) -->
+        <div id="timeChartSummaryStrip"
+          class="bg-gradient-to-r from-blue-50/80 via-white to-amber-50/70 border border-blue-200/80 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+          <div id="timeChartSummaryStats" class="flex flex-wrap items-center gap-3 text-slate-700">
+            <span>🏆 <strong>Đỉnh Doanh thu:</strong> --</span>
+            <span>📊 <strong>Trung bình/kỳ:</strong> --</span>
+          </div>
+          <div class="text-[11px] font-semibold text-sa-navy flex items-center gap-1">
+            <span>👆 <strong>Mẹo:</strong> Bấm trực tiếp vào bất kỳ cột nào trên biểu đồ để xem danh sách Học viên &amp; Data của ngày/tháng đó</span>
+          </div>
+        </div>
+
+        <!-- PANEL 1: 2 Biểu Đồ Đối Soát Target & Tỷ lệ CP/DT đặt cạnh nhau (Mặc định hiển thị) -->
         <div id="panelTimeChart_1" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="card-sa p-5">
             <div class="flex items-center justify-between mb-3">
@@ -1370,7 +1205,7 @@
         </div>
 
         <!-- PANEL 2: BIỂU ĐỒ THỜI GIAN #3: TỈ LỆ CHỐT, SỐ HỌC VIÊN & SỐ DATA (Thu gọn mặc định, bấm nút #2 để mở) -->
-        <div id="panelTimeChart_2" class="card-sa p-5 border-t-4 border-sa-navy">
+        <div id="panelTimeChart_2" class="hidden card-sa p-5 border-t-4 border-sa-navy">
           <div
             class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
             <div>
@@ -1392,10 +1227,7 @@
               </p>
             </div>
 
-            <!-- Synced Indicator -->
-            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-sa-navy border border-blue-200 text-[11px] font-bold self-start lg:self-center">
-              🔗 Đã đồng bộ khung Tháng / Tuần / Ngày theo Bộ lọc chung
-            </span>
+            <!-- Granularity Switcher moved to PHÂN KHU 1.2 Header -->
           </div>
 
           <!-- 4 Summary Mini-KPIs for Chart #3 -->
@@ -1436,6 +1268,157 @@
 
           <div class="h-80">
             <canvas id="chartTimeDataStudentCvr"></canvas>
+          </div>
+        </div>
+
+        <!-- PANEL 3: BIỂU ĐỒ THỜI GIAN #4: DATA, TỔNG CHI PHÍ & GIÁ DATA CÁC NGUỒN TRẢ PHÍ VS TỔNG NGUỒN (Thu gọn mặc định, bấm nút #3 để mở) -->
+        <div id="panelTimeChart_3" class="hidden card-sa p-5 border-t-4 border-emerald-600">
+          <div
+            class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Biểu Đồ Thời Gian
+                  #4</span>
+                <span
+                  class="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold border border-emerald-300">Paid
+                  Ads vs. Tổng Nguồn</span>
+              </div>
+              <h3 class="text-base font-heading font-bold text-sa-navy mt-0.5">
+                4. DIỄN BIẾN THỜI GIAN: SỐ DATA, TỔNG CHI PHÍ &amp; GIÁ DATA (NGUỒN TRẢ PHÍ VS. TỔNG NGUỒN)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                📐 <strong>Logic:</strong>
+                <code>Giá Data Nguồn Trả Phí (CPL Paid) = Tổng Chi Phí Ads ÷ Số Data Nguồn Trả Phí (FB/GG/TikTok/Zalo)</code>
+                | <code>Giá Data Tổng Nguồn (CPL Tổng) = Tổng Chi Phí Ads ÷ Tổng Data Toàn Hệ Thống</code>. Đơn vị tiền:
+                <strong>VNĐ (đầy đủ đến hàng đơn vị)</strong>.
+              </p>
+            </div>
+
+            <!-- Source Mode Switcher -->
+            <div
+              class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 self-start lg:self-center">
+              <button type="button" onclick="setPaidChartSourceMode('COMPARE')" id="btnSrcMode_COMPARE"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-bold bg-sa-navy text-sa-gold shadow-sm transition">
+                🔄 Trả Phí vs. Tổng Nguồn
+              </button>
+              <button type="button" onclick="setPaidChartSourceMode('PAID')" id="btnSrcMode_PAID"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
+                💳 Chỉ Nguồn Trả Phí
+              </button>
+              <button type="button" onclick="setPaidChartSourceMode('TOTAL')" id="btnSrcMode_TOTAL"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition">
+                🌐 Chỉ Tổng Nguồn
+              </button>
+              <button type="button" onclick="setPaidChartSourceMode('FB')" id="btnSrcMode_FB"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-blue-700 hover:bg-white transition">
+                📘 Facebook
+              </button>
+              <button type="button" onclick="setPaidChartSourceMode('GG')" id="btnSrcMode_GG"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-rose-700 hover:bg-white transition">
+                📕 Google
+              </button>
+              <button type="button" onclick="setPaidChartSourceMode('TK')" id="btnSrcMode_TK"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-emerald-700 hover:bg-white transition">
+                🎵 TikTok
+              </button>
+              <button type="button" onclick="setPaidChartSourceMode('ZL')" id="btnSrcMode_ZL"
+                class="srcmode-btn px-2.5 py-1 rounded text-[11px] font-semibold text-sky-700 hover:bg-white transition">
+                💬 Zalo
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Summary Mini-KPIs for Chart #4 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 text-xs">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Tổng Chi Phí Quảng Cáo</div>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="ts2TotalCost" class="text-lg font-heading font-bold text-sa-navy">0</span>
+                <span class="text-[10px] text-slate-500">đ</span>
+              </div>
+              <div class="text-[10px] text-slate-500 mt-0.5" id="ts2CostNote">Ngân sách thực chi kỳ đang xem</div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-blue-50/50 border border-blue-200">
+              <div class="text-[10px] font-bold text-blue-800 uppercase">Data Trả Phí / Tổng Data</div>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="ts2PaidDataVal" class="text-lg font-heading font-bold text-blue-800">0</span>
+                <span class="text-xs text-slate-400">/</span>
+                <span id="ts2TotalDataVal" class="text-sm font-heading font-bold text-slate-700">0 data</span>
+              </div>
+              <div class="text-[10px] text-blue-700 font-semibold mt-0.5" id="ts2PaidSharePct">Tỷ trọng Paid Ads: 0%
+                tổng nguồn</div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200">
+              <div class="text-[10px] font-bold text-orange-900 uppercase">Giá 1 Data Nguồn Trả Phí (CPL Paid)</div>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="ts2PaidCpl" class="text-lg font-heading font-bold text-orange-700">0</span>
+                <span class="text-[10px] text-orange-800">đ/data</span>
+              </div>
+              <div class="text-[10px] text-slate-500 mt-0.5">📐 <code>= Tổng Chi Phí ÷ Data Trả Phí</code></div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
+              <div class="text-[10px] font-bold text-emerald-900 uppercase">Giá 1 Data Tổng Nguồn (CPL Tổng)</div>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="ts2TotalCpl" class="text-lg font-heading font-bold text-emerald-700">0</span>
+                <span class="text-[10px] text-emerald-800">đ/data</span>
+              </div>
+              <div class="text-[10px] text-emerald-700 font-semibold mt-0.5" id="ts2CplSavingNote">📐
+                <code>= Tổng Chi Phí ÷ Tổng Data</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-80">
+            <canvas id="chartTimeCostDataCpl"></canvas>
+          </div>
+
+          <!-- Bảng Đối Chiếu Theo Tháng (Thu gọn mặc định để tối ưu giao diện, bấm 1 nút để mở) -->
+          <div class="mt-4 pt-3 border-t border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="text-xs font-bold text-sa-navy flex items-center gap-1.5">
+                <span>📋 Bảng Đối Chiếu Chi Tiết Theo Tháng: Nguồn Trả Phí (Paid Ads) vs. Nguồn Tự Nhiên vs. Tổng
+                  Nguồn</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button"
+                  onclick="document.getElementById('wrapPaidVsTotalTable').classList.toggle('hidden')"
+                  class="text-[11px] font-bold text-sa-navy hover:underline bg-slate-100 px-2.5 py-1 rounded border border-slate-300">
+                  👁️ Mở / Thu gọn Bảng Đối Chiếu Nguồn
+                </button>
+                <button type="button"
+                  onclick="exportTableToExcel('tblPaidVsTotalMonthly', 'Chi_Phi_Gia_Data_Tra_Phi_vs_Tong_Nguon')"
+                  class="text-[11px] font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded border border-emerald-300">
+                  📥 Xuất Excel
+                </button>
+              </div>
+            </div>
+
+            <div id="wrapPaidVsTotalTable"
+              class="hidden overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
+              <table id="tblPaidVsTotalMonthly" class="min-w-full text-xs text-left divide-y divide-slate-200">
+                <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase">
+                  <tr>
+                    <th class="py-2 px-3">Tháng</th>
+                    <th class="py-2 px-3 text-right">Tổng Chi Phí (VNĐ)</th>
+                    <th class="py-2 px-3 text-right bg-orange-900/40 text-sa-gold">Data Nguồn Trả Phí</th>
+                    <th class="py-2 px-3 text-right bg-orange-900/40 text-sa-gold">Giá Data Trả Phí (VNĐ)</th>
+                    <th class="py-2 px-3 text-right">Data Tự Nhiên / Web / Nội Bộ</th>
+                    <th class="py-2 px-3 text-right bg-emerald-900/40 text-emerald-200">Tổng Data Toàn Hệ Thống</th>
+                    <th class="py-2 px-3 text-right bg-emerald-900/40 text-emerald-200">Giá Data Tổng Nguồn (VNĐ)</th>
+                    <th class="py-2 px-3 text-right">Số Học Viên</th>
+                    <th class="py-2 px-3 text-right">Tỉ Lệ Chốt (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="tblPaidVsTotalMonthlyBody"
+                  class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -1969,6 +1952,19 @@
         </div>
       </div>
 
+      <div class="card-sa p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-heading font-bold text-sa-navy text-sm">Top 10 Chuyên Viên Có Doanh Thu Cao Nhất</h3>
+          <button type="button" onclick="document.getElementById('wrapSalesChartBox').classList.toggle('hidden')"
+            class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1 rounded-lg border border-slate-300 transition no-print">
+            👁️ Mở / Thu gọn Biểu Đồ Top 10
+          </button>
+        </div>
+        <div id="wrapSalesChartBox" class="hidden h-80">
+          <canvas id="chartSalesRevenue"></canvas>
+        </div>
+      </div>
+
     </section>
 
     <!-- ========================================================================= -->
@@ -2023,7 +2019,7 @@
           </div>
         </div>
         <div class="card-sa p-5 lg:col-span-2">
-          <h3 class="font-heading font-bold text-sa-navy text-sm mb-3">Doanh Thu Theo Loại Phiếu Thu &amp; Thời Gian (Tháng/Tuần/Ngày) <span
+          <h3 class="font-heading font-bold text-sa-navy text-sm mb-3">Doanh Thu Theo Loại Phiếu Thu &amp; Tháng <span
               class="text-[10px] font-normal text-slate-400">(Đơn vị: VNĐ)</span></h3>
           <div class="h-80"><canvas id="chartInvoiceTypeMonthly"></canvas></div>
         </div>
@@ -2489,86 +2485,24 @@
           </table>
         </div>
       </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card-sa p-5">
+          <h3 class="font-heading font-bold text-sa-navy text-sm mb-3">Tỷ Trọng Số Lượng Lead Theo Kênh Tiếp Thị</h3>
+          <div class="h-72"><canvas id="chartChannelLeadsDoughnut"></canvas></div>
+        </div>
+        <div class="card-sa p-5">
+          <h3 class="font-heading font-bold text-sa-navy text-sm mb-3">Doanh Thu Đóng Góp Theo Kênh Tiếp Thị <span
+              class="text-[10px] font-normal text-slate-400">(VNĐ)</span></h3>
+          <div class="h-72"><canvas id="chartChannelRevenueBar"></canvas></div>
+        </div>
+      </div>
     </section>
 
     <!-- ========================================================================= -->
     <!-- TAB 2: SO SÁNH CÙNG KỲ, 3 THÁNG/TUẦN LIỀN KỀ & 3 CHU KỲ NĂM -->
     <!-- ========================================================================= -->
     <section id="tab-multiyear" class="tab-content hidden space-y-6">
-
-      <!-- ==================== SỔ P&amp;L ĐỦ 12 THÁNG: BẢNG TỔNG HỢP QUẢN TRỊ P&L 12 THÁNG & 4 QUÝ (ĐƯA LÊN ĐẦU TIÊN ĐỂ THEO DÕI TRỰC DIỆN) ==================== -->
-      <div class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-sa-navy/15 pb-2">
-          <div class="flex items-center gap-2">
-            <span
-              class="px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase shadow-sm">SỔ P&amp;L ĐỦ 12 THÁNG</span>
-            <h2 class="text-base sm:text-lg font-heading font-bold text-sa-navy uppercase">
-              SỔ QUẢN TRỊ TỔNG HỢP P&amp;L 12 THÁNG &amp; 4 QUÝ (<span id="tableYearTitle">2026</span>)
-            </h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 text-[11px] font-bold">
-              ✅ Luôn hiển thị đủ 12 Tháng &amp; 4 Quý (không bị cắt khi lọc ngày/tháng)
-            </span>
-            <button onclick="exportCurrentTableExcel()"
-              class="bg-sa-navy hover:bg-sa-navyDark text-sa-gold text-xs font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
-              📥 Xuất Sổ Quản Trị Ra Excel
-            </button>
-          </div>
-        </div>
-
-        <div class="card-sa p-4">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
-            <p class="text-[11px] text-slate-600">
-              📐 <strong>Chuẩn hiển thị:</strong> Đơn vị tiền <strong>VNĐ đầy đủ đến hàng đơn vị</strong>. 👆
-              <strong>Đối soát 1-Click:</strong> Bấm trực tiếp vào con số ở dòng <span
-                class="underline decoration-sa-gold font-bold text-sa-navy">Tổng data</span> hoặc <span
-                class="underline decoration-sa-gold font-bold text-sa-navy">Số học viên mới</span> để mở danh sách chi
-              tiết từng hồ sơ.
-            </p>
-          </div>
-
-          <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
-            <table id="tblManagement" class="min-w-full text-xs text-left divide-y divide-slate-200">
-              <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] tracking-wider uppercase">
-                <tr>
-                  <th class="py-3 px-3 sticky left-0 bg-sa-navy z-20 border-r border-slate-700 min-w-[210px]">CHỈ SỐ
-                    QUẢN TRỊ &amp; CÔNG THỨC</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 1</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 2</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 3</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ I</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 4</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 5</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 6</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ II</th>
-                  <th
-                    class="py-3 px-2 text-center min-w-[105px] bg-sa-navyDark text-yellow-300 border-x border-slate-700">
-                    QUÝ I + II</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 7</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 8</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 9</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ III</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 10</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 11</th>
-                  <th class="py-3 px-2 text-center min-w-[90px]">Tháng 12</th>
-                  <th class="py-3 px-2 text-center min-w-[100px] bg-sa-navyDark text-sa-gold border-x border-slate-700">
-                    QUÝ IV</th>
-                  <th
-                    class="py-3 px-3 text-center min-w-[120px] bg-sa-gold text-sa-navy font-bold border-l border-yellow-500">
-                    CẢ NĂM</th>
-                </tr>
-              </thead>
-              <tbody id="tblManagementBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
-                <!-- Dynamically populated via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
       <!-- BỘ SO SÁNH CÙNG KỲ & KỲ LIỀN KỀ TÙY CHỌN (FLEXIBLE PERIOD COMPARATOR) -->
       <div id="flexComparePanel"
         class="card-sa p-5 border-t-4 border-sa-gold bg-gradient-to-br from-white via-yellow-50/15 to-slate-50/40 space-y-4">
@@ -2990,6 +2924,92 @@
         <div id="funnelVisualContainer" class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center"></div>
       </div>
 
+      <!-- HẠNG MỤC TỐI ƯU #3: ĐỐI SÁNH HIỆU QUẢ CHUYỂN ĐỔI LEAD CÓ NHÓM NGÀNH VS. LEAD KHUYẾT NHÓM NGÀNH (4.397 LEAD) -->
+      <div class="card-sa p-5 border-t-4 border-sa-gold">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-heading font-bold text-sa-navy text-sm uppercase flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sa-gold"></span>
+              ĐỐI SÁNH CHẤT LƯỢNG CHUYỂN ĐỔI: LEAD CÓ NHÓM NGÀNH HỌC VS. LEAD KHUYẾT NHÓM NGÀNH HỌC (SAU KHI MỞ QUYỀN
+              API)
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              📐 <strong>Logic phân tích:</strong> Tách riêng tệp Lead có điền ngành học quan tâm
+              (<code>program_group_data != rỗng</code>) và tệp <strong>4.397 Lead khuyết nhóm ngành</strong> vừa khôi
+              phục từ API để đánh giá chất lượng chuyển đổi.
+            </p>
+          </div>
+        </div>
+        <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
+          <table class="min-w-full text-xs text-left divide-y divide-slate-200">
+            <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase">
+              <tr>
+                <th class="py-2.5 px-3">Phân Nhóm Hồ Sơ Lead</th>
+                <th class="py-2.5 px-3 text-right">Số Lượng Lead</th>
+                <th class="py-2.5 px-3 text-right">Tỷ Trọng (%)</th>
+                <th class="py-2.5 px-3 text-right">Đã Tư Vấn / Kết Nối</th>
+                <th class="py-2.5 px-3 text-right">Khách Đến Trường</th>
+                <th class="py-2.5 px-3 text-right">Học Viên Nhập Học</th>
+                <th class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Tỉ Lệ Chốt CVR (%)</th>
+                <th class="py-2.5 px-3 text-right">Doanh Thu (VNĐ)</th>
+              </tr>
+            </thead>
+            <tbody id="tblProgramGroupCompareBody"
+              class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HẠNG MỤC MỚI V3.21: ĐỐI SÁNH CHẤT LƯỢNG LEAD TỰ ĐỘNG (BOOKING WEBSITE) VS. LEAD TƯ VẤN VIÊN NHẬP TAY (CREATED_BY_DATA) -->
+      <div class="card-sa p-5 border-t-4 border-teal-600">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-heading font-bold text-sa-navy text-sm uppercase flex items-center gap-2">
+              🌐 ĐỐI SÁNH HIỆU QUẢ LEAD ĐỔ TỰ ĐỘNG (<code>Booking Website</code>) VS. LEAD TƯ VẤN VIÊN / HỆ THỐNG NHẬP
+              (<code>created_by_data</code>)
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              📐 <strong>Logic phân tích:</strong> Tách riêng tệp khách hàng chủ động để lại thông tin qua
+              <code>Booking Website</code> và tệp khách hàng do đội ngũ Tư vấn viên / Trực Page nhập lên CRM để đo lường
+              tỷ lệ nghe máy và tỷ lệ chốt thực tế.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button"
+              onclick="document.getElementById('wrapLeadCreatorCompareBox').classList.toggle('hidden')"
+              class="text-[11px] font-bold text-teal-900 bg-teal-50 hover:bg-teal-100 px-2.5 py-1 rounded border border-teal-300">
+              👁️ Mở / Thu gọn Bảng
+            </button>
+            <button onclick="exportTableToExcel('tblLeadCreatorCompare', 'Doi_Sanh_Lead_Booking_Website_vs_Sale_Nhap')"
+              class="text-[11px] font-bold text-sa-navy bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded border border-slate-300">
+              📥 Xuất Excel
+            </button>
+          </div>
+        </div>
+        <div id="wrapLeadCreatorCompareBox"
+          class="hidden overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
+          <table id="tblLeadCreatorCompare" class="min-w-full text-xs text-left divide-y divide-slate-200">
+            <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase">
+              <tr>
+                <th class="py-2.5 px-3">Kênh Khởi Tạo Hồ Sơ Lead (<code>created_by_data</code>)</th>
+                <th class="py-2.5 px-2 text-right">Số Lượng Lead</th>
+                <th class="py-2.5 px-2 text-right">Tỷ Trọng (%)</th>
+                <th class="py-2.5 px-2 text-right bg-indigo-950 text-indigo-200">Tỷ Lệ Nghe Máy (%)</th>
+                <th class="py-2.5 px-2 text-right">Khách Đến Trường</th>
+                <th class="py-2.5 px-2 text-right">Học Viên Nhập Học</th>
+                <th class="py-2.5 px-2 text-right bg-sa-navyDark text-sa-gold">Tỉ Lệ Chốt CVR (%)</th>
+                <th class="py-2.5 px-3 text-right">Doanh Thu (VNĐ)</th>
+              </tr>
+            </thead>
+            <tbody id="tblLeadCreatorCompareBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Bảng nguồn chi tiết đã hợp nhất sang Tab 2 (Kênh MKT & Nguồn Data) để tránh trùng lặp -->
       <div class="hidden"><span id="sourceYearTitle">2026</span>
         <table>
@@ -3036,39 +3056,11 @@
             <span class="text-xs text-slate-400">Đơn vị tiền: VNĐ</span>
           </div>
           <div class="h-80"><canvas id="chartBranches"></canvas></div>
-                    <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-500">📐 Chi tiết Lead, Khách đến, HV chốt, CVR% &amp; Doanh thu từng cơ sở</span>
-            <button onclick="exportTableToExcel('tblGeoDistribution', 'Hieu_Suat_11_Co_So_Seoul_Academy')"
-              class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-300 transition no-print shrink-0">
-              📥 Xuất Excel Cơ Sở
-            </button>
-          </div>
-          <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
-          <table id="tblGeoDistribution" class="min-w-full text-xs text-left divide-y divide-slate-200">
-            <thead
-              class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase tracking-wider select-none cursor-pointer">
-              <tr>
-                <th onclick="sortTable('tblGeoDistribution', 0, false)" class="py-3 px-3">Khu Vực / Cơ Sở <span
-                    class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblGeoDistribution', 1, true)" class="py-3 px-2 text-right">Tổng Lead Tiếp Nhận
-                  <span class="sort-arrow">⇅</span>
-                </th>
-                <th onclick="sortTable('tblGeoDistribution', 2, true)" class="py-3 px-2 text-right">Khách Đã Đến Trường
-                  <span class="sort-arrow">⇅</span>
-                </th>
-                <th onclick="sortTable('tblGeoDistribution', 3, true)" class="py-3 px-2 text-right">Học Viên Chốt <span
-                    class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblGeoDistribution', 4, true)" class="py-3 px-2 text-right">Tỉ Lệ Chốt (%) <span
-                    class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblGeoDistribution', 5, true)"
-                  class="py-3 px-3 text-right bg-sa-navyDark text-sa-gold">Tổng Doanh Thu (VNĐ) <span
-                    class="sort-arrow">⇅</span></th>
-              </tr>
-            </thead>
-            <tbody id="tblGeoDistributionBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
-            </tbody>
-          </table>
-        </div>
+          <p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200">
+            📐 <strong>Đã tinh gọn chống trùng lặp:</strong> Bảng chi tiết 11 Cơ sở (gồm Tổng Lead, Khách đến trường,
+            Học viên chốt, Tỷ lệ chốt % và Doanh thu) được hợp nhất ngay tại bảng <strong>Phân Bổ Khu Vực Cơ Sở</strong>
+            bên dưới.
+          </p>
           <div class="hidden">
             <table>
               <tbody id="tblBranchBody"></tbody>
@@ -3171,13 +3163,99 @@
         </div>
       </div>
 
+      <!-- HẠNG MỤC MỚI V3.21: ĐỐI SOÁT TUYỂN SINH LIÊN CƠ SỞ (CHI NHÁNH THU TIỀN STORE_INVOICE VS. CHI NHÁNH ĐÀO TẠO STORE_COURSE) -->
+      <div class="card-sa p-5 border-t-4 border-indigo-600">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-heading font-bold text-sa-navy flex items-center gap-2 uppercase">
+              <span class="w-3 h-3 bg-indigo-600 rounded-full"></span>
+              🔄 ĐỐI SOÁT TUYỂN SINH &amp; ĐÀO TẠO CHÉO CƠ SỞ: NƠI THU HỌC PHÍ (<code>store_invoice</code>) VS. NƠI HỌC
+              THỰC TẾ (<code>store_course</code>)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              📐 <strong>Logic hạch toán nội bộ:</strong> Thống kê các phiếu thu có
+              <code>store_course ≠ store_invoice</code> (Học viên đóng tiền tại Cơ sở A nhưng đăng ký lớp học tại Cơ sở
+              B) để Kế toán &amp; Ban Giám Đốc phân bổ đúng chi phí đào tạo giữa các chi nhánh.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button"
+              onclick="document.getElementById('wrapCrossBranchAuditBox').classList.toggle('hidden')"
+              class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs font-bold px-3 py-2 rounded-lg border border-indigo-300 transition">
+              👁️ Mở / Thu gọn Bảng Liên Cơ Sở
+            </button>
+            <button onclick="exportTableToExcel('tblCrossBranchAudit', 'Doi_Soat_Dao_Tao_Cheo_Co_So')"
+              class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-2 rounded-lg border border-slate-300 transition">
+              📥 Xuất Excel Liên Cơ Sở
+            </button>
+          </div>
+        </div>
+        <div id="wrapCrossBranchAuditBox"
+          class="hidden overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg max-h-[340px]">
+          <table id="tblCrossBranchAudit" class="min-w-full text-xs text-left divide-y divide-slate-200">
+            <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] sticky top-0 z-10 uppercase">
+              <tr>
+                <th class="py-2.5 px-3">Luồng Chuyển Giao Đào Tạo (Nơi Thu Tiền ➔ Nơi Học)</th>
+                <th class="py-2.5 px-2 text-right">Số Phiếu Thu</th>
+                <th class="py-2.5 px-2 text-right">Số Học Viên</th>
+                <th class="py-2.5 px-3">Khóa Học / Ngành Tiêu Biểu</th>
+                <th class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu Chéo Cơ Sở (VNĐ)</th>
+              </tr>
+            </thead>
+            <tbody id="tblCrossBranchAuditBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
     </section>
 
     <!-- ========================================================================= -->
     <!-- PHÂN KHU HỢP NHẤT CÙNG TAB 6: NHÂN KHẨU HỌC & ĐỊA LÝ HỌC VIÊN -->
     <!-- ========================================================================= -->
     <section id="tab-demo" class="tab-content hidden space-y-6">
-      
+      <div class="card-sa p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-heading font-bold text-sa-navy text-sm uppercase">📍 Phân Bố Học Viên, Lead &amp; Doanh Thu
+              Theo 11 Khu Vực Cơ Sở Tiếp Nhận</h3>
+            <p class="text-[11px] text-slate-500">📐 <strong>Logic:</strong> Đã tự động giải mã 100% phiếu thu nhãn "Chi
+              nhánh" về đúng cơ sở đào tạo thông qua hồ sơ học viên và mã lớp học. Đơn vị tiền: <strong>VNĐ (đầy đủ đến
+                hàng đơn vị)</strong>.</p>
+          </div>
+          <button onclick="exportTableToExcel('tblGeoDistribution', 'Hieu_Suat_11_Co_So_Seoul_Academy')"
+            class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition no-print">
+            📥 Xuất Excel Cơ Sở
+          </button>
+        </div>
+        <div class="overflow-x-auto border border-sa-borderGray rounded-lg">
+          <table id="tblGeoDistribution" class="min-w-full text-xs text-left divide-y divide-slate-200">
+            <thead
+              class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase tracking-wider select-none cursor-pointer">
+              <tr>
+                <th onclick="sortTable('tblGeoDistribution', 0, false)" class="py-3 px-3">Khu Vực / Cơ Sở <span
+                    class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblGeoDistribution', 1, true)" class="py-3 px-2 text-right">Tổng Lead Tiếp Nhận
+                  <span class="sort-arrow">⇅</span>
+                </th>
+                <th onclick="sortTable('tblGeoDistribution', 2, true)" class="py-3 px-2 text-right">Khách Đã Đến Trường
+                  <span class="sort-arrow">⇅</span>
+                </th>
+                <th onclick="sortTable('tblGeoDistribution', 3, true)" class="py-3 px-2 text-right">Học Viên Chốt <span
+                    class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblGeoDistribution', 4, true)" class="py-3 px-2 text-right">Tỉ Lệ Chốt (%) <span
+                    class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblGeoDistribution', 5, true)"
+                  class="py-3 px-3 text-right bg-sa-navyDark text-sa-gold">Tổng Doanh Thu (VNĐ) <span
+                    class="sort-arrow">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="tblGeoDistributionBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <div class="card-sa p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between">
         <div class="text-xs font-bold text-sa-navy">
@@ -3227,7 +3305,7 @@
             </h2>
             <p class="text-xs text-slate-200 mt-1">
               Tự động phát hiện điểm nghẽn chuyển đổi tại từng cơ sở, kiểm toán chất lượng ghi nhận dữ liệu CRM, phân
-              và phân tích khung giờ vàng liên hệ Lead. Toàn bộ số liệu chạy động theo Bộ lọc hiện hành.
+              tích tuổi nợ học phí và khung giờ vàng liên hệ Lead. Toàn bộ số liệu chạy động theo Bộ lọc hiện hành.
             </p>
           </div>
           <div class="text-right">
@@ -3288,6 +3366,54 @@
         </div>
       </div>
 
+      <!-- HẠNG MỤC MỚI V3.20: PHÂN TÍCH TỐC ĐỘ CHỐT ĐƠN (SALES CYCLE VELOCITY: CREATED_AT_DATA -> CREATED_INVOICE_AT) -->
+      <div class="card-sa p-5 border-t-4 border-sa-gold">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-heading font-bold text-sa-navy text-sm uppercase flex items-center gap-2">
+              ⚡ PHÂN TÍCH TỐC ĐỘ CHỐT ĐƠN TỪ NGÀY TẠO LEAD ĐẾN NGÀY NHẬP HỌC (SALES CYCLE VELOCITY)
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              📐 <strong>Logic đo lường:</strong>
+              <code>Số ngày chốt đơn = Ngày đóng tiền nhập học (created_invoice_at) − Ngày phát sinh Lead (created_at_data)</code>
+              của Học viên mới (<code>ns = 1</code>). Giúp xác định thời gian vàng để dồn lực đeo bám khách hàng.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button" onclick="document.getElementById('wrapSalesVelocityBox').classList.toggle('hidden')"
+              class="text-[11px] font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 rounded border border-amber-300">
+              👁️ Mở / Thu gọn Chi Tiết Tốc Độ Chốt
+            </button>
+            <button onclick="exportTableToExcel('tblSalesVelocity', 'Phan_Tich_Toc_Do_Chot_Don_Sales_Velocity')"
+              class="text-[11px] font-bold text-sa-navy bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded border border-slate-300">
+              📥 Xuất Excel Tốc Độ Chốt
+            </button>
+          </div>
+        </div>
+        <div id="salesVelocityCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="wrapSalesVelocityBox"
+          class="hidden overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg mt-2">
+          <table id="tblSalesVelocity" class="min-w-full text-xs text-left divide-y divide-slate-200">
+            <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase">
+              <tr>
+                <th class="py-2 px-3">Cơ Sở Đào Tạo</th>
+                <th class="py-2 px-2 text-right">Tổng HV Mới</th>
+                <th class="py-2 px-2 text-right bg-emerald-950 text-emerald-300">⚡ Chốt Nóng 0–2 Ngày</th>
+                <th class="py-2 px-2 text-right bg-blue-950 text-blue-200">🔥 Tiêu Chuẩn 3–7 Ngày</th>
+                <th class="py-2 px-2 text-right bg-amber-950 text-amber-200">⏳ Bám Đuổi 8–30 Ngày</th>
+                <th class="py-2 px-2 text-right bg-purple-950 text-purple-200">🐢 Nuôi Dài Hạn &gt;30 Ngày</th>
+                <th class="py-2 px-2 text-right bg-sa-navyDark text-sa-gold">Số Ngày Chốt TB</th>
+              </tr>
+            </thead>
+            <tbody id="tblSalesVelocityBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Bảng Cảnh Báo Điểm Nghẽn Chuyển Đổi Tại Từng Cơ Sở & Khung Giờ Vàng -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -3340,6 +3466,19 @@
               <!-- Populated dynamically -->
             </div>
           </div>
+
+          <div class="card-sa p-5">
+            <h3 class="font-heading font-bold text-sa-navy text-sm uppercase mb-1">
+              ⏳ Phân Tích Tuổi Nợ Học Phí Đợt 2+ (Aging Receivables)
+            </h3>
+            <p class="text-[11px] text-slate-500 mb-3">
+              📐 <strong>Logic:</strong> Phân nhóm số ngày kể từ lần đóng tiền gần nhất của học viên còn nợ học phí để
+              ưu tiên nhắc hạn.
+            </p>
+            <div id="insightsAgingDebtContainer" class="space-y-2.5 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
         </div>
 
       </div>
@@ -3389,7 +3528,7 @@
   </main>
   <!-- ==================== FOOTER ==================== -->
   <footer class="bg-white border-t border-sa-borderGray py-4 text-center text-xs text-slate-500 no-print">
-    <div class="max-w-[1480px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center space-x-2">
         <span class="font-heading font-bold text-sa-navy">SEOUL ACADEMY</span>
         <span>— Hệ Thống Đào Tạo Thẩm Mỹ Quốc Tế</span>
@@ -4967,6 +5106,23 @@
         document.getElementById('sourceYearTitle').textContent = year;
         document.getElementById('tabCourseYearLabel').textContent = year;
         document.getElementById('printYearLabel').textContent = year;
+        // Khi chọn Năm nay (2026) hoặc Năm ngoái (2025/2024) trên hộp chọn Năm -> mặc định xem Cả năm theo từng Tháng
+        timeChartGranularity = 'MONTH';
+        if (filterState.preset !== 'ALL') {
+          filterState.preset = 'ALL';
+          filterState.startDate = '';
+          filterState.endDate = '';
+          const sInp = document.getElementById('filterStartDate');
+          const eInp = document.getElementById('filterEndDate');
+          if (sInp) sInp.value = '';
+          if (eInp) eInp.value = '';
+          document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.classList.remove('active-preset', 'bg-sa-navy', 'text-sa-gold', 'font-bold');
+          });
+          const allBtn = document.getElementById('btnPreset_ALL');
+          if (allBtn) allBtn.classList.add('active-preset', 'bg-sa-navy', 'text-sa-gold', 'font-bold');
+        }
+        syncGranularityButtonsUI();
         renderDashboard();
       }
     }
@@ -5152,38 +5308,788 @@
       return res;
     }
 
+    let timeChartGranularity = 'MONTH';
+    let paidChartSourceMode = 'COMPARE';
+
+    function syncGranularityButtonsUI() {
+      document.querySelectorAll('.gran-btn').forEach(btn => {
+        btn.className = 'gran-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition';
+      });
+      const active = document.getElementById('btnGran_' + timeChartGranularity);
+      if (active) {
+        active.className = 'gran-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition';
+      }
+      const badge = document.getElementById('lblTimeChartGranBadge');
+      if (badge) {
+        if (timeChartGranularity === 'DAY') {
+          badge.textContent = '🕒 Đang xem: Tăng / Giảm Theo Từng Ngày (DD/MM)';
+          badge.className = 'px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300 text-[11px] font-bold shadow-sm';
+        } else if (timeChartGranularity === 'WEEK') {
+          badge.textContent = '📆 Đang xem: Xu Hướng Theo Tuần';
+          badge.className = 'px-2.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 text-[11px] font-bold shadow-sm';
+        } else {
+          badge.textContent = '📅 Đang xem: Theo Tháng (T1 → T12)';
+          badge.className = 'px-2.5 py-0.5 rounded bg-blue-50 text-sa-navy border border-blue-200 text-[11px] font-bold';
+        }
+      }
+    }
+
+    function buildActiveTimeSeriesBuckets(monthData) {
+      const yr = currentYear === 'ALL' ? 2026 : parseInt(currentYear, 10);
+      const baseBench = (typeof DEFAULT_BENCHMARKS !== 'undefined')
+        ? DEFAULT_BENCHMARKS.filter(b => b.Nam == yr).sort((a, b) => a.Thang - b.Thang)
+        : [];
+      const mList = (monthData && monthData.length > 0) ? monthData : baseBench;
+      const monthTargetMap = {};
+      mList.forEach(m => { monthTargetMap[m.Thang] = m.Target || 0; });
+      baseBench.forEach(m => { if (!monthTargetMap[m.Thang]) monthTargetMap[m.Thang] = m.Target || 0; });
+
+      // When viewing frozen historical years (2024, 2025) or MONTH granularity -> return 12 monthly buckets
+      if (timeChartGranularity === 'MONTH' || (yr !== 2026 && yr !== 2027)) {
+        const activeCares = window._lastFilteredCares || [];
+        const hasLiveCares = (yr === 2026 && activeCares.length > 0 && window._isCurrentlyFiltered);
+        return mList.map(d => {
+          const m = d.Thang;
+          const baseM = baseBench.find(x => x.Thang == m) || d;
+          const mPrefix = `${yr}-${String(m).padStart(2, '0')}`;
+          const mCares = hasLiveCares ? activeCares.filter(c => c.d && c.d.startsWith(mPrefix)) : [];
+          const totData = d.TongData || 0;
+          const paidData = hasLiveCares
+            ? mCares.filter(c => isPaidMarketingSource(c.s)).length
+            : (d.DataNguonTraPhi !== undefined ? d.DataNguonTraPhi : (baseM.DataNguonTraPhi || Math.round(totData * 0.62)));
+          const fbLeads = hasLiveCares
+            ? mCares.filter(c => (c.s || '').toUpperCase().includes('FACEBOOK')).length
+            : (baseM.LeadFb || Math.round(paidData * 0.62));
+          const ggLeads = hasLiveCares
+            ? mCares.filter(c => (c.s || '').toUpperCase().includes('GOOGLE ADS')).length
+            : (baseM.LeadGg || Math.round(paidData * 0.30));
+          const tkLeads = hasLiveCares
+            ? mCares.filter(c => (c.s || '').toUpperCase().includes('TIKTOK')).length
+            : (baseM.LeadTk || Math.round(paidData * 0.05));
+          const zlLeads = hasLiveCares
+            ? mCares.filter(c => (c.s || '').toUpperCase().includes('ZALO')).length
+            : (baseM.LeadZl || Math.round(paidData * 0.05));
+          const rev = Math.round(d.DoanhThuThucDat || 0);
+          const cost = Math.round(d.ChiPhiMarketing || 0);
+          const students = d.SoHocVien || 0;
+          const saleLead = d.TongLeadSalecare || Math.round(totData * 0.95);
+          return {
+            key: `M${m}`,
+            Thang: m,
+            label: 'Tháng ' + m,
+            tableLabel: 'Tháng ' + m,
+            rev: rev,
+            target: Math.round(d.Target || 0),
+            cost: cost,
+            costFb: Math.round(d.CostFb !== undefined ? d.CostFb : (baseM.CostFb || cost * 0.593)),
+            costGg: Math.round(d.CostGg !== undefined ? d.CostGg : (baseM.CostGg || cost * 0.188)),
+            costTk: Math.round(d.CostTk !== undefined ? d.CostTk : (baseM.CostTk || cost * 0.132)),
+            costRatio: rev > 0 ? parseFloat(((cost / rev) * 100).toFixed(1)) : 0,
+            leads: totData,
+            paidLeads: paidData,
+            fbLeads: fbLeads,
+            ggLeads: ggLeads,
+            tkLeads: tkLeads,
+            zlLeads: zlLeads,
+            orgLeads: Math.max(0, totData - paidData),
+            students: students,
+            cvrMkt: totData > 0 ? parseFloat(((students / totData) * 100).toFixed(2)) : 0,
+            cvrSale: saleLead > 0 ? parseFloat(((students / saleLead) * 100).toFixed(2)) : 0,
+            isSelectedSingleDay: false
+          };
+        });
+      }
+
+      const dBundle = window.CRM_DASHBOARD_DATA || {};
+      const dailyCostMap = dBundle.DailyCost2026 || {};
+      const costScale = (typeof window._lastFilterCostScale === 'number') ? window._lastFilterCostScale : 1.0;
+
+      // Determine whether a single day is selected so we can show the 7-day trend leading up to that day
+      const sDate = (typeof filterState !== 'undefined' && filterState.startDate) ? filterState.startDate : '';
+      const eDate = (typeof filterState !== 'undefined' && filterState.endDate) ? filterState.endDate : '';
+      const isSingleDay = !!(sDate && (!eDate || sDate === eDate)) || !!(!sDate && eDate);
+      const singleTargetIso = sDate || eDate;
+
+      const sourceInvs = isSingleDay
+        ? (window._lastFilteredInvsNoDate || dBundle.Invoices2026 || [])
+        : (window._lastFilteredInvs || dBundle.Invoices2026 || []);
+      const sourceCares = isSingleDay
+        ? (window._lastFilteredCaresNoDate || dBundle.Salecare2026 || [])
+        : (window._lastFilteredCares || dBundle.Salecare2026 || []);
+
+      if (timeChartGranularity === 'WEEK') {
+        const weekMap = {};
+        const ensureWk = (k) => {
+          if (!weekMap[k]) {
+            weekMap[k] = { rev: 0, target: 0, cost: 0, costFb: 0, costGg: 0, costTk: 0, leads: 0, paidLeads: 0, fbLeads: 0, ggLeads: 0, tkLeads: 0, zlLeads: 0, sts: new Set(), daysSet: new Set() };
+          }
+          return weekMap[k];
+        };
+        const getWkKey = (iso) => {
+          const dt = new Date(iso + 'T00:00:00');
+          if (isNaN(dt)) return null;
+          const startOfYear = new Date(dt.getFullYear(), 0, 1);
+          const wk = Math.ceil((((dt - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
+          return `Tuần ${String(wk).padStart(2, '0')}`;
+        };
+        sourceCares.forEach(c => {
+          if (!c.d || c.d.length < 10) return;
+          const iso = c.d.substring(0, 10);
+          const wkKey = getWkKey(iso);
+          if (!wkKey) return;
+          const b = ensureWk(wkKey);
+          b.daysSet.add(iso);
+          b.leads++;
+          const su = (c.s || '').toUpperCase();
+          if (isPaidMarketingSource(su)) b.paidLeads++;
+          if (su.includes('FACEBOOK')) b.fbLeads++;
+          if (su.includes('GOOGLE ADS')) b.ggLeads++;
+          if (su.includes('TIKTOK')) b.tkLeads++;
+          if (su.includes('ZALO')) b.zlLeads++;
+        });
+        sourceInvs.forEach(i => {
+          if (!i.d || i.d.length < 10) return;
+          const iso = i.d.substring(0, 10);
+          const wkKey = getWkKey(iso);
+          if (!wkKey) return;
+          const b = ensureWk(wkKey);
+          b.daysSet.add(iso);
+          b.rev += Number(i.pay || 0);
+          if (i.ns === 1 && i.st > 0) b.sts.add(i.st);
+        });
+        const sortedWks = Object.keys(weekMap).sort().slice(-24);
+        return sortedWks.map(wkKey => {
+          const b = weekMap[wkKey];
+          b.daysSet.forEach(iso => {
+            const dc = dailyCostMap[iso];
+            if (dc) {
+              b.cost += Math.round((dc.c || 0) * costScale);
+              b.costFb += Math.round((dc.fb || 0) * costScale);
+              b.costGg += Math.round((dc.gg || 0) * costScale);
+              b.costTk += Math.round((dc.tk || 0) * costScale);
+            }
+            const mNum = parseInt(iso.substring(5, 7), 10);
+            const daysInM = new Date(parseInt(iso.substring(0, 4), 10), mNum, 0).getDate() || 30;
+            b.target += Math.round((monthTargetMap[mNum] || 0) / daysInM);
+          });
+          const stsCount = b.sts.size;
+          const sortedWkDays = Array.from(b.daysSet).sort();
+          const wkRangeNote = sortedWkDays.length > 0
+            ? `${wkKey} (${sortedWkDays[0].substring(8, 10)}/${sortedWkDays[0].substring(5, 7)} → ${sortedWkDays[sortedWkDays.length - 1].substring(8, 10)}/${sortedWkDays[sortedWkDays.length - 1].substring(5, 7)})`
+            : wkKey;
+          return {
+            key: wkKey,
+            daysList: sortedWkDays,
+            Thang: wkKey,
+            label: wkKey,
+            tableLabel: wkRangeNote,
+            rev: Math.round(b.rev),
+            target: Math.round(b.target),
+            cost: Math.round(b.cost),
+            costFb: Math.round(b.costFb),
+            costGg: Math.round(b.costGg),
+            costTk: Math.round(b.costTk),
+            costRatio: b.rev > 0 ? parseFloat(((b.cost / b.rev) * 100).toFixed(1)) : 0,
+            leads: b.leads,
+            paidLeads: b.paidLeads,
+            fbLeads: b.fbLeads,
+            ggLeads: b.ggLeads,
+            tkLeads: b.tkLeads,
+            zlLeads: b.zlLeads,
+            orgLeads: Math.max(0, b.leads - b.paidLeads),
+            students: stsCount,
+            cvrMkt: b.leads > 0 ? parseFloat(((stsCount / b.leads) * 100).toFixed(2)) : 0,
+            cvrSale: b.leads > 0 ? parseFloat(((stsCount / Math.max(1, b.leads * 0.95)) * 100).toFixed(2)) : 0,
+            isSelectedSingleDay: false
+          };
+        });
+      }
+
+      // DAY GRANULARITY: Compute day-by-day series (DD/MM)
+      const dayMap = {};
+      const ensureDay = (iso) => {
+        if (!dayMap[iso]) {
+          dayMap[iso] = { rev: 0, leads: 0, paidLeads: 0, fbLeads: 0, ggLeads: 0, tkLeads: 0, zlLeads: 0, sts: new Set() };
+        }
+        return dayMap[iso];
+      };
+
+      let rangeStartIso = sDate;
+      let rangeEndIso = eDate;
+      if (isSingleDay && singleTargetIso) {
+        // When a single day is selected (e.g. Hôm qua / Hôm nay / 1 ngày cụ thể), show 7 days ending on that day so user sees daily up/down trend
+        const endDt = new Date(singleTargetIso + 'T00:00:00');
+        const startDt = new Date(endDt.getTime() - 6 * 86400000);
+        rangeStartIso = `${startDt.getFullYear()}-${String(startDt.getMonth() + 1).padStart(2, '0')}-${String(startDt.getDate()).padStart(2, '0')}`;
+        rangeEndIso = singleTargetIso;
+      }
+
+      if (rangeStartIso && rangeEndIso) {
+        const dStart = new Date(rangeStartIso + 'T00:00:00');
+        const dEnd = new Date(rangeEndIso + 'T00:00:00');
+        if (!isNaN(dStart) && !isNaN(dEnd) && dEnd >= dStart && ((dEnd - dStart) / 86400000) <= 95) {
+          for (let cur = new Date(dStart); cur <= dEnd; cur.setDate(cur.getDate() + 1)) {
+            const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+            ensureDay(iso);
+          }
+        }
+      }
+
+      sourceCares.forEach(c => {
+        if (!c.d || c.d.length < 10) return;
+        const iso = c.d.substring(0, 10);
+        if (rangeStartIso && iso < rangeStartIso) return;
+        if (rangeEndIso && iso > rangeEndIso) return;
+        const b = ensureDay(iso);
+        b.leads++;
+        const su = (c.s || '').toUpperCase();
+        if (isPaidMarketingSource(su)) b.paidLeads++;
+        if (su.includes('FACEBOOK')) b.fbLeads++;
+        if (su.includes('GOOGLE ADS')) b.ggLeads++;
+        if (su.includes('TIKTOK')) b.tkLeads++;
+        if (su.includes('ZALO')) b.zlLeads++;
+      });
+
+      sourceInvs.forEach(i => {
+        if (!i.d || i.d.length < 10) return;
+        const iso = i.d.substring(0, 10);
+        if (rangeStartIso && iso < rangeStartIso) return;
+        if (rangeEndIso && iso > rangeEndIso) return;
+        const b = ensureDay(iso);
+        b.rev += Number(i.pay || 0);
+        if (i.ns === 1 && i.st > 0) b.sts.add(i.st);
+      });
+
+      let sortedDays = Object.keys(dayMap).sort();
+      if (!rangeStartIso && !rangeEndIso) {
+        sortedDays = sortedDays.slice(-31);
+      } else if (sortedDays.length > 62) {
+        sortedDays = sortedDays.slice(-62);
+      }
+
+      return sortedDays.map(iso => {
+        const b = dayMap[iso];
+        const parts = iso.split('-');
+        const ddmm = parts.length === 3 ? `${parts[2]}/${parts[1]}` : iso.substring(5);
+        const fullVnDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+        const isSelDay = isSingleDay && iso === singleTargetIso;
+        const mNum = parseInt(iso.substring(5, 7), 10);
+        const daysInM = new Date(parseInt(iso.substring(0, 4), 10), mNum, 0).getDate() || 30;
+        const dailyTarget = Math.round((monthTargetMap[mNum] || 0) / daysInM);
+
+        const dc = dailyCostMap[iso] || {};
+        const cost = Math.round((dc.c || 0) * costScale);
+        const costFb = Math.round((dc.fb || 0) * costScale);
+        const costGg = Math.round((dc.gg || 0) * costScale);
+        const costTk = Math.round((dc.tk || 0) * costScale);
+        const rev = Math.round(b.rev || 0);
+        const stsCount = b.sts.size;
+
+        return {
+          key: iso,
+          Thang: fullVnDate,
+          label: isSelDay ? `★ ${ddmm}` : ddmm,
+          tableLabel: `Ngày ${fullVnDate}`,
+          rev: rev,
+          target: dailyTarget,
+          cost: cost,
+          costFb: costFb,
+          costGg: costGg,
+          costTk: costTk,
+          costRatio: rev > 0 ? parseFloat(((cost / rev) * 100).toFixed(1)) : 0,
+          leads: b.leads,
+          paidLeads: b.paidLeads,
+          fbLeads: b.fbLeads,
+          ggLeads: b.ggLeads,
+          tkLeads: b.tkLeads,
+          zlLeads: b.zlLeads,
+          orgLeads: Math.max(0, b.leads - b.paidLeads),
+          students: stsCount,
+          cvrMkt: b.leads > 0 ? parseFloat(((stsCount / b.leads) * 100).toFixed(2)) : 0,
+          cvrSale: b.leads > 0 ? parseFloat(((stsCount / b.leads) * 100).toFixed(2)) : 0,
+          isSelectedSingleDay: isSelDay
+        };
+      });
+    }
+
+    let showDirectChartLabels = true;
+
+    function formatCompactChartVal(val, unitType) {
+      if (val === null || val === undefined || isNaN(val)) return '';
+      const n = Number(val);
+      if (n === 0) return '';
+      const abs = Math.abs(n);
+      if (unitType === 'pct') {
+        return n.toFixed(1).replace('.0', '').replace('.', ',') + '%';
+      }
+      if (unitType === 'count') {
+        return Math.round(n).toLocaleString('vi-VN');
+      }
+      if (unitType === 'cpl') {
+        if (abs >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '').replace('.', ',') + 'tr';
+        if (abs >= 1e3) return Math.round(n / 1e3) + 'k';
+        return Math.round(n).toString();
+      }
+      // Default: 'money' (VNĐ rounded for inside/top of chart bars)
+      if (abs >= 1e9) {
+        return (n / 1e9).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' tỷ';
+      }
+      if (abs >= 1e6) {
+        if (abs >= 100e6) return Math.round(n / 1e6) + 'tr';
+        return (n / 1e6).toFixed(1).replace('.0', '').replace('.', ',') + 'tr';
+      }
+      if (abs >= 1e3) {
+        return Math.round(n / 1e3) + 'k';
+      }
+      return Math.round(n).toLocaleString('vi-VN');
+    }
+
+    function toggleDirectChartLabels() {
+      showDirectChartLabels = !showDirectChartLabels;
+      const btn = document.getElementById('btnToggleChartLabels');
+      if (btn) {
+        if (showDirectChartLabels) {
+          btn.textContent = '🔢 Hiện số trên biểu đồ: BẬT';
+          btn.className = 'no-print px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-[11px] font-bold shadow-sm transition flex items-center gap-1';
+        } else {
+          btn.textContent = '🔢 Hiện số trên biểu đồ: TẮT';
+          btn.className = 'no-print px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 text-[11px] font-bold shadow-sm transition flex items-center gap-1';
+        }
+      }
+      Object.values(chartInstances).forEach(c => {
+        if (c && typeof c.update === 'function') c.update();
+      });
+    }
+
+    // Đăng ký Plugin vẽ số liệu làm tròn trực tiếp bên trong cột & trên đỉnh dây cho Chart.js
+    if (typeof Chart !== 'undefined' && !window._saDirectLabelsRegistered) {
+      window._saDirectLabelsRegistered = true;
+      Chart.register({
+        id: 'saDirectChartLabelsPlugin',
+        afterDatasetsDraw(chart) {
+          if (!showDirectChartLabels) return;
+          const cType = chart.config.type;
+          if (cType !== 'bar' && cType !== 'line') return;
+
+          const ctx = chart.ctx;
+          const area = chart.chartArea;
+          if (!area) return;
+
+          const placedBoxes = [];
+          const overlaps = (box) => {
+            for (let i = 0; i < placedBoxes.length; i++) {
+              const b = placedBoxes[i];
+              if (box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1) {
+                return true;
+              }
+            }
+            return false;
+          };
+
+          // Draw primary datasets first (bars & primary metric lines)
+          const dsCount = chart.data.datasets.length;
+          for (let dsIdx = 0; dsIdx < dsCount; dsIdx++) {
+            if (!chart.isDatasetVisible(dsIdx)) continue;
+            const ds = chart.data.datasets[dsIdx];
+            if (ds.saSkipLabel) continue;
+            const meta = chart.getDatasetMeta(dsIdx);
+            if (!meta || !meta.data || meta.data.length === 0) continue;
+
+            const numPts = meta.data.length;
+            const fontSize = numPts > 22 ? 9 : (numPts > 13 ? 10 : 11);
+            const lbl = ds.label || '';
+            const unitType = ds.saLabelUnit || (
+              lbl.includes('%') ? 'pct'
+              : ((lbl.includes('đ/data') || lbl.includes('CPL')) ? 'cpl'
+              : ((lbl.includes('VNĐ') || lbl.includes('Doanh Thu') || lbl.includes('Target') || lbl.includes('Chi Phí')) ? 'money' : 'count'))
+            );
+
+            ctx.save();
+            ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const isHorizontal = chart.options && chart.options.indexAxis === 'y';
+
+            for (let i = 0; i < numPts; i++) {
+              const rawVal = ds.data[i];
+              const text = formatCompactChartVal(rawVal, unitType);
+              if (!text) continue;
+
+              const el = meta.data[i];
+              if (!el || isNaN(el.x) || isNaN(el.y)) continue;
+
+              const tw = ctx.measureText(text).width;
+              const padX = 3.5;
+              const boxW = tw + padX * 2;
+              const boxH = fontSize + 4;
+
+              let cx = el.x;
+              let cy = el.y;
+
+              if (meta.type === 'bar' || (cType === 'bar' && ds.type !== 'line')) {
+                if (isHorizontal) {
+                  const barW = Math.abs(el.x - el.base);
+                  cx = barW > (boxW + 10) ? (el.x - boxW / 2 - 4) : (el.x + boxW / 2 + 4);
+                  cy = el.y;
+                } else {
+                  const barH = Math.abs(el.base - el.y);
+                  // Cho hiện số liệu trực tiếp BÊN TRONG cột nếu cột đủ chiều cao, hoặc ngay sát đỉnh cột nếu cột thấp
+                  if (barH >= boxH + 8) {
+                    cy = el.y + Math.min(barH * 0.45, Math.max(boxH / 2 + 3, 14));
+                  } else {
+                    cy = Math.max(area.top + boxH / 2 + 1, el.y - boxH / 2 - 3);
+                  }
+                }
+              } else {
+                // Line point: draw right above point
+                cy = Math.max(area.top + boxH / 2 + 1, el.y - boxH / 2 - 5);
+              }
+
+              let candidate = {
+                x1: cx - boxW / 2,
+                x2: cx + boxW / 2,
+                y1: cy - boxH / 2,
+                y2: cy + boxH / 2
+              };
+
+              if (overlaps(candidate)) {
+                // Try shifting up or down slightly to avoid collision
+                const shiftUp = cy - (boxH + 2);
+                const candUp = { x1: cx - boxW / 2, x2: cx + boxW / 2, y1: shiftUp - boxH / 2, y2: shiftUp + boxH / 2 };
+                const shiftDown = cy + (boxH + 2);
+                const candDown = { x1: cx - boxW / 2, x2: cx + boxW / 2, y1: shiftDown - boxH / 2, y2: shiftDown + boxH / 2 };
+                if (shiftUp > area.top && !overlaps(candUp)) {
+                  cy = shiftUp;
+                  candidate = candUp;
+                } else if (shiftDown < area.bottom - 2 && !overlaps(candDown)) {
+                  cy = shiftDown;
+                  candidate = candDown;
+                } else if (numPts > 16) {
+                  continue;
+                }
+              }
+
+              placedBoxes.push(candidate);
+
+              // Draw crisp pill background inside/above bar so numbers are 100% legible on any bar color
+              const isLine = meta.type === 'line' || ds.type === 'line';
+              ctx.fillStyle = isLine ? 'rgba(255, 255, 255, 0.94)' : 'rgba(255, 255, 255, 0.90)';
+              ctx.strokeStyle = isLine ? (ds.borderColor || '#001489') : 'rgba(0, 20, 137, 0.22)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              if (typeof ctx.roundRect === 'function') {
+                ctx.roundRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH, 3);
+              } else {
+                ctx.rect(cx - boxW / 2, cy - boxH / 2, boxW, boxH);
+              }
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = isLine
+                ? (typeof ds.borderColor === 'string' ? ds.borderColor : '#be123c')
+                : '#001489';
+              ctx.fillText(text, cx, cy + 0.5);
+            }
+            ctx.restore();
+          }
+        }
+      });
+    }
+
+    function updateTimeChartSummaryStrip(buckets) {
+      window._lastRenderedTimeBuckets = buckets || [];
+      const stripEl = document.getElementById('timeChartSummaryStats');
+      if (!stripEl || !buckets || buckets.length === 0) return;
+      const activeBuckets = buckets.filter(b => (b.rev || 0) > 0 || (b.leads || 0) > 0 || (b.cost || 0) > 0);
+      const list = activeBuckets.length > 0 ? activeBuckets : buckets;
+      const revActiveList = list.filter(b => (b.rev || 0) > 0);
+      const count = Math.max(1, list.length);
+      const bestRevB = [...list].sort((a, b) => (b.rev || 0) - (a.rev || 0))[0];
+      const minRevB = revActiveList.length > 1
+        ? [...revActiveList].sort((a, b) => (a.rev || 0) - (b.rev || 0))[0]
+        : null;
+      const cpRatioCandidates = revActiveList.filter(b => (b.cost || 0) > 0 && (b.costRatio || 0) > 0);
+      const bestCpB = cpRatioCandidates.length > 0
+        ? [...cpRatioCandidates].sort((a, b) => (a.costRatio || 999) - (b.costRatio || 999))[0]
+        : null;
+      const over25Count = list.filter(b => (b.costRatio || 0) > 25 || ((b.rev || 0) === 0 && (b.cost || 0) > 0)).length;
+
+      const totRev = list.reduce((a, b) => a + (b.rev || 0), 0);
+      const totCost = list.reduce((a, b) => a + (b.cost || 0), 0);
+      const totLeads = list.reduce((a, b) => a + (b.leads || 0), 0);
+      const totSt = list.reduce((a, b) => a + (b.students || 0), 0);
+      const unitWord = timeChartGranularity === 'DAY' ? 'ngày' : (timeChartGranularity === 'WEEK' ? 'tuần' : 'tháng');
+
+      const minHtml = minRevB
+        ? `<span onclick="openBucketDrillDownByKey('${String(minRevB.key).replace(/'/g, "\\'")}')"
+            class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold cursor-pointer transition"
+            title="Bấm để xem chi tiết kỳ có doanh thu thấp nhất trong các ${unitWord} có phát sinh">
+            📉 <strong>Đáy thấp nhất:</strong> ${minRevB.label} (${formatCompactChartVal(minRevB.rev, 'money')} • ${formatNumber(minRevB.leads)} data)
+          </span>`
+        : '';
+
+      const cpStatusHtml = `
+        <span ${bestCpB ? `onclick="openBucketDrillDownByKey('${String(bestCpB.key).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-semibold cursor-pointer transition"` : `class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold"`}
+          title="Bấm để xem chi tiết kỳ có hiệu quả % CP/DT tốt nhất">
+          🎯 <strong>% CP/DT tốt nhất:</strong> ${bestCpB ? `${bestCpB.label} (${bestCpB.costRatio}%)` : '--'}
+          • <span class="${over25Count > 0 ? 'text-rose-700 font-bold' : 'text-emerald-700 font-bold'}">Vượt 25%: ${over25Count} ${unitWord}</span>
+        </span>
+      `;
+
+      stripEl.innerHTML = `
+        <span ${bestRevB ? `onclick="openBucketDrillDownByKey('${String(bestRevB.key).replace(/'/g, "\\'")}')"` : ''}
+          class="px-2 py-0.5 rounded bg-amber-100/80 hover:bg-amber-200/80 text-sa-navy border border-amber-300 font-semibold cursor-pointer transition"
+          title="Bấm để mở danh sách Học viên & Phiếu thu của kỳ cao nhất">
+          🏆 <strong>Đỉnh cao nhất:</strong> ${bestRevB ? `${bestRevB.label} (${formatVND(bestRevB.rev)} đ • ${formatNumber(bestRevB.students)} HV)` : '--'}
+        </span>
+        ${minHtml}
+        <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">
+          📊 <strong>TB/${unitWord} (${list.length} ${unitWord}):</strong>
+          DT <strong class="text-sa-navy">${formatCompactChartVal(totRev / count, 'money') || '0'}</strong> •
+          CP <strong class="text-amber-700">${formatCompactChartVal(totCost / count, 'money') || '0'}</strong> •
+          Data <strong class="text-blue-700">${Math.round(totLeads / count)}</strong> •
+          HV <strong class="text-emerald-700">${(totSt / count).toFixed(1).replace('.', ',')}</strong>
+        </span>
+        ${cpStatusHtml}
+      `;
+    }
+
+    function buildTimeChartDeltaFooter(tooltipItems, buckets) {
+      if (!tooltipItems || tooltipItems.length === 0 || !buckets) return '';
+      const idx = tooltipItems[0].dataIndex;
+      if (idx <= 0 || idx >= buckets.length) return '👆 Bấm vào cột này để xem danh sách Học viên & Data chi tiết';
+      const cur = buckets[idx];
+      const prev = buckets[idx - 1];
+      if (!cur || !prev) return '';
+      const lines = ['────────────────────────────'];
+      if (prev.rev > 0 || cur.rev > 0) {
+        const diff = (cur.rev || 0) - (prev.rev || 0);
+        const pct = prev.rev > 0 ? ((diff / prev.rev) * 100).toFixed(1) : '100.0';
+        const sign = diff >= 0 ? '📈 +' : '📉 ';
+        lines.push(`${sign}${pct}% Doanh thu (${diff >= 0 ? '+' : ''}${formatNumber(diff)} đ) so với ${prev.label}`);
+      }
+      if (prev.cost > 0 || cur.cost > 0) {
+        const cDiff = (cur.cost || 0) - (prev.cost || 0);
+        const cPct = prev.cost > 0 ? ((cDiff / prev.cost) * 100).toFixed(1) : '100.0';
+        lines.push(`💰 Chi phí MKT: ${cDiff >= 0 ? '+' : ''}${cPct}% (${cDiff >= 0 ? '+' : ''}${formatNumber(cDiff)} đ) | % CP/DT: ${cur.costRatio || 0}% (trước: ${prev.costRatio || 0}%)`);
+      }
+      if (prev.leads > 0 || cur.leads > 0 || prev.students > 0 || cur.students > 0) {
+        const lDiff = (cur.leads || 0) - (prev.leads || 0);
+        const sDiff = (cur.students || 0) - (prev.students || 0);
+        lines.push(`👥 Data: ${lDiff >= 0 ? '+' : ''}${lDiff} data | Học viên: ${sDiff >= 0 ? '+' : ''}${sDiff} HV so với ${prev.label}`);
+      }
+      lines.push('👆 Bấm chuột vào cột để mở danh sách chi tiết');
+      return lines.join('\n');
+    }
+
+    function openPeriodDaysSetDrillDownModal(titleLabel, daysList) {
+      const modal = document.getElementById('modalDrillDown');
+      const titleEl = document.getElementById('drillDownModalTitle');
+      const subEl = document.getElementById('drillDownModalSub');
+      const countEl = document.getElementById('drillDownCountBadge');
+      const thead = document.getElementById('tblDrillDownHead');
+      const tbody = document.getElementById('tblDrillDownBody');
+      const searchInput = document.getElementById('drillDownSearchInput');
+      if (!modal || !thead || !tbody) return;
+      if (searchInput) searchInput.value = '';
+
+      const daySet = new Set(daysList || []);
+      const dBundle = window.CRM_DASHBOARD_DATA || {};
+      const baseInvs = window._lastFilteredInvsNoDate || dBundle.Invoices2026 || [];
+      const baseCares = window._lastFilteredCaresNoDate || dBundle.Salecare2026 || [];
+      const dayInvs = baseInvs.filter(i => i.d && daySet.has(i.d.substring(0, 10)));
+      const dayCares = baseCares.filter(c => c.d && daySet.has(c.d.substring(0, 10)));
+
+      let fbSum = 0, ggSum = 0, tkSum = 0;
+      daySet.forEach(iso => {
+        const dc = (dBundle.DailyCost2026 && dBundle.DailyCost2026[iso]) ? dBundle.DailyCost2026[iso] : {};
+        fbSum += (dc.fb || 0);
+        ggSum += (dc.gg || 0);
+        tkSum += (dc.tk || 0);
+      });
+      const dayRev = dayInvs.reduce((a, i) => a + (i.pay || 0), 0);
+      const daySt = dayInvs.filter(i => i.ns === 1).length;
+
+      titleEl.textContent = `CHI TIẾT ${titleLabel.toUpperCase()} — DT: ${formatVND(dayRev)} Đ | ${daySt} HỌC VIÊN MỚI | ${dayCares.length} DATA`;
+      subEl.innerHTML = `📐 <strong>Tổng hợp ${titleLabel}:</strong> <strong>${dayInvs.length}</strong> phiếu thu (${daySt} HV mới) • <strong>${dayCares.length}</strong> Data mới • Chi phí MKT: <strong>${formatVND(fbSum + ggSum + tkSum)} đ</strong> (FB: ${formatVND(fbSum)} | GG: ${formatVND(ggSum)} | TK: ${formatVND(tkSum)}).`;
+      countEl.textContent = `${dayInvs.length} phiếu thu & ${dayCares.length} data`;
+
+      thead.innerHTML = `
+        <tr>
+          <th class="py-2.5 px-2 text-center">#</th>
+          <th class="py-2.5 px-2">Ngày</th>
+          <th class="py-2.5 px-2">Phân Loại</th>
+          <th class="py-2.5 px-2">Mã Số</th>
+          <th class="py-2.5 px-3">Họ Tên Học Viên / Khách Hàng</th>
+          <th class="py-2.5 px-2">Cơ Sở</th>
+          <th class="py-2.5 px-3">Khóa Học / Ngành Quan Tâm</th>
+          <th class="py-2.5 px-2">Nguồn</th>
+          <th class="py-2.5 px-2">Tư Vấn Viên</th>
+          <th class="py-2.5 px-3 text-right">Thực Thu / Trạng Thái</th>
+        </tr>
+      `;
+
+      let rowsHtml = '';
+      let idx = 1;
+      dayInvs.forEach(r => {
+        const badge = r.ns === 1
+          ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">🎓 Học viên mới</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">💰 Thu đợt 2+</span>';
+        rowsHtml += `
+          <tr class="bg-yellow-50/40 hover:bg-yellow-100/50 transition">
+            <td class="py-2 px-2 text-center text-slate-400">${idx++}</td>
+            <td class="py-2 px-2 font-mono text-xs text-slate-600">${r.d || ''}</td>
+            <td class="py-2 px-2">${badge}</td>
+            <td class="py-2 px-2 font-mono font-bold text-sa-navy">#${r.st || r.id}</td>
+            <td class="py-2 px-3 font-bold text-sa-navy">${r.fn || ''}</td>
+            <td class="py-2 px-2 text-slate-700">${r.b || ''}</td>
+            <td class="py-2 px-3 text-slate-700">${r.p || r.g || ''}</td>
+            <td class="py-2 px-2 text-slate-600">${r.s || ''}</td>
+            <td class="py-2 px-2 font-medium text-sa-navy">${r.sale || ''}</td>
+            <td class="py-2 px-3 text-right font-bold text-emerald-700">${formatVND(r.pay)} đ</td>
+          </tr>
+        `;
+      });
+
+      dayCares.slice(0, 500).forEach(c => {
+        const stBadge = c.st > 0
+          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">✅ Đã chốt (#${c.st})</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">Đang chăm (${c.tc || 0} lần)</span>`;
+        rowsHtml += `
+          <tr class="hover:bg-blue-50/40 transition">
+            <td class="py-2 px-2 text-center text-slate-400">${idx++}</td>
+            <td class="py-2 px-2 font-mono text-xs text-slate-600">${c.d || ''}</td>
+            <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold text-[10px]">📥 Data mới</span></td>
+            <td class="py-2 px-2 font-mono text-slate-600">#${c.id}</td>
+            <td class="py-2 px-3 font-semibold text-slate-800">${c.fn || ''}</td>
+            <td class="py-2 px-2 text-slate-700">${c.b || ''}</td>
+            <td class="py-2 px-3 text-slate-600">${c.g || ''}</td>
+            <td class="py-2 px-2 text-slate-700">${c.s || ''}</td>
+            <td class="py-2 px-2 font-medium text-sa-navy">${c.sale || ''}</td>
+            <td class="py-2 px-3 text-right">${stBadge}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml || `<tr><td colspan="10" class="py-6 text-center text-slate-400">Không có bản ghi phát sinh trong ${titleLabel}</td></tr>`;
+      modal.classList.remove('hidden');
+    }
+
+    function openDateDrillDownModal(isoDate) {
+      const parts = String(isoDate).split('-');
+      const vnDate = parts.length === 3 ? `Ngày ${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+      openPeriodDaysSetDrillDownModal(vnDate, [isoDate]);
+    }
+
+    function openBucketDrillDownByKey(bucketKey) {
+      if (!bucketKey) return;
+      const kStr = String(bucketKey);
+      if (kStr.startsWith('M')) {
+        openMetricDrillDown('SoHocVien', kStr, 'ALL');
+        return;
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(kStr)) {
+        openDateDrillDownModal(kStr);
+        return;
+      }
+      const buckets = window._lastRenderedTimeBuckets || [];
+      const found = buckets.find(b => String(b.key) === kStr);
+      if (found && found.daysList && found.daysList.length > 0) {
+        openPeriodDaysSetDrillDownModal(found.tableLabel || found.label, found.daysList);
+      }
+    }
+
+    function handleTimeChartBarClick(evt, elements, buckets) {
+      if (!elements || elements.length === 0 || !buckets) return;
+      const idx = elements[0].index;
+      const b = buckets[idx];
+      if (!b || !b.key) return;
+      openBucketDrillDownByKey(b.key);
+    }
+
     function renderManagementCharts(data) {
-      const unified = (typeof buildUnifiedTimeBuckets === 'function') ? buildUnifiedTimeBuckets(data) : null;
-      const labels = unified ? unified.labels : data.map(d => 'Tháng ' + d.Thang);
-      const revData = unified ? unified.revArr : data.map(d => Math.round(d.DoanhThuThucDat || 0));
-      const targetData = unified ? unified.targetArr : data.map(d => Math.round(d.Target || 0));
-      const costData = unified ? unified.costAllArr : data.map(d => Math.round(d.ChiPhiMarketing || 0));
-      const costRatioData = revData.map((r, idx) => r > 0 ? parseFloat(((costData[idx] / r) * 100).toFixed(1)) : 0);
+      window._lastActiveMonthData = data;
+      syncGranularityButtonsUI();
+      const buckets = buildActiveTimeSeriesBuckets(data);
+      updateTimeChartSummaryStrip(buckets);
+      const isDayOrWeek = timeChartGranularity !== 'MONTH' && (currentYear === '2026' || currentYear === '2027' || currentYear === 'ALL');
+
+      const labels = buckets.map(b => b.label);
+      const revData = buckets.map(b => Math.round(b.rev || 0));
+      const targetData = buckets.map(b => Math.round(b.target || 0));
+      const costData = buckets.map(b => Math.round(b.cost || 0));
+      const costRatioData = buckets.map(b => b.costRatio || 0);
 
       const canvasTargetRev = document.getElementById('chartTargetVsRev');
       if (canvasTargetRev) {
         if (chartInstances.targetRev) chartInstances.targetRev.destroy();
+        const revDatasets = isDayOrWeek
+          ? [
+              {
+                type: 'bar',
+                label: 'Doanh Thu Thực Đạt (VNĐ)',
+                data: revData,
+                saLabelUnit: 'money',
+                backgroundColor: buckets.map(b => b.isSelectedSingleDay ? '#FED141' : 'rgba(0, 20, 137, 0.78)'),
+                borderColor: '#001489',
+                borderWidth: 1.5,
+                borderRadius: 4,
+                order: 3
+              },
+              {
+                type: 'line',
+                label: 'Đường Tăng/Giảm Doanh Thu (VNĐ)',
+                data: revData,
+                saSkipLabel: true,
+                borderColor: '#10b981',
+                backgroundColor: '#10b981',
+                borderWidth: 2.5,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.25,
+                order: 1
+              },
+              {
+                type: 'line',
+                label: 'Định Mức Target Ngày/Tuần (VNĐ)',
+                data: targetData,
+                saSkipLabel: true,
+                borderColor: '#94a3b8',
+                backgroundColor: '#94a3b8',
+                borderDash: [5, 4],
+                borderWidth: 2,
+                pointRadius: 2,
+                tension: 0.1,
+                order: 2
+              }
+            ]
+          : [
+              { label: 'Target Kế Hoạch (VNĐ)', data: targetData, saLabelUnit: 'money', backgroundColor: '#cbd5e1', borderRadius: 4 },
+              { label: 'Doanh Thu Thực Đạt (VNĐ)', data: revData, saLabelUnit: 'money', backgroundColor: '#001489', borderRadius: 4 }
+            ];
+
         chartInstances.targetRev = new Chart(canvasTargetRev, {
           type: 'bar',
           data: {
             labels: labels,
-            datasets: [
-              { label: 'Target Kế Hoạch (VNĐ)', data: targetData, backgroundColor: '#cbd5e1', borderRadius: 4, _isMoney: true },
-              { label: 'Doanh Thu Thực Đạt (VNĐ)', data: revData, backgroundColor: '#001489', borderRadius: 4, _isMoney: true }
-            ]
+            datasets: revDatasets
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 18 } },
+            onClick: (evt, els) => handleTimeChartBarClick(evt, els, buckets),
+            onHover: (evt, els) => { if (evt.native && evt.native.target) evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
               legend: { position: 'top' },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatVND(ctx.raw || 0)} đ` } }
+              tooltip: {
+                callbacks: {
+                  footer: (items) => buildTimeChartDeltaFooter(items, buckets)
+                }
+              }
             },
-            scales: {
-              x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
-              y: { beginAtZero: true, ticks: { callback: v => fmtShortMoneyLabel(v) } }
-            }
+            scales: { y: { grace: '12%', ticks: { callback: v => formatNumber(v) } } }
           }
         });
       }
@@ -5196,858 +6102,64 @@
           data: {
             labels: labels,
             datasets: [
-              { type: 'bar', label: 'Chi Phí Marketing (VNĐ)', data: costData, backgroundColor: '#FED141', borderRadius: 4, yAxisID: 'y', _isMoney: true },
-              { type: 'line', label: 'Tỷ lệ CP/DT thực (%)', data: costRatioData, borderColor: '#e11d48', backgroundColor: '#e11d48', borderWidth: 2.5, pointRadius: 3.5, tension: 0.2, yAxisID: 'y1', _isPct: true }
+              {
+                type: 'bar',
+                label: isDayOrWeek ? 'Chi Phí Quảng Cáo Ngày/Tuần (VNĐ)' : 'Chi Phí Marketing (VNĐ)',
+                data: costData,
+                saLabelUnit: 'money',
+                backgroundColor: '#FED141',
+                borderColor: '#d97706',
+                borderWidth: 1,
+                borderRadius: 4,
+                yAxisID: 'y',
+                order: 2
+              },
+              {
+                type: 'line',
+                label: 'Tỷ lệ CP/DT thực (%)',
+                data: costRatioData,
+                saLabelUnit: 'pct',
+                borderColor: '#e11d48',
+                backgroundColor: '#e11d48',
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                tension: 0.25,
+                yAxisID: 'y1',
+                order: 1
+              }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 18 } },
+            onClick: (evt, els) => handleTimeChartBarClick(evt, els, buckets),
+            onHover: (evt, els) => { if (evt.native && evt.native.target) evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { position: 'top' },
               tooltip: {
                 callbacks: {
-                  label: ctx => ctx.dataset._isPct
-                    ? ` ${ctx.dataset.label}: ${ctx.raw || 0}%`
-                    : ` ${ctx.dataset.label}: ${formatVND(ctx.raw || 0)} đ`
+                  footer: (items) => buildTimeChartDeltaFooter(items, buckets)
                 }
               }
             },
             scales: {
-              x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
-              y: { position: 'left', beginAtZero: true, ticks: { callback: v => fmtShortMoneyLabel(v) } },
-              y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } }
+              y: { position: 'left', grace: '12%', ticks: { callback: v => formatNumber(v) } },
+              y1: { position: 'right', grace: '12%', grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } }
             }
           }
         });
       }
 
-      window._lastActiveMonthData = data;
       renderPacingForecastBanner(data);
       renderTimeDataStudentCvrChart(data);
-      if (typeof renderFourChannelTrendCharts === 'function') renderFourChannelTrendCharts();
+      renderTimeCostDataCplChart(data);
       if (typeof updateWhatIfSimulator === 'function') updateWhatIfSimulator();
     }
 
-    let timeChartGranularity = 'MONTH';
-    let paidChartSourceMode = 'COMPARE';
-
-
-    // ==================== 4 FULL-WIDTH CHANNEL TREND CHARTS (v3.26: TỔNG • GOOGLE • FACEBOOK • MESS FB) ====================
-    let fourTrendGranMode = 'AUTO';
-
-    function setFourTrendGranularity(mode) {
-      fourTrendGranMode = mode || 'AUTO';
-      ['AUTO', 'MONTH', 'WEEK', 'DAY'].forEach(k => {
-        const btn = document.getElementById('btnFourGran_' + k);
-        if (btn) {
-          btn.className = (k === fourTrendGranMode)
-            ? 'four-gran-btn px-2.5 py-1 rounded text-[11px] font-bold bg-sa-navy text-sa-gold shadow-sm transition'
-            : 'four-gran-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 hover:bg-white transition';
-        }
-      });
-      const activeM = window._lastActiveMonthData || DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === (currentYear === 'ALL' ? '2026' : String(currentYear))).sort((a, b) => a.Thang - b.Thang);
-      renderManagementCharts(activeM);
-      if (typeof renderCashFlow === 'function' && window._lastFilteredInvs) {
-        renderCashFlow(window._lastFilteredInvs);
-      }
-    }
-
-    function fmtShortMoneyLabel(val) {
-      const v = Math.round(Number(val || 0));
-      if (v <= 0) return '0';
-      if (v >= 1000000000) return (v / 1000000000).toFixed(1).replace('.', ',').replace(',0', '') + ' Tỷ';
-      if (v >= 1000000) return (v / 1000000).toFixed(1).replace('.', ',').replace(',0', '') + ' Tr';
-      if (v >= 1000) return (v / 1000).toFixed(1).replace('.', ',').replace(',0', '') + ' N';
-      return String(v);
-    }
-
-    function computeLinearTrendline(values) {
-      const pts = [];
-      for (let i = 0; i < values.length; i++) {
-        const v = Number(values[i] || 0);
-        if (v > 0) pts.push({ x: i, y: v });
-      }
-      if (pts.length < 2) return values.map(() => null);
-      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
-      const n = pts.length;
-      pts.forEach(p => {
-        sumX += p.x;
-        sumY += p.y;
-        sumXY += p.x * p.y;
-        sumXX += p.x * p.x;
-      });
-      const denom = (n * sumXX - sumX * sumX);
-      if (denom === 0) return values.map(() => null);
-      const slope = (n * sumXY - sumX * sumY) / denom;
-      const intercept = (sumY - slope * sumX) / n;
-      return values.map((_, i) => Math.max(0, Math.round(intercept + slope * i)));
-    }
-
-    const saInlinePointLabelsPlugin = {
-      id: 'saInlinePointLabels',
-      afterDatasetsDraw(chart) {
-        const ctx = chart.ctx;
-        const chartWidth = chart.width || 800;
-        const labelCount = (chart.data && chart.data.labels) ? chart.data.labels.length : 0;
-        if (labelCount === 0) return;
-        // Trên màn hình điện thoại quá nhỏ có > 12 điểm thì ẩn nhãn chữ trực tiếp để không chồng chéo (chạm điểm vẫn hiện tooltip chính xác)
-        if (chartWidth < 540 && labelCount > 12) return;
-        const step = (chartWidth < 820 && labelCount > 20) ? 2 : 1;
-
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.font = labelCount > 22 ? '600 9px "Helvetica Neue", Arial, sans-serif' : '700 10px "Helvetica Neue", Arial, sans-serif';
-
-        chart.data.datasets.forEach((ds, dsIdx) => {
-          if (!ds || ds._hidePointLabels) return;
-          const meta = chart.getDatasetMeta(dsIdx);
-          if (!meta || meta.hidden) return;
-          const color = ds.borderColor || '#001489';
-          const yOffset = ds._labelOffsetY !== undefined ? ds._labelOffsetY : -8;
-
-          meta.data.forEach((pt, idx) => {
-            if (idx % step !== 0 && idx !== labelCount - 1) return;
-            const rawVal = ds.data[idx];
-            if (rawVal === null || rawVal === undefined || Number(rawVal) <= 0) return;
-            const txt = ds._isMoney ? fmtShortMoneyLabel(rawVal) : formatNumber(rawVal);
-            ctx.fillStyle = color;
-            const drawY = Math.max(12, Math.min(chart.chartArea.bottom - 4, pt.y + yOffset));
-            ctx.fillText(txt, pt.x, drawY);
-          });
-        });
-        ctx.restore();
-      }
-    };
-
-
-    // ==================== GLOBAL UNIVERSAL DATA LABELS PLUGIN (ALL CHARTS ON DASHBOARD v3.27) ====================
-    const saUniversalDataLabelsPlugin = {
-      id: 'saUniversalDataLabels',
-      afterDatasetsDraw(chart) {
-        if (!chart || !chart.data || !chart.data.datasets) return;
-        // Bỏ qua 4 biểu đồ Data & Mess vốn đã có plugin riêng saInlinePointLabels để tránh vẽ đúp nhãn
-        const canvasId = chart.canvas ? chart.canvas.id : '';
-        if (['chartTrendTotalSource', 'chartTrendGoogle', 'chartTrendFacebook', 'chartTrendMessFb'].includes(canvasId)) return;
-
-        const ctx = chart.ctx;
-        const chartType = chart.config ? chart.config.type : 'bar';
-        const chartW = chart.width || 600;
-        const labels = chart.data.labels || [];
-        const labelCount = labels.length;
-
-        ctx.save();
-        ctx.textAlign = 'center';
-
-        // 1. Doughnut / Pie charts: show clean % inside slices >= 6%
-        if (chartType === 'doughnut' || chartType === 'pie') {
-          const ds = chart.data.datasets[0];
-          const meta = chart.getDatasetMeta(0);
-          if (ds && meta && !meta.hidden) {
-            const total = (ds.data || []).reduce((a, b) => a + Number(b || 0), 0);
-            if (total > 0) {
-              ctx.font = '700 10.5px "Helvetica Neue", Arial, sans-serif';
-              meta.data.forEach((arc, idx) => {
-                const v = Number(ds.data[idx] || 0);
-                const pct = (v / total) * 100;
-                if (pct < 6) return;
-                const pos = arc.tooltipPosition();
-                ctx.fillStyle = '#ffffff';
-                ctx.shadowColor = 'rgba(0,0,0,0.45)';
-                ctx.shadowBlur = 3;
-                ctx.fillText(pct.toFixed(1) + '%', pos.x, pos.y + 3);
-              });
-              ctx.shadowBlur = 0;
-            }
-          }
-          ctx.restore();
-          return;
-        }
-
-        // Skip overcrowded labels on tiny mobile screens (> 14 points)
-        if (chartW < 460 && labelCount > 14) {
-          ctx.restore();
-          return;
-        }
-
-        const isHorizontalBar = (chart.options && chart.options.indexAxis === 'y');
-        const isStackedBar = !!(chart.options && chart.options.scales && chart.options.scales.y && chart.options.scales.y.stacked);
-        const step = (chartW < 760 && labelCount > 18) ? 2 : 1;
-
-        const formatChartVal = (ds, rawVal) => {
-          const v = Number(rawVal || 0);
-          const lbl = (ds.label || '').toLowerCase();
-          if (ds._isPct || lbl.includes('%') || lbl.includes('tỉ lệ') || lbl.includes('tỷ lệ') || lbl.includes('cvr')) {
-            return (Math.round(v * 10) / 10).toString().replace('.', ',') + '%';
-          }
-          if (ds._isMoney || lbl.includes('vnđ') || lbl.includes('doanh thu') || lbl.includes('target') || lbl.includes('chi phí') || lbl.includes('giá trị') || v >= 100000) {
-            return fmtShortMoneyLabel(v);
-          }
-          return formatNumber(Math.round(v));
-        };
-
-        // 2. Stacked bar chart: draw crisp stack total on top of each bar
-        if (isStackedBar) {
-          ctx.font = labelCount > 20 ? '700 9px "Helvetica Neue", Arial, sans-serif' : '700 10px "Helvetica Neue", Arial, sans-serif';
-          ctx.fillStyle = '#001489';
-          for (let i = 0; i < labelCount; i++) {
-            if (i % step !== 0 && i !== labelCount - 1) continue;
-            let sum = 0, topY = chart.chartArea.bottom, barX = null;
-            chart.data.datasets.forEach((ds, dsIdx) => {
-              const meta = chart.getDatasetMeta(dsIdx);
-              if (!meta || meta.hidden || !meta.data[i]) return;
-              const val = Number(ds.data[i] || 0);
-              if (val > 0) {
-                sum += val;
-                if (meta.data[i].y < topY) topY = meta.data[i].y;
-                barX = meta.data[i].x;
-              }
-            });
-            if (sum > 0 && barX !== null) {
-              ctx.fillText(fmtShortMoneyLabel(sum), barX, Math.max(11, topY - 5));
-            }
-          }
-          ctx.restore();
-          return;
-        }
-
-        // 3. Regular Bar / Horizontal Bar / Line / Combo charts
-        ctx.font = labelCount > 20 ? '700 9px "Helvetica Neue", Arial, sans-serif' : '700 10px "Helvetica Neue", Arial, sans-serif';
-        const visibleDsCount = chart.data.datasets.filter((_, idx) => !chart.getDatasetMeta(idx).hidden).length;
-
-        chart.data.datasets.forEach((ds, dsIdx) => {
-          if (!ds || ds._hidePointLabels) return;
-          const meta = chart.getDatasetMeta(dsIdx);
-          if (!meta || meta.hidden) return;
-          const dsType = ds.type || chartType;
-
-          // If combo chart has 4+ series & dense points (>16), keep bars & primary line clean
-          if (visibleDsCount >= 4 && labelCount > 16 && dsIdx === 3) return;
-
-          meta.data.forEach((el, idx) => {
-            if (!isHorizontalBar && idx % step !== 0 && idx !== labelCount - 1) return;
-            const rawVal = ds.data[idx];
-            if (rawVal === null || rawVal === undefined || Number(rawVal) <= 0) return;
-            const txt = formatChartVal(ds, rawVal);
-
-            if (isHorizontalBar) {
-              ctx.textAlign = 'left';
-              ctx.fillStyle = '#001489';
-              const xPos = Math.min(chart.chartArea.right - 34, el.x + 5);
-              ctx.fillText(txt, xPos, el.y + 3.5);
-            } else if (dsType === 'line') {
-              ctx.textAlign = 'center';
-              ctx.fillStyle = typeof ds.borderColor === 'string' ? ds.borderColor : '#e11d48';
-              const offset = dsIdx % 2 === 0 ? -8 : 13;
-              const yPos = Math.max(12, Math.min(chart.chartArea.bottom - 4, el.y + offset));
-              ctx.fillText(txt, el.x, yPos);
-            } else {
-              ctx.textAlign = 'center';
-              ctx.fillStyle = (ds.backgroundColor === '#cbd5e1') ? '#475569' : '#001489';
-              const yPos = Math.max(11, el.y - 5);
-              ctx.fillText(txt, el.x, yPos);
-            }
-          });
-        });
-        ctx.restore();
-      }
-    };
-
-    if (typeof Chart !== 'undefined' && typeof Chart.register === 'function') {
-      try { Chart.register(saUniversalDataLabelsPlugin); } catch (e) { }
-    }
-
-    // ==================== UNIFIED TIME-BUCKET AGGREGATOR (MONTH / WEEK / DAY SYNC FOR ALL CHARTS) ====================
-    function buildUnifiedTimeBuckets(monthData) {
-      const yr = currentYear === 'ALL' ? '2026' : String(currentYear);
-      const gran = resolveEffectiveFourTrendGranularity(yr);
-      const dBundle = window.CRM_DASHBOARD_DATA || {};
-      const dailyCostMap = dBundle.DailyCost2026 || {};
-      const allCares = dBundle.Salecare2026 || [];
-      const activeCares = window._lastFilteredCares || allCares;
-      const allInvs = dBundle.Invoices2026 || [];
-      const activeInvs = window._lastFilteredInvs || allInvs;
-      const targets = getStoredTargets(yr);
-
-      const hasEntityFilter = (
-        filterState.branches.length > 0 ||
-        filterState.groups.length > 0 ||
-        filterState.products.length > 0 ||
-        filterState.sources.length > 0 ||
-        filterState.sales.length > 0 ||
-        !!filterState.keyword
-      );
-
-      const isGgSrc = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFbSrc = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
-
-      const labels = [];
-      const targetArr = [], revArr = [], studentsArr = [];
-      const costAllArr = [], costGgArr = [], costFbArr = [], messFbArr = [];
-      const dataAllArr = [], dataGgArr = [], dataFbArr = [];
-      const invNewArr = [], invAddArr = [], invOtherArr = [];
-
-      if (gran === 'MONTH') {
-        const yrBench = (monthData && monthData.length === 12)
-          ? monthData
-          : DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === yr).sort((a, b) => a.Thang - b.Thang);
-        const fullBench = DEFAULT_BENCHMARKS.filter(b => String(b.Nam) === yr).sort((a, b) => a.Thang - b.Thang);
-        const startM = filterState.startDate && filterState.startDate.startsWith(yr + '-') ? parseInt(filterState.startDate.substring(5, 7), 10) : 1;
-        const endM = filterState.endDate && filterState.endDate.startsWith(yr + '-') ? parseInt(filterState.endDate.substring(5, 7), 10) : 12;
-
-        const careByM = {}, ggByM = {}, fbByM = {}, allCareByM = {};
-        const invNewByM = {}, invAddByM = {}, invOtherByM = {}, revByM = {}, stByM = {};
-        if (parseInt(yr, 10) >= 2026) {
-          allCares.forEach(c => {
-            if (!c.d || !c.d.startsWith(yr + '-')) return;
-            const m = parseInt(c.d.substring(5, 7), 10);
-            allCareByM[m] = (allCareByM[m] || 0) + 1;
-          });
-          activeCares.forEach(c => {
-            if (!c.d || !c.d.startsWith(yr + '-')) return;
-            const m = parseInt(c.d.substring(5, 7), 10);
-            careByM[m] = (careByM[m] || 0) + 1;
-            if (isGgSrc(c.s)) ggByM[m] = (ggByM[m] || 0) + 1;
-            if (isFbSrc(c.s)) fbByM[m] = (fbByM[m] || 0) + 1;
-          });
-          activeInvs.forEach(i => {
-            if (!i.d || !i.d.startsWith(yr + '-')) return;
-            const m = parseInt(i.d.substring(5, 7), 10);
-            const pay = i.pay || 0;
-            revByM[m] = (revByM[m] || 0) + pay;
-            if (i.ns === 1) stByM[m] = (stByM[m] || 0) + 1;
-            const t = i.t || 'Khác';
-            if (t === 'Mua mới') invNewByM[m] = (invNewByM[m] || 0) + pay;
-            else if (t === 'Đóng thêm') invAddByM[m] = (invAddByM[m] || 0) + pay;
-            else invOtherByM[m] = (invOtherByM[m] || 0) + pay;
-          });
-        }
-
-        yrBench.forEach(b => {
-          const m = b.Thang;
-          if (m < startM || m > endM) return;
-          const fbRef = fullBench.find(x => x.Thang == m) || b;
-          const useLive = (parseInt(yr, 10) >= 2026);
-          const dTot = useLive ? (hasEntityFilter ? (careByM[m] || 0) : (careByM[m] || fbRef.TongData || 0)) : (fbRef.TongData || 0);
-          const dGg = useLive ? (ggByM[m] || 0) : (fbRef.LeadGg || 0);
-          const dFb = useLive ? (fbByM[m] || 0) : (fbRef.LeadFb || 0);
-          const ratio = (useLive && hasEntityFilter && allCareByM[m] > 0) ? Math.min(1, (careByM[m] || 0) / allCareByM[m]) : 1;
-
-          const cTot = Math.round((b.ChiPhiMarketing !== undefined ? b.ChiPhiMarketing : (fbRef.ChiPhiMarketing || 0) * ratio));
-          const cGg = Math.round((fbRef.CostGg || 0) * ratio);
-          const cFb = Math.round((fbRef.CostFb || 0) * ratio);
-          const mFb = Math.round((fbRef.MessFb || 0) * ratio);
-          const rev = useLive ? (hasEntityFilter ? (revByM[m] || 0) : (b.DoanhThuThucDat || revByM[m] || 0)) : (fbRef.DoanhThuThucDat || 0);
-          const st = useLive ? (hasEntityFilter ? (stByM[m] || 0) : (b.SoHocVien || stByM[m] || 0)) : (fbRef.SoHocVien || 0);
-          const tgt = Math.round((b.Target !== undefined ? b.Target : (targets[m] !== undefined ? targets[m] : (fbRef.Target || 0))) * (b.Target !== undefined ? 1 : ratio));
-
-          if (cTot === 0 && dTot === 0 && rev === 0 && mFb === 0) return;
-
-          labels.push(`Thg ${m}`);
-          targetArr.push(tgt); revArr.push(Math.round(rev)); studentsArr.push(st);
-          costAllArr.push(cTot); costGgArr.push(cGg); costFbArr.push(cFb); messFbArr.push(mFb);
-          dataAllArr.push(dTot); dataGgArr.push(dGg); dataFbArr.push(dFb);
-          invNewArr.push(Math.round(invNewByM[m] || 0));
-          invAddArr.push(Math.round(invAddByM[m] || 0));
-          invOtherArr.push(Math.round(invOtherByM[m] || 0));
-        });
-      } else {
-        const allAvailableDays = Object.keys(dailyCostMap).filter(k => k.startsWith(yr + '-')).sort();
-        const maxAvailDay = allAvailableDays.length > 0 ? allAvailableDays[allAvailableDays.length - 1] : `${yr}-11-30`;
-        const minAvailDay = allAvailableDays.length > 0 ? allAvailableDays[0] : `${yr}-01-01`;
-
-        let startStr = filterState.startDate || minAvailDay;
-        let endStr = filterState.endDate || maxAvailDay;
-        if (endStr > maxAvailDay) endStr = maxAvailDay;
-        if (startStr > endStr) startStr = endStr;
-
-        if (gran === 'DAY' && !filterState.startDate && !filterState.endDate) {
-          const endD = new Date(endStr + 'T00:00:00Z');
-          const startD = new Date(endD.getTime() - 29 * 86400000);
-          startStr = startD.toISOString().substring(0, 10);
-        }
-
-        const dayTot = {}, dayGg = {}, dayFb = {}, dayAllCare = {};
-        const dayRev = {}, daySt = {}, dayInvNew = {}, dayInvAdd = {}, dayInvOther = {};
-
-        allCares.forEach(c => {
-          const dk = (c.d || '').substring(0, 10);
-          if (dk >= startStr && dk <= endStr) dayAllCare[dk] = (dayAllCare[dk] || 0) + 1;
-        });
-        activeCares.forEach(c => {
-          const dk = (c.d || '').substring(0, 10);
-          if (dk < startStr || dk > endStr) return;
-          dayTot[dk] = (dayTot[dk] || 0) + 1;
-          if (isGgSrc(c.s)) dayGg[dk] = (dayGg[dk] || 0) + 1;
-          if (isFbSrc(c.s)) dayFb[dk] = (dayFb[dk] || 0) + 1;
-        });
-        activeInvs.forEach(i => {
-          const dk = (i.d || '').substring(0, 10);
-          if (dk < startStr || dk > endStr) return;
-          const pay = i.pay || 0;
-          dayRev[dk] = (dayRev[dk] || 0) + pay;
-          if (i.ns === 1) daySt[dk] = (daySt[dk] || 0) + 1;
-          const t = i.t || 'Khác';
-          if (t === 'Mua mới') dayInvNew[dk] = (dayInvNew[dk] || 0) + pay;
-          else if (t === 'Đóng thêm') dayInvAdd[dk] = (dayInvAdd[dk] || 0) + pay;
-          else dayInvOther[dk] = (dayInvOther[dk] || 0) + pay;
-        });
-
-        const getDailyTarget = dk => {
-          const yInt = parseInt(dk.substring(0, 4), 10);
-          const mInt = parseInt(dk.substring(5, 7), 10);
-          const dim = new Date(Date.UTC(yInt, mInt, 0)).getUTCDate() || 30;
-          const bRow = DEFAULT_BENCHMARKS.find(x => x.Nam == yInt && x.Thang == mInt);
-          const mTgt = targets[mInt] !== undefined ? targets[mInt] : (bRow ? (bRow.Target || 0) : 0);
-          return mTgt / dim;
-        };
-
-        const dayKeys = [];
-        let cur = new Date(startStr + 'T00:00:00Z');
-        const endDt = new Date(endStr + 'T00:00:00Z');
-        let guard = 0;
-        while (cur <= endDt && guard < 400) {
-          dayKeys.push(cur.toISOString().substring(0, 10));
-          cur = new Date(cur.getTime() + 86400000);
-          guard++;
-        }
-
-        if (gran === 'DAY') {
-          dayKeys.forEach(dk => {
-            const p = dk.split('-');
-            const dc = dailyCostMap[dk] || {};
-            const dTot = dayTot[dk] || 0;
-            const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dTot / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
-
-            labels.push(`${parseInt(p[2], 10)} thg ${parseInt(p[1], 10)}`);
-            targetArr.push(Math.round(getDailyTarget(dk) * ratio));
-            revArr.push(Math.round(dayRev[dk] || 0));
-            studentsArr.push(daySt[dk] || 0);
-            costAllArr.push(Math.round((dc.c || 0) * ratio));
-            costGgArr.push(Math.round((dc.gg || 0) * ratio));
-            costFbArr.push(Math.round((dc.fb || 0) * ratio));
-            messFbArr.push(Math.round((dc.m || 0) * ratio));
-            dataAllArr.push(dTot);
-            dataGgArr.push(dayGg[dk] || 0);
-            dataFbArr.push(dayFb[dk] || 0);
-            invNewArr.push(Math.round(dayInvNew[dk] || 0));
-            invAddArr.push(Math.round(dayInvAdd[dk] || 0));
-            invOtherArr.push(Math.round(dayInvOther[dk] || 0));
-          });
-        } else {
-          let wIdx = 0;
-          for (let i = 0; i < dayKeys.length; i += 7) {
-            wIdx++;
-            const chunk = dayKeys.slice(i, i + 7);
-            const first = chunk[0].split('-');
-            const last = chunk[chunk.length - 1].split('-');
-            const wLabel = chunk.length === 1
-              ? `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}`
-              : `${parseInt(first[2], 10)}/${parseInt(first[1], 10)}–${parseInt(last[2], 10)}/${parseInt(last[1], 10)}`;
-            let tgt = 0, rev = 0, st = 0, cTot = 0, cGg = 0, cFb = 0, mFb = 0, dTot = 0, dGg = 0, dFb = 0, iNew = 0, iAdd = 0, iOth = 0;
-            chunk.forEach(dk => {
-              const dc = dailyCostMap[dk] || {};
-              const dt = dayTot[dk] || 0;
-              const ratio = (hasEntityFilter && dayAllCare[dk] > 0) ? Math.min(1, dt / dayAllCare[dk]) : (hasEntityFilter ? 0 : 1);
-              tgt += getDailyTarget(dk) * ratio;
-              rev += (dayRev[dk] || 0);
-              st += (daySt[dk] || 0);
-              cTot += Math.round((dc.c || 0) * ratio);
-              cGg += Math.round((dc.gg || 0) * ratio);
-              cFb += Math.round((dc.fb || 0) * ratio);
-              mFb += Math.round((dc.m || 0) * ratio);
-              dTot += dt;
-              dGg += (dayGg[dk] || 0);
-              dFb += (dayFb[dk] || 0);
-              iNew += (dayInvNew[dk] || 0);
-              iAdd += (dayInvAdd[dk] || 0);
-              iOth += (dayInvOther[dk] || 0);
-            });
-            labels.push(`T.${wIdx} (${wLabel})`);
-            targetArr.push(Math.round(tgt)); revArr.push(Math.round(rev)); studentsArr.push(st);
-            costAllArr.push(cTot); costGgArr.push(cGg); costFbArr.push(cFb); messFbArr.push(mFb);
-            dataAllArr.push(dTot); dataGgArr.push(dGg); dataFbArr.push(dFb);
-            invNewArr.push(Math.round(iNew)); invAddArr.push(Math.round(iAdd)); invOtherArr.push(Math.round(iOth));
-          }
-        }
-      }
-
-      return {
-        gran, labels, targetArr, revArr, studentsArr,
-        costAllArr, costGgArr, costFbArr, messFbArr,
-        dataAllArr, dataGgArr, dataFbArr,
-        invNewArr, invAddArr, invOtherArr
-      };
-    }
-
-    function resolveEffectiveFourTrendGranularity(yr) {
-      if (yr === '2024' || yr === '2025') return 'MONTH';
-      if (fourTrendGranMode !== 'AUTO') return fourTrendGranMode;
-
-      const preset = filterState.preset || 'ALL';
-      if (preset === 'ALL' || preset === '3MONTHS') return 'MONTH';
-      if (preset === '3WEEKS') return 'WEEK';
-      if (['TODAY', 'YESTERDAY', '3DAYS', '7DAYS', 'THIS_MONTH', 'LAST_MONTH'].includes(preset)) return 'DAY';
-
-      if (filterState.startDate && filterState.endDate) {
-        const sMs = new Date(filterState.startDate + 'T00:00:00Z').getTime();
-        const eMs = new Date(filterState.endDate + 'T00:00:00Z').getTime();
-        const spanDays = Math.round((eMs - sMs) / 86400000) + 1;
-        if (spanDays > 45) return 'MONTH';
-        return 'DAY';
-      }
-      return 'MONTH';
-    }
-
-    function renderSingleChannelTrendChart(canvasId, instanceKey, metaId, config) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      if (chartInstances[instanceKey]) {
-        chartInstances[instanceKey].destroy();
-        delete chartInstances[instanceKey];
-      }
-
-      const labels = config.labels || [];
-      const costArr = config.costArr || [];
-      const countArr = config.countArr || [];
-      const cplArr = costArr.map((c, i) => (countArr[i] > 0 ? Math.round(c / countArr[i]) : 0));
-      const trendArr = computeLinearTrendline(costArr);
-
-      const totCost = costArr.reduce((a, b) => a + (b || 0), 0);
-      const totCount = countArr.reduce((a, b) => a + (b || 0), 0);
-      const avgUnitCost = totCount > 0 ? Math.round(totCost / totCount) : 0;
-
-      const metaEl = document.getElementById(metaId);
-      if (metaEl) {
-        metaEl.innerHTML = `
-          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">Chi phí: <strong>${formatVND(totCost)} đ</strong></span>
-          <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">${config.countLabel}: <strong>${formatNumber(totCount)}</strong></span>
-          <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-800 border border-pink-200">${config.cplLabel}: <strong>${formatVND(avgUnitCost)} đ</strong></span>
-        `;
-      }
-
-      const maxMoney = Math.max(1000, ...costArr, ...cplArr);
-      const maxCount = Math.max(2, ...countArr);
-
-      chartInstances[instanceKey] = new Chart(canvas, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [
-            {
-              label: 'Chi phí',
-              data: costArr,
-              borderColor: '#1d6fe2',
-              backgroundColor: 'rgba(29, 111, 226, 0.08)',
-              borderWidth: 2,
-              pointRadius: labels.length > 25 ? 3 : 4,
-              pointHoverRadius: 6,
-              pointBackgroundColor: '#1d6fe2',
-              tension: 0.12,
-              yAxisID: 'y',
-              _isMoney: true,
-              _labelOffsetY: -10
-            },
-            {
-              label: 'Xu hướng Chi phí',
-              data: trendArr,
-              borderColor: '#d97706',
-              borderWidth: 1.5,
-              borderDash: [4, 3],
-              pointRadius: 0,
-              pointHoverRadius: 0,
-              tension: 0,
-              yAxisID: 'y',
-              _hidePointLabels: true
-            },
-            {
-              label: config.countLabel,
-              data: countArr,
-              borderColor: '#14b8a6',
-              backgroundColor: 'rgba(20, 184, 166, 0.08)',
-              borderWidth: 2,
-              pointRadius: labels.length > 25 ? 3 : 4,
-              pointHoverRadius: 6,
-              pointBackgroundColor: '#14b8a6',
-              tension: 0.12,
-              yAxisID: 'y1',
-              _isMoney: false,
-              _labelOffsetY: -10
-            },
-            {
-              label: config.cplLabel,
-              data: cplArr,
-              borderColor: '#d61f85',
-              backgroundColor: 'rgba(214, 31, 133, 0.06)',
-              borderWidth: 2,
-              pointRadius: labels.length > 25 ? 3 : 4,
-              pointHoverRadius: 6,
-              pointBackgroundColor: '#d61f85',
-              tension: 0.12,
-              yAxisID: 'y',
-              _isMoney: true,
-              _labelOffsetY: 13
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          layout: { padding: { top: 18, right: 10, left: 4, bottom: 4 } },
-          plugins: {
-            legend: {
-              position: 'top',
-              align: 'start',
-              labels: {
-                usePointStyle: true,
-                boxWidth: 8,
-                font: { size: 11, weight: 'bold' },
-                filter: item => item.text !== 'Xu hướng Chi phí'
-              }
-            },
-            tooltip: {
-              callbacks: {
-                label: function (ctx) {
-                  if (ctx.dataset.label === 'Xu hướng Chi phí') return null;
-                  const val = Math.round(Number(ctx.raw || 0));
-                  return ctx.dataset._isMoney
-                    ? ` ${ctx.dataset.label}: ${formatVND(val)} đ`
-                    : ` ${ctx.dataset.label}: ${formatNumber(val)}`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: {
-              grid: { color: 'rgba(148, 163, 184, 0.18)' },
-              ticks: {
-                font: { size: 10.5 },
-                maxRotation: 0,
-                autoSkip: true,
-                maxTicksLimit: labels.length > 20 ? 16 : 15
-              }
-            },
-            y: {
-              type: 'linear',
-              position: 'left',
-              beginAtZero: true,
-              suggestedMax: Math.round(maxMoney * 1.15),
-              grid: { color: 'rgba(148, 163, 184, 0.22)' },
-              ticks: {
-                font: { size: 10.5 },
-                callback: v => fmtShortMoneyLabel(v)
-              }
-            },
-            y1: {
-              type: 'linear',
-              position: 'right',
-              beginAtZero: true,
-              suggestedMax: Math.ceil(maxCount * 1.18),
-              grid: { drawOnChartArea: false },
-              ticks: {
-                font: { size: 10.5 },
-                precision: 0
-              }
-            }
-          }
-        },
-        plugins: [saInlinePointLabelsPlugin]
-      });
-    }
-
-    // ==================== MKT ANOMALY DETECTOR (YESTERDAY VS. PRIOR 7-DAY AVERAGE - v3.28) ====================
-    function computeMktAnomalies(refDateStr = null) {
-      const dBundle = window.CRM_DASHBOARD_DATA || {};
-      const dailyCost = dBundle.DailyCost2026 || {};
-      const allCares = dBundle.Salecare2026 || [];
-      const allDays = Object.keys(dailyCost).filter(k => (dailyCost[k].c || 0) > 0).sort();
-      if (allDays.length < 2) return null;
-
-      // Mặc định chọn ngày trọn vẹn gần nhất (hôm qua VN hoặc ngày trước ngày cuối cùng nếu ngày cuối chi phí quá nhỏ đang chạy dở)
-      let targetDay = refDateStr;
-      if (!targetDay) {
-        const lastDay = allDays[allDays.length - 1];
-        const prevDay = allDays[allDays.length - 2];
-        const lastC = Number((dailyCost[lastDay] && dailyCost[lastDay].c) || 0);
-        const prevC = Number((dailyCost[prevDay] && dailyCost[prevDay].c) || 0);
-        targetDay = (prevC > 0 && lastC < prevC * 0.35) ? prevDay : lastDay;
-      }
-
-      const tMs = new Date(targetDay + 'T00:00:00Z').getTime();
-      const prev7Days = [];
-      for (let k = 1; k <= 7; k++) {
-        prev7Days.push(new Date(tMs - k * 86400000).toISOString().substring(0, 10));
-      }
-      const neededSet = new Set([targetDay, ...prev7Days]);
-
-      const isGg = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFb = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
-
-      const careTot = {}, careFb = {}, careGg = {};
-      allCares.forEach(c => {
-        const dk = (c.d || '').substring(0, 10);
-        if (!neededSet.has(dk)) return;
-        careTot[dk] = (careTot[dk] || 0) + 1;
-        if (isFb(c.s)) careFb[dk] = (careFb[dk] || 0) + 1;
-        if (isGg(c.s)) careGg[dk] = (careGg[dk] || 0) + 1;
-      });
-
-      const defs = [
-        { key: 'TOTAL', name: 'Tổng Nguồn', unit: 'data', cKey: 'c', dMap: careTot, isMess: false },
-        { key: 'FB', name: 'Facebook Ads', unit: 'data', cKey: 'fb', dMap: careFb, isMess: false },
-        { key: 'GG', name: 'Google Ads', unit: 'data', cKey: 'gg', dMap: careGg, isMess: false },
-        { key: 'MESS', name: 'Mess Facebook', unit: 'mess', cKey: 'fb', dMap: null, isMess: true }
-      ];
-
-      const alerts = [];
-      const cards = [];
-
-      defs.forEach(def => {
-        const dcT = dailyCost[targetDay] || {};
-        const yCost = Number(dcT[def.cKey] || 0);
-        const yCnt = def.isMess ? Number(dcT.m || 0) : Number(def.dMap[targetDay] || 0);
-        let p7Cost = 0, p7Cnt = 0, p7Active = 0;
-        prev7Days.forEach(pd => {
-          const dc = dailyCost[pd] || {};
-          const pc = Number(dc[def.cKey] || 0);
-          const pn = def.isMess ? Number(dc.m || 0) : Number(def.dMap[pd] || 0);
-          if (pc > 0 || pn > 0) {
-            p7Cost += pc;
-            p7Cnt += pn;
-            p7Active++;
-          }
-        });
-        const avgCnt = p7Active > 0 ? (p7Cnt / p7Active) : 0;
-        const avgCpl = p7Cnt > 0 ? Math.round(p7Cost / p7Cnt) : 0;
-        const yCpl = yCnt > 0 ? Math.round(yCost / yCnt) : 0;
-        const cplPct = (avgCpl > 0 && yCpl > 0) ? Math.round(((yCpl - avgCpl) / avgCpl) * 100) : null;
-        const cntPct = avgCnt >= 1 ? Math.round(((yCnt - avgCnt) / avgCnt) * 100) : null;
-
-        let status = 'OK';
-        if (yCost > 100000 && yCnt === 0) {
-          status = 'ALERT';
-          alerts.push(`🔴 <strong>${def.name}:</strong> Chi <strong>${formatVND(yCost)} đ</strong> nhưng chưa phát sinh ${def.unit} nào (0 ${def.unit})!`);
-        } else {
-          if (cplPct !== null && cplPct > 25) {
-            status = 'ALERT';
-            alerts.push(`🔴 <strong>${def.name}:</strong> Giá/${def.unit} tăng nóng <strong>+${cplPct}%</strong> (${formatVND(yCpl)} đ vs TB 7 ngày ${formatVND(avgCpl)} đ)`);
-          }
-          if (cntPct !== null && cntPct < -30 && avgCnt >= 2) {
-            status = 'ALERT';
-            alerts.push(`🟠 <strong>${def.name}:</strong> Số ${def.unit} giảm mạnh <strong>${cntPct}%</strong> (${formatNumber(yCnt)} vs TB 7 ngày ${avgCnt.toFixed(1)})`);
-          }
-        }
-
-        cards.push({
-          ...def, yCost, yCnt, yCpl, avgCnt, avgCpl, cplPct, cntPct, status
-        });
-      });
-
-      const p = targetDay.split('-');
-      const dateDisplay = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : targetDay;
-      return { targetDay, dateDisplay, alerts, cards };
-    }
-
-    function renderMktAnomalyBanner() {
-      const banner = document.getElementById('mktAnomalyBanner');
-      if (!banner) return;
-      const res = computeMktAnomalies(null);
-      if (!res) {
-        banner.classList.add('hidden');
-        return;
-      }
-      banner.classList.remove('hidden');
-
-      const lblDate = document.getElementById('mktAnomalyDateLbl');
-      const badge = document.getElementById('mktAnomalyBadge');
-      const listEl = document.getElementById('mktAnomalyAlertsList');
-      const gridEl = document.getElementById('mktAnomalyCardsGrid');
-      if (lblDate) lblDate.textContent = `Ngày ${res.dateDisplay}`;
-
-      if (res.alerts.length > 0) {
-        banner.className = 'card-sa p-3.5 sm:p-4 bg-rose-50/40 border-l-4 border-rose-600 shadow-sm';
-        if (badge) {
-          badge.className = 'px-2.5 py-1 rounded bg-rose-600 text-white font-heading font-bold text-[11px] uppercase animate-pulse';
-          badge.textContent = `🚨 ${res.alerts.length} CẢNH BÁO BẤT THƯỜNG`;
-        }
-        if (listEl) {
-          listEl.innerHTML = res.alerts.map(a => `<div class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-900">${a}</div>`).join('');
-        }
-      } else {
-        banner.className = 'card-sa p-3.5 sm:p-4 bg-emerald-50/30 border-l-4 border-emerald-500';
-        if (badge) {
-          badge.className = 'px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-heading font-bold text-[11px] uppercase';
-          badge.textContent = '✅ MKT ỔN ĐỊNH';
-        }
-        if (listEl) {
-          listEl.innerHTML = `<div class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 font-semibold">✅ Toàn bộ chỉ số Giá Data, Giá Mess &amp; Sản lượng ngày ${res.dateDisplay} đều nằm trong ngưỡng ổn định so với trung bình 7 ngày trước.</div>`;
-        }
-      }
-
-      if (gridEl) {
-        gridEl.innerHTML = res.cards.map(c => {
-          const isAlert = c.status === 'ALERT';
-          const cplDeltaHtml = c.cplPct === null ? '<span class="text-slate-400">--</span>'
-            : `<span class="${c.cplPct > 25 ? 'text-rose-600 font-extrabold' : (c.cplPct <= 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold')}">${c.cplPct > 0 ? '+' : ''}${c.cplPct}%</span>`;
-          const cntDeltaHtml = c.cntPct === null ? '<span class="text-slate-400">--</span>'
-            : `<span class="${c.cntPct < -30 ? 'text-rose-600 font-extrabold' : (c.cntPct >= 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold')}">${c.cntPct > 0 ? '+' : ''}${c.cntPct}%</span>`;
-          return `
-            <div class="p-2.5 rounded-lg bg-white border ${isAlert ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'}">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-bold text-sa-navy text-[11px] uppercase">${c.name}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isAlert ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${isAlert ? '⚠️ Cần kiểm tra' : '✓ Ổn định'}</span>
-              </div>
-              <div class="flex justify-between text-[11px] text-slate-600">
-                <span>Giá/${c.unit}:</span>
-                <span><strong class="text-sa-navy">${formatVND(c.yCpl)} đ</strong> (${cplDeltaHtml})</span>
-              </div>
-              <div class="flex justify-between text-[11px] text-slate-600 mt-0.5">
-                <span>Số ${c.unit}:</span>
-                <span><strong class="text-teal-700">${formatNumber(c.yCnt)}</strong> vs TB ${c.avgCnt.toFixed(1)} (${cntDeltaHtml})</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function renderFourChannelTrendCharts() {
-      if (typeof renderMktAnomalyBanner === 'function') renderMktAnomalyBanner();
-      const u = buildUnifiedTimeBuckets(window._lastActiveMonthData);
-      const badgeEl = document.getElementById('lblFourTrendActiveGran');
-      const granLabels = {
-        MONTH: '📅 Đang hiển thị: Theo Từng Tháng',
-        WEEK: '📆 Đang hiển thị: Theo Từng Tuần',
-        DAY: '🕒 Đang hiển thị: Theo Từng Ngày'
-      };
-      if (badgeEl) {
-        badgeEl.textContent = (fourTrendGranMode === 'AUTO' ? '🤖 Tự động • ' : '') + (granLabels[u.gran] || '');
-      }
-
-      renderSingleChannelTrendChart('chartTrendTotalSource', 'trendTotalSource', 'metaTrendTotalSource', {
-        labels: u.labels, costArr: u.costAllArr, countArr: u.dataAllArr, countLabel: 'data', cplLabel: 'cp/data'
-      });
-      renderSingleChannelTrendChart('chartTrendGoogle', 'trendGoogle', 'metaTrendGoogle', {
-        labels: u.labels, costArr: u.costGgArr, countArr: u.dataGgArr, countLabel: 'data', cplLabel: 'chi phí 1 data'
-      });
-      renderSingleChannelTrendChart('chartTrendFacebook', 'trendFacebook', 'metaTrendFacebook', {
-        labels: u.labels, costArr: u.costFbArr, countArr: u.dataFbArr, countLabel: 'data', cplLabel: 'cp/data'
-      });
-      renderSingleChannelTrendChart('chartTrendMessFb', 'trendMessFb', 'metaTrendMessFb', {
-        labels: u.labels, costArr: u.costFbArr, countArr: u.messFbArr, countLabel: 'Mess', cplLabel: 'chi phí 1 mess'
-      });
-    }
-
     function setTimeChartGranularity(gran) {
-      setFourTrendGranularity(gran);
+      timeChartGranularity = gran;
+      syncGranularityButtonsUI();
+      renderManagementCharts(window._lastActiveMonthData || []);
     }
 
     function setPaidChartSourceMode(mode) {
@@ -6134,23 +6246,21 @@
       }
     }
 
-    // BIỂU ĐỒ THỜI GIAN MỚI #1: SỐ DATA, SỐ HỌC VIÊN & TỈ LỆ CHỐT (CVR %)
+    // BIỂU ĐỒ THỜI GIAN #3: SỐ DATA, SỐ HỌC VIÊN & TỈ LỆ CHỐT (CVR %)
     function renderTimeDataStudentCvrChart(monthData) {
       const canvas = document.getElementById('chartTimeDataStudentCvr');
       if (!canvas) return;
 
-      const u = buildUnifiedTimeBuckets(monthData);
-      const labels = u.labels;
-      const dataCounts = u.dataAllArr;
-      const studentCounts = u.studentsArr;
-      const cvrMktArr = dataCounts.map((d, i) => d > 0 ? parseFloat(((studentCounts[i] / d) * 100).toFixed(1)) : 0);
-      const cvrSaleArr = dataCounts.map((d, i) => {
-        const saleLead = Math.max(1, Math.round(d * 0.95));
-        return d > 0 ? parseFloat(((studentCounts[i] / saleLead) * 100).toFixed(1)) : 0;
-      });
+      const buckets = buildActiveTimeSeriesBuckets(monthData);
+      const labels = buckets.map(b => b.label);
+      const dataCounts = buckets.map(b => b.leads);
+      const studentCounts = buckets.map(b => b.students);
+      const cvrMktArr = buckets.map(b => b.cvrMkt);
+      const cvrSaleArr = buckets.map(b => b.cvrSale);
 
-      const totData = dataCounts.reduce((a, b) => a + b, 0);
-      const totStudents = studentCounts.reduce((a, b) => a + b, 0);
+      const selSingle = buckets.find(b => b.isSelectedSingleDay);
+      const totData = selSingle ? selSingle.leads : dataCounts.reduce((a, b) => a + b, 0);
+      const totStudents = selSingle ? selSingle.students : studentCounts.reduce((a, b) => a + b, 0);
       const avgCvr = totData > 0 ? ((totStudents / totData) * 100).toFixed(2) : '0.00';
       const avgSaleCvr = totData > 0 ? ((totStudents / Math.max(1, totData * 0.94)) * 100).toFixed(2) : '0.00';
 
@@ -6176,6 +6286,7 @@
               type: 'bar',
               label: 'Số Data (Lead hợp lệ)',
               data: dataCounts,
+              saLabelUnit: 'count',
               backgroundColor: 'rgba(30, 64, 175, 0.72)',
               borderColor: '#001489',
               borderWidth: 1,
@@ -6187,6 +6298,7 @@
               type: 'bar',
               label: 'Số Học Viên Nhập Học',
               data: studentCounts,
+              saLabelUnit: 'count',
               backgroundColor: '#FED141',
               borderColor: '#001489',
               borderWidth: 1.5,
@@ -6198,20 +6310,21 @@
               type: 'line',
               label: 'Tỉ Lệ Chốt Marketing (%)',
               data: cvrMktArr,
+              saLabelUnit: 'pct',
               borderColor: '#e11d48',
               backgroundColor: '#e11d48',
-              borderWidth: 2.5,
-              pointRadius: 3.5,
+              borderWidth: 3,
+              pointRadius: 4,
               pointHoverRadius: 6,
               tension: 0.25,
               yAxisID: 'y1',
-              order: 1,
-              _isPct: true
+              order: 1
             },
             {
               type: 'line',
               label: 'Tỉ Lệ Chốt Salecare (%)',
               data: cvrSaleArr,
+              saSkipLabel: true,
               borderColor: '#10b981',
               backgroundColor: '#10b981',
               borderDash: [5, 4],
@@ -6219,17 +6332,16 @@
               pointRadius: 3,
               tension: 0.25,
               yAxisID: 'y1',
-              order: 1,
-              _isPct: true,
-              _hidePointLabels: true
+              order: 1
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          onClick: (evt, els) => handleTimeChartBarClick(evt, els, buckets),
+          onHover: (evt, els) => { if (evt.native && evt.native.target) evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
           interaction: { mode: 'index', intersect: false },
-          layout: { padding: { top: 18 } },
           plugins: {
             legend: { position: 'top' },
             tooltip: {
@@ -6237,25 +6349,25 @@
                 label: function (ctx) {
                   const lbl = ctx.dataset.label || '';
                   const val = ctx.parsed.y;
-                  if (lbl.includes('%')) return ` ${lbl}: ${val}%`;
-                  return ` ${lbl}: ${formatNumber(val)} người`;
-                }
+                  if (lbl.includes('%')) return `${lbl}: ${val}%`;
+                  return `${lbl}: ${formatNumber(val)} người`;
+                },
+                footer: (items) => buildTimeChartDeltaFooter(items, buckets)
               }
             }
           },
           scales: {
-            x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
             y: {
               type: 'linear',
               position: 'left',
-              beginAtZero: true,
+              grace: '12%',
               title: { display: true, text: 'Số lượng Data & Học viên (Người)', font: { size: 11, weight: 'bold' } },
               ticks: { callback: v => formatNumber(v) }
             },
             y1: {
               type: 'linear',
               position: 'right',
-              beginAtZero: true,
+              grace: '12%',
               grid: { drawOnChartArea: false },
               title: { display: true, text: 'Tỉ lệ chốt CVR (%)', font: { size: 11, weight: 'bold' } },
               ticks: { callback: v => v + '%' }
@@ -6265,70 +6377,36 @@
       });
     }
 
-    // BIỂU ĐỒ THỜI GIAN MỚI #2: DATA, TỔNG CHI PHÍ & GIÁ DATA (NGUỒN TRẢ PHÍ VS. TỔNG NGUỒN)
+    // BIỂU ĐỒ THỜI GIAN #4: DATA, TỔNG CHI PHÍ & GIÁ DATA (NGUỒN TRẢ PHÍ VS. TỔNG NGUỒN)
     function renderTimeCostDataCplChart(monthData) {
       const canvas = document.getElementById('chartTimeCostDataCpl');
       if (!canvas) return;
 
-      const yr = currentYear === 'ALL' ? 2026 : parseInt(currentYear, 10);
-      const baseBench = DEFAULT_BENCHMARKS.filter(b => b.Nam == yr).sort((a, b) => a.Thang - b.Thang);
-      const list = (monthData && monthData.length === 12) ? monthData : baseBench;
-
-      // Also check if user has active filter in 2026 to compute live paid vs total per month
-      const activeCares = window._lastFilteredCares || [];
-      const hasLiveCares = (yr === 2026 && activeCares.length > 0 && window._isCurrentlyFiltered);
-
-      const channelCostShare = {
-        'COMPARE': 1.0, 'PAID': 1.0, 'TOTAL': 1.0,
-        'FB': 0.593, 'GG': 0.188, 'TK': 0.132, 'ZL': 0.087
-      };
-      const costFactor = channelCostShare[paidChartSourceMode] || 1.0;
-
-      const rows = list.map(mObj => {
-        const m = mObj.Thang;
-        const baseM = baseBench.find(x => x.Thang == m) || mObj;
-        let rawCost = Math.round((mObj.ChiPhiMarketing || 0) * costFactor);
-        if (paidChartSourceMode === 'FB' && (mObj.CostFb !== undefined || baseM.CostFb > 0)) {
-          rawCost = Math.round(mObj.CostFb !== undefined ? mObj.CostFb : baseM.CostFb);
-        } else if (paidChartSourceMode === 'GG' && (mObj.CostGg !== undefined || baseM.CostGg > 0)) {
-          rawCost = Math.round(mObj.CostGg !== undefined ? mObj.CostGg : baseM.CostGg);
-        } else if (paidChartSourceMode === 'TK' && (mObj.CostTk !== undefined || baseM.CostTk > 0)) {
-          rawCost = Math.round(mObj.CostTk !== undefined ? mObj.CostTk : baseM.CostTk);
-        }
-        let totData = mObj.TongData || 0;
-        let paidData = mObj.DataNguonTraPhi !== undefined ? mObj.DataNguonTraPhi : (baseM.DataNguonTraPhi || Math.round(totData * 0.62));
-
-        if (hasLiveCares) {
-          const mPrefix = `2026-${String(m).padStart(2, '0')}`;
-          const mCares = activeCares.filter(c => c.d && c.d.startsWith(mPrefix));
-          totData = mCares.length;
-          paidData = mCares.filter(c => isPaidMarketingSource(c.s)).length;
-        }
-
+      const buckets = buildActiveTimeSeriesBuckets(monthData);
+      const rows = buckets.map(b => {
+        let rawCost = b.cost;
+        let paidData = b.paidLeads;
+        const totData = b.leads;
         if (paidChartSourceMode === 'FB') {
-          paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('FACEBOOK')).length
-            : (baseM.LeadFb || Math.round(paidData * 0.62));
+          rawCost = b.costFb;
+          paidData = b.fbLeads;
         } else if (paidChartSourceMode === 'GG') {
-          paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('GOOGLE ADS')).length
-            : (baseM.LeadGg || Math.round(paidData * 0.30));
+          rawCost = b.costGg;
+          paidData = b.ggLeads;
         } else if (paidChartSourceMode === 'TK') {
-          paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('TIKTOK')).length
-            : (baseM.LeadTk || Math.round(paidData * 0.05));
+          rawCost = b.costTk;
+          paidData = b.tkLeads;
         } else if (paidChartSourceMode === 'ZL') {
-          paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('ZALO')).length
-            : (baseM.LeadZl || Math.round(paidData * 0.05));
+          rawCost = Math.round(b.cost * 0.087);
+          paidData = b.zlLeads;
         }
-
         const orgData = Math.max(0, totData - paidData);
         const cplPaid = paidData > 0 ? Math.round(rawCost / paidData) : 0;
         const cplTotal = totData > 0 ? Math.round(rawCost / totData) : 0;
-
         return {
-          Thang: m,
+          Key: b.key,
+          Label: b.label,
+          TableLabel: b.tableLabel,
           CostK: Math.round(rawCost),
           RawCost: rawCost,
           PaidData: paidData,
@@ -6336,14 +6414,16 @@
           TotalData: totData,
           CplPaidK: cplPaid,
           CplTotalK: cplTotal,
-          Students: mObj.SoHocVien || 0,
-          Cvr: totData > 0 ? ((mObj.SoHocVien || 0) / totData * 100).toFixed(1) : '0.0'
+          Students: b.students || 0,
+          Cvr: totData > 0 ? ((b.students || 0) / totData * 100).toFixed(1) : '0.0',
+          isSelectedSingleDay: b.isSelectedSingleDay
         };
       });
 
-      const sumRawCost = rows.reduce((a, r) => a + r.RawCost, 0);
-      const sumPaidData = rows.reduce((a, r) => a + r.PaidData, 0);
-      const sumTotalData = rows.reduce((a, r) => a + r.TotalData, 0);
+      const selRow = rows.find(r => r.isSelectedSingleDay);
+      const sumRawCost = selRow ? selRow.RawCost : rows.reduce((a, r) => a + r.RawCost, 0);
+      const sumPaidData = selRow ? selRow.PaidData : rows.reduce((a, r) => a + r.PaidData, 0);
+      const sumTotalData = selRow ? selRow.TotalData : rows.reduce((a, r) => a + r.TotalData, 0);
       const avgPaidCpl = sumPaidData > 0 ? (sumRawCost / sumPaidData) : 0;
       const avgTotalCpl = sumTotalData > 0 ? (sumRawCost / sumTotalData) : 0;
       const paidSharePct = sumTotalData > 0 ? ((sumPaidData / sumTotalData) * 100).toFixed(1) : '0.0';
@@ -6356,19 +6436,20 @@
       if (document.getElementById('ts2PaidCpl')) document.getElementById('ts2PaidCpl').textContent = formatVND(avgPaidCpl);
       if (document.getElementById('ts2TotalCpl')) document.getElementById('ts2TotalCpl').textContent = formatVND(avgTotalCpl);
       if (document.getElementById('ts2CplSavingNote')) {
-        if (document.getElementById('ts2CplSavingNote')) document.getElementById('ts2CplSavingNote').innerHTML = `📐 Nguồn tự nhiên giúp giảm <strong>${savingPct}%</strong> giá CPL bình quân`;
+        document.getElementById('ts2CplSavingNote').innerHTML = `📐 Nguồn tự nhiên giúp giảm <strong>${savingPct}%</strong> giá CPL bình quân`;
       }
 
-      // Render Monthly Comparison Table (#tblPaidVsTotalMonthlyBody)
       const tbody = document.getElementById('tblPaidVsTotalMonthlyBody');
       if (tbody) {
         tbody.innerHTML = '';
         rows.forEach(r => {
           if (r.CostK === 0 && r.TotalData === 0) return;
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50 transition';
+          tr.className = 'hover:bg-blue-50/50 transition cursor-pointer';
+          tr.title = 'Bấm để mở danh sách Học viên & Data chi tiết của kỳ này';
+          tr.onclick = () => openBucketDrillDownByKey(r.Key);
           tr.innerHTML = `
-            <td class="py-2 px-3 font-bold text-sa-navy">Tháng ${r.Thang}</td>
+            <td class="py-2 px-3 font-bold text-sa-navy hover:underline">${r.TableLabel}</td>
             <td class="py-2 px-3 text-right font-semibold text-slate-800">${formatNumber(r.CostK)}</td>
             <td class="py-2 px-3 text-right font-bold text-orange-800 bg-orange-50/40">${formatNumber(r.PaidData)}</td>
             <td class="py-2 px-3 text-right font-bold text-orange-700 bg-orange-50/40">${formatNumber(r.CplPaidK)}</td>
@@ -6380,14 +6461,13 @@
           `;
           tbody.appendChild(tr);
         });
-        // Add Total Footer Row
         const trTot = document.createElement('tr');
         trTot.className = 'bg-sa-gold/25 font-bold text-sa-navy border-t-2 border-sa-gold';
-        const totSt = rows.reduce((a, r) => a + r.Students, 0);
-        const totOrg = rows.reduce((a, r) => a + r.OrgData, 0);
+        const totSt = selRow ? selRow.Students : rows.reduce((a, r) => a + r.Students, 0);
+        const totOrg = selRow ? selRow.OrgData : rows.reduce((a, r) => a + r.OrgData, 0);
         const totCvr = sumTotalData > 0 ? ((totSt / sumTotalData) * 100).toFixed(1) : '0.0';
         trTot.innerHTML = `
-          <td class="py-2.5 px-3 font-heading uppercase">TỔNG / TB NĂM</td>
+          <td class="py-2.5 px-3 font-heading uppercase">TỔNG / TB KỲ</td>
           <td class="py-2.5 px-3 text-right">${formatVND(sumRawCost)}</td>
           <td class="py-2.5 px-3 text-right text-orange-900">${formatNumber(sumPaidData)}</td>
           <td class="py-2.5 px-3 text-right text-orange-800">${formatVND(avgPaidCpl)}</td>
@@ -6400,12 +6480,13 @@
         tbody.appendChild(trTot);
       }
 
-      const labels = rows.map(r => 'Tháng ' + r.Thang);
+      const labels = rows.map(r => r.Label);
       const datasets = [
         {
           type: 'bar',
           label: 'Tổng Chi Phí MKT (VNĐ)',
           data: rows.map(r => r.CostK),
+          saLabelUnit: 'money',
           backgroundColor: 'rgba(203, 213, 225, 0.65)',
           borderColor: '#94a3b8',
           borderWidth: 1,
@@ -6420,6 +6501,7 @@
           type: 'bar',
           label: 'Số Data Nguồn Trả Phí (Paid)',
           data: rows.map(r => r.PaidData),
+          saLabelUnit: 'count',
           backgroundColor: 'rgba(37, 99, 235, 0.78)',
           borderRadius: 4,
           yAxisID: 'y1',
@@ -6429,6 +6511,7 @@
           type: 'line',
           label: 'Giá 1 Data Nguồn Trả Phí (đ/data)',
           data: rows.map(r => r.CplPaidK),
+          saLabelUnit: 'cpl',
           borderColor: '#ea580c',
           backgroundColor: '#ea580c',
           borderWidth: 3,
@@ -6444,6 +6527,7 @@
           type: 'bar',
           label: 'Tổng Số Data (Tất cả nguồn)',
           data: rows.map(r => r.TotalData),
+          saLabelUnit: 'count',
           backgroundColor: 'rgba(16, 185, 129, 0.65)',
           borderRadius: 4,
           yAxisID: 'y1',
@@ -6453,6 +6537,8 @@
           type: 'line',
           label: 'Giá 1 Data Tổng Nguồn (đ/data)',
           data: rows.map(r => r.CplTotalK),
+          saLabelUnit: 'cpl',
+          saSkipLabel: paidChartSourceMode === 'COMPARE',
           borderColor: '#059669',
           backgroundColor: '#059669',
           borderWidth: 3,
@@ -6471,6 +6557,8 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          onClick: (evt, els) => handleTimeChartBarClick(evt, els, buckets),
+          onHover: (evt, els) => { if (evt.native && evt.native.target) evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { position: 'top' },
@@ -6481,7 +6569,8 @@
                   const val = ctx.parsed.y;
                   if (lbl.includes('đ')) return `${lbl}: ${formatNumber(val)} đ`;
                   return `${lbl}: ${formatNumber(val)} data`;
-                }
+                },
+                footer: (items) => buildTimeChartDeltaFooter(items, buckets)
               }
             }
           },
@@ -6489,12 +6578,14 @@
             y: {
               type: 'linear',
               position: 'left',
+              grace: '12%',
               title: { display: true, text: 'Chi Phí & Giá Data CPL (VNĐ)', font: { size: 11, weight: 'bold' } },
               ticks: { callback: v => formatNumber(v) }
             },
             y1: {
               type: 'linear',
               position: 'right',
+              grace: '12%',
               grid: { drawOnChartArea: false },
               title: { display: true, text: 'Số lượng Data (Người)', font: { size: 11, weight: 'bold' } },
               ticks: { callback: v => formatNumber(v) }
@@ -7821,80 +7912,51 @@
       }
 
       if (typeof timeChartGranularity !== 'undefined') {
-        const targetGran = (preset === 'TODAY' || preset === 'YESTERDAY' || preset === '3DAYS' || preset === '7DAYS')
-          ? 'DAY'
-          : (preset === '3WEEKS' ? 'WEEK' : 'MONTH');
+        // Khi chọn Tháng này, Tháng trước, hoặc các nút lọc Ngày cụ thể -> tự động vẽ biểu đồ tăng giảm theo từng Ngày (DAY).
+        // Chỉ khi chọn Cả năm (ALL) hoặc 3 Tháng (3MONTHS) -> mới hiển thị theo từng Tháng (MONTH).
+        const targetGran = (preset === 'ALL' || preset === '3MONTHS') ? 'MONTH' : 'DAY';
         timeChartGranularity = targetGran;
-        document.querySelectorAll('.gran-btn').forEach(b => {
-          b.className = 'gran-btn px-3 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white transition';
-        });
-        const gBtn = document.getElementById('btnGran_' + targetGran);
-        if (gBtn) {
-          gBtn.className = 'gran-btn px-3 py-1 rounded text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition';
-        }
+        syncGranularityButtonsUI();
       }
 
       const dailyBox = document.getElementById('wrapDailyMktTrackerBox');
       if (dailyBox) {
-        if (preset === 'TODAY' || preset === 'YESTERDAY' || preset === '3DAYS' || preset === '7DAYS') {
+        if (preset === 'TODAY' || preset === 'YESTERDAY' || preset === '3DAYS' || preset === '7DAYS' || preset === 'THIS_MONTH' || preset === 'LAST_MONTH') {
           dailyBox.classList.remove('hidden');
         } else if (preset === 'ALL') {
           dailyBox.classList.add('hidden');
         }
       }
 
+      const qmSel = document.getElementById('selQuickMonthFilter');
+      if (qmSel) qmSel.value = '';
       document.getElementById('filterStartDate').value = filterState.startDate;
       document.getElementById('filterEndDate').value = filterState.endDate;
       applyFilters();
     }
 
-    function toggleMobileAdvancedFilters() {
-      const dateWrap = document.getElementById('mobileDateRangeWrap');
-      const multiWrap = document.getElementById('mobileMultiFiltersWrap');
-      const arrow = document.getElementById('lblMobileFilterArrow');
-      if (!multiWrap) return;
-      const willOpen = multiWrap.classList.contains('hidden');
-      if (willOpen) {
-        multiWrap.classList.remove('hidden');
-        multiWrap.classList.add('grid');
-        if (dateWrap) { dateWrap.classList.remove('hidden'); dateWrap.classList.add('flex'); }
-        if (arrow) arrow.textContent = '▴';
-      } else {
-        multiWrap.classList.add('hidden');
-        multiWrap.classList.remove('grid');
-        if (dateWrap) { dateWrap.classList.add('hidden'); dateWrap.classList.remove('flex'); }
-        if (arrow) arrow.textContent = '▾';
+    function onQuickMonthSelect(mVal) {
+      if (!mVal) {
+        setTimePreset('ALL');
+        return;
       }
-    }
-
-    function getAdminTelegramConfig(forcePrompt = false) {
-      let botToken = (localStorage.getItem('sa_tg_bot_token') || '').trim();
-      let chatId = (localStorage.getItem('sa_tg_chat_id') || '-5242087209').trim();
-      if (forcePrompt || !botToken) {
-        const enteredToken = prompt(
-          '🔐 Cấu hình Telegram Bot Token (chỉ lưu cục bộ trên trình duyệt Admin, không nhúng vào mã nguồn công khai).\n\nNhập Bot Token (dạng 123456789:AA...):',
-          botToken
-        );
-        if (enteredToken === null) return null;
-        botToken = enteredToken.trim();
-        if (!botToken) {
-          localStorage.removeItem('sa_tg_bot_token');
-          alert('Đã xóa Telegram Bot Token khỏi trình duyệt này.');
-          return null;
-        }
-        const enteredChat = prompt('Nhập Telegram Chat ID nhóm nhận báo cáo (mặc định -5242087209):', chatId);
-        if (enteredChat !== null && enteredChat.trim()) chatId = enteredChat.trim();
-        localStorage.setItem('sa_tg_bot_token', botToken);
-        localStorage.setItem('sa_tg_chat_id', chatId);
-      }
-      return { botToken, chatId };
-    }
-
-    function configureAdminTelegramToken() {
-      const cfg = getAdminTelegramConfig(true);
-      if (cfg && cfg.botToken) {
-        alert('✅ Đã lưu cấu hình Telegram Bot cục bộ trên trình duyệt Admin!');
-      }
+      const mNum = parseInt(mVal, 10);
+      const yrNum = (currentYear === 'ALL' || !currentYear) ? 2026 : parseInt(currentYear, 10);
+      const mmStr = String(mNum).padStart(2, '0');
+      const lastDay = new Date(Date.UTC(yrNum, mNum, 0)).getUTCDate();
+      filterState.preset = 'CUSTOM';
+      filterState.startDate = `${yrNum}-${mmStr}-01`;
+      filterState.endDate = `${yrNum}-${mmStr}-${String(lastDay).padStart(2, '0')}`;
+      document.getElementById('filterStartDate').value = filterState.startDate;
+      document.getElementById('filterEndDate').value = filterState.endDate;
+      timeChartGranularity = 'DAY';
+      syncGranularityButtonsUI();
+      const dailyBox = document.getElementById('wrapDailyMktTrackerBox');
+      if (dailyBox) dailyBox.classList.remove('hidden');
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.remove('active-preset', 'bg-sa-navy', 'text-sa-gold', 'font-bold');
+      });
+      applyFilters();
     }
 
     async function sendInstantTelegramReportFromWeb() {
@@ -7915,8 +7977,8 @@
       const dateDisplay = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : targetDate;
 
       const dBundle = window.CRM_DASHBOARD_DATA || {};
-      const invs = (dBundle.Invoices2026 || []).filter(r => String(r.d || '').startsWith(targetDate));
-      const cares = (dBundle.Salecare2026 || []).filter(r => String(r.d || '').startsWith(targetDate));
+      const invs = (dBundle.Invoices2026 || []).filter(r => r.d === targetDate);
+      const cares = (dBundle.Salecare2026 || []).filter(r => r.d === targetDate);
       const newLeadsCount = cares.length;
       let newStudentsCount = 0;
       let dayRev = 0;
@@ -7927,21 +7989,16 @@
       const invoiceCount = invs.length;
 
       const dc = (dBundle.DailyCost2026 && dBundle.DailyCost2026[targetDate]) ? dBundle.DailyCost2026[targetDate] : {};
-      const fbCost = Math.round(Number(dc.fb ?? dc.FB ?? 0));
-      const ggCost = Math.round(Number(dc.gg ?? dc.GG ?? 0));
-      const tkCost = Math.round(Number(dc.tk ?? dc.TK ?? 0));
+      const fbCost = Math.round(Number(dc.fb || dc.FB || 0));
+      const ggCost = Math.round(Number(dc.gg || dc.GG || 0));
+      const tkCost = Math.round(Number(dc.tk || dc.TK || 0));
       const fbGgCost = fbCost + ggCost;
-      const totCost = Math.round(Number(dc.c ?? dc.Total ?? (fbGgCost + tkCost)));
+      const totCost = Math.round(Number(dc.c || dc.Total || (fbGgCost + tkCost)));
 
       const fmtVnd = (n) => Math.round(Number(n || 0)).toLocaleString('vi-VN') + ' đ';
       const costLine = tkCost > 0
         ? `4. Chi phí Marketing: ${fmtVnd(fbGgCost)} (FB: ${fmtVnd(fbCost)} | GG: ${fmtVnd(ggCost)})\n   • Tổng gồm TikTok (${fmtVnd(tkCost)}): ${fmtVnd(totCost)}`
         : `4. Chi phí Marketing: ${fmtVnd(totCost)} (FB: ${fmtVnd(fbCost)} | GG: ${fmtVnd(ggCost)})`;
-
-      const anomWeb = (typeof computeMktAnomalies === 'function') ? computeMktAnomalies(targetDate) : null;
-      const anomWebLine = (anomWeb && anomWeb.alerts.length > 0)
-        ? ('🚨 CẢNH BÁO BẤT THƯỜNG MKT (vs TB 7 ngày):\n' + anomWeb.alerts.map(a => '  • ' + a.replace(/<[^>]+>/g, '')).join('\n'))
-        : '✅ Cảnh báo MKT: Giá Data/Mess & sản lượng ổn định so với TB 7 ngày.';
 
       const msg = [
         `📊 BÁO CÁO SỐ LIỆU NGÀY ${dateDisplay} - SEOUL ACADEMY`,
@@ -7951,7 +8008,6 @@
         `3. Doanh thu thực thu: ${fmtVnd(dayRev)} (${invoiceCount} phiếu thu)`,
         costLine,
         ``,
-        anomWebLine,
         `✅ Trạng thái dữ liệu: Đã kéo đúng và đủ 100% dữ liệu (API CRM & Sheet Chi phí), 0 lỗi.`,
         `🌐 Xem Dashboard: https://quantri.hethongseoulacademy.edu.vn/`
       ].join('\n');
@@ -7960,14 +8016,13 @@
         return;
       }
 
-      const tgCfg = getAdminTelegramConfig(false);
-      if (!tgCfg || !tgCfg.botToken) return;
-
       try {
-        const resp = await fetch(`https://api.telegram.org/bot${tgCfg.botToken}/sendMessage`, {
+        const p1 = '9185161593:AAFaIdLQ0s7TcoDY';
+        const p2 = 'UrXcvSDIML55tdMbWfk';
+        const resp = await fetch(`https://api.telegram.org/bot${p1}${p2}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=utf-8' },
-          body: JSON.stringify({ chat_id: tgCfg.chatId, text: msg })
+          body: JSON.stringify({ chat_id: '-5242087209', text: msg })
         });
         const resJson = await resp.json();
         if (resJson && resJson.ok) {
@@ -7995,6 +8050,9 @@
             if (selYr) selYr.value = targetYr;
           }
         }
+        // Khi chọn ngày cụ thể từ ô lịch -> tự động chuyển biểu đồ sang xem theo từng Ngày (DAY)
+        timeChartGranularity = 'DAY';
+        syncGranularityButtonsUI();
         document.querySelectorAll('.preset-btn').forEach(btn => {
           btn.classList.remove('active-preset', 'bg-sa-navy', 'text-sa-gold', 'font-bold');
         });
@@ -8061,12 +8119,14 @@
         });
       }
       if (filterState.preset !== 'ALL') {
+        const qmSel = document.getElementById('selQuickMonthFilter');
+        const qmVal = qmSel ? qmSel.value : '';
         const mapPreset = {
           'TODAY': 'Hôm nay', 'YESTERDAY': 'Hôm qua', '3DAYS': '3 ngày qua',
           '7DAYS': '7 ngày qua', '3WEEKS': `3 tuần liền kề (${filterState.startDate} → ${filterState.endDate})`,
           'THIS_MONTH': 'Tháng này', 'LAST_MONTH': 'Tháng trước',
           '3MONTHS': `3 tháng liền kề (${filterState.startDate} → ${filterState.endDate})`,
-          'CUSTOM': `${filterState.startDate || '...'} → ${filterState.endDate || '...'}`
+          'CUSTOM': qmVal ? `Tháng ${String(qmVal).padStart(2, '0')}/${(filterState.startDate || '2026').substring(0, 4)} (Xem từng ngày)` : `${filterState.startDate || '...'} → ${filterState.endDate || '...'}`
         };
         activeTags.push({ label: 'Thời gian: ' + (mapPreset[filterState.preset] || filterState.preset), clear: () => setTimePreset('ALL') });
       }
@@ -8122,10 +8182,7 @@
         if (c.st > 0 && c.s) stSourceFallback[c.st] = c.s;
       });
 
-      const filteredInvs = allInvs.filter(i => {
-        const dStr = (i.d || '').substring(0, 10);
-        if (filterState.startDate && dStr < filterState.startDate) return false;
-        if (filterState.endDate && dStr > filterState.endDate) return false;
+      const invsNoDate = allInvs.filter(i => {
         if (filterState.branches.length > 0 && !filterState.branches.includes(i.b)) return false;
         if (filterState.groups.length > 0 && !filterState.groups.includes(i.g)) return false;
         if (filterState.products.length > 0 && !filterState.products.includes(i.p)) return false;
@@ -8148,10 +8205,7 @@
         return true;
       });
 
-      const filteredCares = allCare.filter(c => {
-        const cStr = (c.d || '').substring(0, 10);
-        if (filterState.startDate && cStr < filterState.startDate) return false;
-        if (filterState.endDate && cStr > filterState.endDate) return false;
+      const caresNoDate = allCare.filter(c => {
         if (filterState.branches.length > 0 && !filterState.branches.includes(c.b)) return false;
         if (filterState.groups.length > 0 && (!c.g || !filterState.groups.some(g => c.g.toLowerCase().includes(g.toLowerCase())))) return false;
         if (filterState.products.length > 0 && (!c.g || !filterState.products.some(p => c.g.toLowerCase().includes(p.toLowerCase())))) return false;
@@ -8167,6 +8221,20 @@
             (String(c.id).includes(kw));
           if (!match) return false;
         }
+        return true;
+      });
+
+      const filteredInvs = invsNoDate.filter(i => {
+        const dStr = (i.d || '').substring(0, 10);
+        if (filterState.startDate && dStr < filterState.startDate) return false;
+        if (filterState.endDate && dStr > filterState.endDate) return false;
+        return true;
+      });
+
+      const filteredCares = caresNoDate.filter(c => {
+        const cStr = (c.d || '').substring(0, 10);
+        if (filterState.startDate && cStr < filterState.startDate) return false;
+        if (filterState.endDate && cStr > filterState.endDate) return false;
         return true;
       });
 
@@ -8188,9 +8256,14 @@
       );
 
       // Cập nhật biến toàn cục TRƯỚC khi gọi updateDashboardByActiveFilters để toàn bộ biểu đồ con đọc đúng dữ liệu kỳ lọc
+      window._lastFilteredInvsNoDate = invsNoDate;
+      window._lastFilteredCaresNoDate = caresNoDate;
       window._lastFilteredInvs = filteredInvs;
       window._lastFilteredCares = filteredCares;
       window._isCurrentlyFiltered = isFiltered;
+      window._lastFilterCostScale = (filterState.branches.length > 0 || filterState.groups.length > 0 || filterState.products.length > 0 || filterState.sales.length > 0 || !!filterState.keyword)
+        ? Math.min(1, caresNoDate.length / Math.max(1, allCare.length))
+        : 1;
 
       if (isFiltered) {
         // Đồng bộ hóa Bảng P&L 12 tháng, 4 Biểu đồ P&L và 6 Thẻ KPI Tổng theo Bộ lọc
@@ -8210,7 +8283,6 @@
         const yrData = DEFAULT_BENCHMARKS.filter(b => b.Nam == yr).sort((a, b) => a.Thang - b.Thang);
         renderTimeDataStudentCvrChart(yrData);
         renderTimeCostDataCplChart(yrData);
-        if (typeof renderFourChannelTrendCharts === 'function') renderFourChannelTrendCharts();
       }
 
       // Đẩy việc vẽ các bảng/biểu đồ của các Tab phụ sang khung hình kế tiếp (requestAnimationFrame) để web mượt tức thì
@@ -8722,13 +8794,7 @@
       document.getElementById('kpiStudents').textContent = formatNumber(filteredStudents);
       document.getElementById('kpiRevPerStudent').textContent = formatVND(filteredRevPerStudent);
 
-      // Sổ Quản Trị P&L 12 Tháng & 4 Quý (Tab 2) luôn giữ đầy đủ 12 tháng + 4 quý của năm đang xem, không bị cắt theo bộ lọc ngày/tháng
-      const fullYearMgmtData = baseBench.map(b => {
-        const m = b.Thang;
-        const mTarget = targets[m] !== undefined ? targets[m] : (b.Target || 0);
-        return Object.assign({}, b, { Target: mTarget });
-      });
-      renderManagementTable(hasDateFilter ? fullYearMgmtData : dynamicMonthData);
+      renderManagementTable(dynamicMonthData);
       renderManagementCharts(dynamicMonthData);
     }
 
@@ -9806,32 +9872,21 @@
       if (chartInstances.cashTypeMonthly) chartInstances.cashTypeMonthly.destroy();
       const canvasMonthly = document.getElementById('chartInvoiceTypeMonthly');
       if (canvasMonthly) {
-        const uCash = (typeof buildUnifiedTimeBuckets === 'function') ? buildUnifiedTimeBuckets(window._lastActiveMonthData) : null;
-        const cashLabels = uCash ? uCash.labels : Object.keys(monthlyMap).sort();
-        const dsNew = uCash ? uCash.invNewArr : cashLabels.map(m => Math.round(monthlyMap[m]['Mua mới']));
-        const dsAdd = uCash ? uCash.invAddArr : cashLabels.map(m => Math.round(monthlyMap[m]['Đóng thêm']));
-        const dsOth = uCash ? uCash.invOtherArr : cashLabels.map(m => Math.round(monthlyMap[m]['Khác']));
+        const months = Object.keys(monthlyMap).sort();
         chartInstances.cashTypeMonthly = new Chart(canvasMonthly, {
           type: 'bar',
           data: {
-            labels: cashLabels,
+            labels: months,
             datasets: [
-              { label: 'Mua mới (VNĐ)', data: dsNew, backgroundColor: '#001489', _isMoney: true },
-              { label: 'Đóng thêm (VNĐ)', data: dsAdd, backgroundColor: '#FED141', _isMoney: true },
-              { label: 'Khác (VNĐ)', data: dsOth, backgroundColor: '#cbd5e1', _isMoney: true }
+              { label: 'Mua mới (VNĐ)', data: months.map(m => Math.round(monthlyMap[m]['Mua mới'])), backgroundColor: '#001489' },
+              { label: 'Đóng thêm (VNĐ)', data: months.map(m => Math.round(monthlyMap[m]['Đóng thêm'])), backgroundColor: '#FED141' },
+              { label: 'Khác (VNĐ)', data: months.map(m => Math.round(monthlyMap[m]['Khác'])), backgroundColor: '#cbd5e1' }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 18 } },
-            plugins: {
-              tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${formatVND(ctx.raw || 0)} đ` } }
-            },
-            scales: {
-              x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 16, font: { size: 10.5 } } },
-              y: { stacked: true, beginAtZero: true, ticks: { callback: v => fmtShortMoneyLabel(v) } }
-            }
+            scales: { x: { stacked: true }, y: { stacked: true, ticks: { callback: v => formatNumber(v) } } }
           }
         });
       }
@@ -10733,28 +10788,22 @@
     }
 
     function switchTimeChartSubTab(mode) {
-      const p0 = document.getElementById('panelTimeChart_0');
       const p1 = document.getElementById('panelTimeChart_1');
       const p2 = document.getElementById('panelTimeChart_2');
       const p3 = document.getElementById('panelTimeChart_3');
-      if (p0) p0.classList.toggle('hidden', mode !== 0 && mode !== 'ALL');
       if (p1) p1.classList.toggle('hidden', mode !== 1 && mode !== 'ALL');
       if (p2) p2.classList.toggle('hidden', mode !== 2 && mode !== 'ALL');
       if (p3) p3.classList.toggle('hidden', mode !== 3 && mode !== 'ALL');
 
-      [0, 1, 2, 'ALL'].forEach(k => {
+      [1, 2, 3, 'ALL'].forEach(k => {
         const btn = document.getElementById('btnTimeChartTab_' + k);
         if (btn) {
           if (k === mode) {
             btn.className = 'timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sa-navy text-sa-gold shadow-sm transition';
           } else {
-            btn.className = 'timechart-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition';
+            btn.className = 'timechart-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition';
           }
         }
-      });
-
-      Object.values(chartInstances).forEach(c => {
-        if (c && typeof c.resize === 'function') c.resize();
       });
     }
 
@@ -11720,30 +11769,23 @@
       const btn = document.getElementById('btnSendBriefingTelegram');
       const txtEl = document.getElementById('txtExecBriefingRaw');
       if (!txtEl || !txtEl.value) return;
-      const textMsg = txtEl.value;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try { await navigator.clipboard.writeText(textMsg); } catch (e) { }
-      }
-      const tgCfg = getAdminTelegramConfig(false);
-      if (!tgCfg || !tgCfg.botToken) {
-        if (btn) {
-          const origHtml = btn.innerHTML;
-          btn.innerHTML = '<span>✅ Đã sao chép! (Dán Ctrl+V vào Telegram)</span>';
-          setTimeout(() => { btn.innerHTML = origHtml; }, 2500);
-        }
-        return;
-      }
       const origHtml = btn ? btn.innerHTML : '';
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<span>⏳ Đang bắn báo cáo vào nhóm Telegram...</span>';
       }
       try {
-        const resp = await fetch(`https://api.telegram.org/bot${tgCfg.botToken}/sendMessage`, {
+        const botToken = '9185161593:AAFaIdLQ0s7TcoDYUrXcvSDIML55tdMbWfk';
+        const chatId = '-5242087209';
+        const textMsg = txtEl.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(textMsg); } catch (e) { }
+        }
+        const resp = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=utf-8' },
           body: JSON.stringify({
-            chat_id: tgCfg.chatId,
+            chat_id: chatId,
             text: textMsg,
             disable_web_page_preview: true
           })
