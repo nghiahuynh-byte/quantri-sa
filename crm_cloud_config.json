@@ -1,156 +1,40 @@
 {
-  "ConfigVersion": "20261206104340",
-  "UpdatedAt": "17:43:40 6/12/2026",
-  "UpdatedBy": "admin",
-  "TargetsByYear": {
-    "2026": {
-      "1": 500000000,
-      "2": 3400000000,
-      "3": 4000000000,
-      "4": 2650000000,
-      "5": 2000000000,
-      "6": 1850000000,
-      "7": 3500000000,
-      "8": 3400000000,
-      "9": 3000000000,
-      "10": 2500000000,
-      "11": 1500000000,
-      "12": 1000000000
-    },
-    "2027": {
-      "1": 1500000000,
-      "2": 3500000000,
-      "3": 4000000000,
-      "4": 3000000000,
-      "5": 2500000000,
-      "6": 2500000000,
-      "7": 3800000000,
-      "8": 3800000000,
-      "9": 3200000000,
-      "10": 2500000000,
-      "11": 2000000000,
-      "12": 1500000000
-    }
-  },
-  "BranchTargetsByYear": {
-    "2024": {},
-    "2025": {},
-    "2026": {},
-    "2027": {}
-  },
-  "Users": null,
-  "RolePerms": null,
-  "RolePermissions": {
-    "admin": {
-      "title": "Ban Giám Đốc (Super Admin - Bạn)",
-      "viewRevenue": true,
-      "viewCost": true,
-      "viewFunnel": true,
-      "viewSales": true,
-      "viewCourse": true,
-      "editTarget": true
-    },
-    "marketing": {
-      "title": "Trưởng Phòng / Quản Lý Marketing",
-      "viewRevenue": true,
-      "viewCost": true,
-      "viewFunnel": true,
-      "viewSales": true,
-      "viewCourse": true,
-      "editTarget": false
-    },
-    "sales": {
-      "title": "Trưởng Phòng Tuyển Sinh / Salecare",
-      "viewRevenue": true,
-      "viewCost": false,
-      "viewFunnel": true,
-      "viewSales": true,
-      "viewCourse": true,
-      "editTarget": false
-    },
-    "branch": {
-      "title": "Giám Đốc Chi Nhánh / Vận Hành",
-      "viewRevenue": true,
-      "viewCost": false,
-      "viewFunnel": true,
-      "viewSales": true,
-      "viewCourse": true,
-      "editTarget": false
-    },
-    "viewonly": {
-      "title": "Kiểm Soát Nội Bộ / Kế Toán (View-Only)",
-      "viewRevenue": true,
-      "viewCost": true,
-      "viewFunnel": true,
-      "viewSales": true,
-      "viewCourse": true,
-      "editTarget": false
-    }
-  },
-  "SystemAccounts": [
-    {
-      "username": "admin",
-      "password": "2026",
-      "name": "Ban Giám Đốc (Bạn)",
-      "role": "admin",
-      "roleTitle": "Ban Giám Đốc (Super Admin)",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "mkt",
-      "password": "123456",
-      "name": "Trưởng Phòng MKT",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "anhpham@diemnhan.vn",
-      "password": "123456",
-      "name": "Hồng Anh",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "nguyenhoa@diemnhan.vn",
-      "password": "123456",
-      "name": "Bối Bối",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "tinhnguyen@diemnhan.vn",
-      "password": "123456",
-      "name": "Tình Nguyễn",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "thuyntt@diemnhan.vn",
-      "password": "123456",
-      "name": "Thủy Nguyễn",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "ngocanhle@diemnhan.vn",
-      "password": "123456",
-      "name": "Ngọc Ánh Lê",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    },
-    {
-      "username": "thomnt@diemnhan.vn",
-      "password": "123456",
-      "name": "Thơm Nguyễn",
-      "role": "marketing",
-      "roleTitle": "Trưởng Phòng / Quản Lý Marketing",
-      "branchScope": "ALL"
-    }
-  ]
+    "ConfigVersion":  "2026.11.30.1",
+    "UpdatedAt":  "2026-11-30 14:51:06",
+    "UpdatedBy":  "admin",
+    "TargetsByYear":  {
+                          "2026":  {
+                                       "1":  500000000,
+                                       "2":  3400000000,
+                                       "3":  4000000000,
+                                       "4":  2650000000,
+                                       "5":  2000000000,
+                                       "6":  1850000000,
+                                       "7":  3500000000,
+                                       "8":  3400000000,
+                                       "9":  3000000000,
+                                       "10":  2500000000,
+                                       "11":  1500000000,
+                                       "12":  1000000000
+                                   },
+                          "2027":  {
+                                       "1":  0,
+                                       "2":  0,
+                                       "3":  0,
+                                       "4":  0,
+                                       "5":  0,
+                                       "6":  0,
+                                       "7":  0,
+                                       "8":  0,
+                                       "9":  0,
+                                       "10":  0,
+                                       "11":  0,
+                                       "12":  0
+                                   }
+                      },
+    "BranchTargetsByYear":  {
+
+                            },
+    "Users":  null,
+    "RolePerms":  null
 }
