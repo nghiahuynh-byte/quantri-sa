@@ -367,13 +367,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.31_20261220_180446"></script>
-  <script src="crm_data.js?v=v3.31_20261220_180446"></script>
+  <script src="crm_mapping.js?v=v3.32_20261220_205733"></script>
+  <script src="crm_data.js?v=v3.32_20261220_205733"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.31_20261220_180446') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.31_20261220_180446').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.32_20261220_205733') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.32_20261220_205733').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -416,7 +416,7 @@
               <span class="font-heading font-bold text-base sm:text-lg tracking-wider text-sa-gold">HỆ THỐNG BÁO CÁO CRM
                 BI</span>
               <span
-                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.31</span>
+                class="text-[10px] bg-sa-gold/20 px-2 py-0.5 rounded text-sa-gold border border-sa-gold/40 font-bold">v3.32</span>
             </div>
             <p class="text-[11px] text-slate-300 font-medium hidden sm:block">Quản Trị Doanh Thu, Chi Phí Marketing & Tỉ
               Lệ Chốt Tuyển Sinh</p>
@@ -3031,7 +3031,7 @@
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-700 mb-1">Mật khẩu *</label>
-              <input type="text" id="newPassword" placeholder="vd: 123456"
+              <input type="text" id="newPassword" placeholder="vd: DiemNhan123@@"
                 class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white text-slate-800 font-mono focus:outline-none focus:ring-1 focus:ring-sa-navy">
             </div>
             <div>
@@ -3621,14 +3621,14 @@
     // AUTHENTICATION & ROLE-BASED ACCESS CONTROL (RBAC)
     // =========================================================================
     const DEFAULT_SYSTEM_ACCOUNTS = [
-      { username: 'admin', password: '2026', name: 'Ban Giám Đốc (Bạn)', role: 'admin', roleTitle: 'Ban Giám Đốc (Super Admin)', branchScope: 'ALL' },
-      { username: 'mkt', password: '123456', name: 'Trưởng Phòng MKT', role: 'marketing', roleTitle: 'Trưởng Phòng Marketing', branchScope: 'ALL' },
-      { username: 'anhpham@diemnhan.vn', password: '123456', name: 'Ánh Phạm', role: 'marketing', roleTitle: 'Quản Lý Marketing', branchScope: 'ALL' },
-      { username: 'nguyenhoa@diemnhan.vn', password: '123456', name: 'Nguyên Hòa', role: 'branch', roleTitle: 'Giám Đốc Chi Nhánh', branchScope: 'ALL' },
-      { username: 'tinhnguyen@diemnhan.vn', password: '123456', name: 'Tình Nguyễn', role: 'sales', roleTitle: 'Quản Lý Tuyển Sinh (Sale)', branchScope: 'ALL' },
-      { username: 'thuyntt@diemnhan.vn', password: '123456', name: 'Thủy Nguyễn', role: 'sales', roleTitle: 'Chuyên Viên Quản Trị Sale', branchScope: 'ALL' },
-      { username: 'ngocanhle@diemnhan.vn', password: '123456', name: 'Ngọc Ánh Lê', role: 'branch', roleTitle: 'Quản Lý Vận Hành Cơ Sở', branchScope: 'ALL' },
-      { username: 'thomnt@diemnhan.vn', password: '123456', name: 'Thơm Nguyễn', role: 'viewonly', roleTitle: 'Kiểm Soát Nội Bộ / Kế Toán', branchScope: 'ALL' }
+      { username: 'admin', password: 'DiemNhan123@@', name: 'Ban Giám Đốc (Bạn)', role: 'admin', roleTitle: 'Ban Giám Đốc (Super Admin)', branchScope: 'ALL' },
+      { username: 'mkt', password: 'DiemNhan123@@', name: 'Trưởng Phòng MKT', role: 'marketing', roleTitle: 'Trưởng Phòng Marketing', branchScope: 'ALL' },
+      { username: 'anhpham@diemnhan.vn', password: 'DiemNhan123@@', name: 'Ánh Phạm', role: 'marketing', roleTitle: 'Quản Lý Marketing', branchScope: 'ALL' },
+      { username: 'nguyenhoa@diemnhan.vn', password: 'DiemNhan123@@', name: 'Nguyên Hòa', role: 'branch', roleTitle: 'Giám Đốc Chi Nhánh', branchScope: 'ALL' },
+      { username: 'tinhnguyen@diemnhan.vn', password: 'DiemNhan123@@', name: 'Tình Nguyễn', role: 'sales', roleTitle: 'Quản Lý Tuyển Sinh (Sale)', branchScope: 'ALL' },
+      { username: 'thuyntt@diemnhan.vn', password: 'DiemNhan123@@', name: 'Thủy Nguyễn', role: 'sales', roleTitle: 'Chuyên Viên Quản Trị Sale', branchScope: 'ALL' },
+      { username: 'ngocanhle@diemnhan.vn', password: 'DiemNhan123@@', name: 'Ngọc Ánh Lê', role: 'branch', roleTitle: 'Quản Lý Vận Hành Cơ Sở', branchScope: 'ALL' },
+      { username: 'thomnt@diemnhan.vn', password: 'DiemNhan123@@', name: 'Thơm Nguyễn', role: 'viewonly', roleTitle: 'Kiểm Soát Nội Bộ / Kế Toán', branchScope: 'ALL' }
     ];
 
     const ROLE_TITLES_MAP = {
@@ -3702,8 +3702,11 @@
       if (sessionStr) {
         try {
           const savedUser = JSON.parse(sessionStr);
-          // Verify that the account still exists in admin's account list and get latest role/branchScope
-          const activeAcc = accounts.find(a => a.username.toLowerCase() === (savedUser.username || '').toLowerCase());
+          // Verify that the account still exists AND password matches the current account list
+          const activeAcc = accounts.find(a =>
+            a.username.toLowerCase() === (savedUser.username || '').toLowerCase() &&
+            String(a.password) === String(savedUser.password || '')
+          );
           if (activeAcc) {
             window.CURRENT_USER = activeAcc;
             currentRole = activeAcc.role;
@@ -3715,6 +3718,16 @@
             return true;
           }
         } catch (e) { }
+        // Stale or changed password session: clear and require re-login with new password
+        sessionStorage.removeItem('SA_CURRENT_USER');
+        localStorage.removeItem('SA_CURRENT_USER');
+        const pwdEl = document.getElementById('loginPassword');
+        if (pwdEl) pwdEl.value = '';
+        const errEl = document.getElementById('loginErrorMsg');
+        if (errEl) {
+          errEl.textContent = 'Mật khẩu tài khoản vừa được cập nhật bởi Admin. Vui lòng đăng nhập lại bằng mật khẩu mới.';
+          errEl.classList.remove('hidden');
+        }
       }
       // Strict login enforcement: show full-screen login gate
       window.CURRENT_USER = null;
@@ -4022,6 +4035,9 @@
       if (window.CURRENT_USER && window.CURRENT_USER.username.toLowerCase() === accounts[idx].username.toLowerCase()) {
         window.CURRENT_USER = accounts[idx];
         sessionStorage.setItem('SA_CURRENT_USER', JSON.stringify(accounts[idx]));
+        if (localStorage.getItem('SA_CURRENT_USER')) {
+          localStorage.setItem('SA_CURRENT_USER', JSON.stringify(accounts[idx]));
+        }
         updateUserBadge(accounts[idx]);
       }
       const statusEl = document.getElementById('permSaveStatusMsg');
@@ -10095,6 +10111,7 @@
             if (srvCfg.RolePermissions) localStorage.setItem('SA_ROLE_PERMISSIONS', JSON.stringify(srvCfg.RolePermissions));
             if (Array.isArray(srvCfg.SystemAccounts) && srvCfg.SystemAccounts.length > 0) localStorage.setItem('SA_USERS_LIST', JSON.stringify(srvCfg.SystemAccounts));
             localStorage.setItem('SA_CLOUD_CONFIG_VER', srvCfg.ConfigVersion);
+            checkAuthSession();
             applyRoleRestrictions();
             renderDashboard();
           }
