@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'sa-crm-cache-v3.32_20261220_205733';
+﻿const CACHE_NAME = 'sa-crm-cache-v3.27_20261221_070224';
 const urlsToCache = [
   './',
   './index.html',
