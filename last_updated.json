@@ -1,10 +1,10 @@
 ﻿{
-    "TotalSalecare2026":  11535,
-    "BuildVersion":  "v3.32_20261223_114803",
-    "LastUpdated":  "2026-12-23 11:48:03",
+    "TotalSalecare2026":  11540,
+    "BuildVersion":  "v3.27_20261224_070215",
+    "LastUpdated":  "2026-12-24 07:02:15",
     "UpdatedMonths":  "11/2026, 12/2026",
     "Status":  "SUCCESS",
-    "TotalInvoices2026":  2986,
-    "NewSalecareCount":  675,
-    "NewInvoicesCount":  140
+    "TotalInvoices2026":  2987,
+    "NewSalecareCount":  680,
+    "NewInvoicesCount":  141
 }
