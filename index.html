@@ -367,13 +367,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.33_20261229_164200"></script>
-  <script src="crm_data.js?v=v3.33_20261229_164200"></script>
+  <script src="crm_mapping.js?v=v3.34_20261229_170500"></script>
+  <script src="crm_data.js?v=v3.34_20261229_170500"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.33_20261229_164200') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.33_20261229_164200').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.34_20261229_170500') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.34_20261229_170500').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -727,7 +727,8 @@
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
               </svg>
             </div>
-            <input type="text" id="filterKeyword" oninput="onKeywordSearchChange(this.value)"
+            <input type="search" id="filterKeyword" name="sa_dashboard_search_kw" autocomplete="off" readonly
+              onfocus="this.removeAttribute('readonly')" oninput="onKeywordSearchChange(this.value)"
               placeholder="🔍 Tìm nhanh mọi dữ liệu: Tên HV, SĐT, Khóa học, Cơ sở, TVV, Nguồn, Mã phiếu..."
               class="w-full pl-8 pr-3 py-1 border border-sa-gold/80 rounded text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sa-navy shadow-inner">
           </div>
@@ -3699,10 +3700,23 @@
       if (typeof syncCloudConfigToGitHub === 'function') syncCloudConfigToGitHub(true);
     }
 
+    const FORCE_LOGOUT_EPOCH = 'v3.34_20261229_1705';
+
     function checkAuthSession() {
       const accounts = getAccountsList();
-      const sessionStr = sessionStorage.getItem('SA_CURRENT_USER') || localStorage.getItem('SA_CURRENT_USER');
       const overlay = document.getElementById('loginGateOverlay');
+      // Force logout all currently logged-in sessions when epoch advances
+      if (localStorage.getItem('SA_AUTH_EPOCH') !== FORCE_LOGOUT_EPOCH) {
+        sessionStorage.removeItem('SA_CURRENT_USER');
+        localStorage.removeItem('SA_CURRENT_USER');
+        localStorage.removeItem('SA_SAVED_FILTER_PRESET');
+        localStorage.setItem('SA_AUTH_EPOCH', FORCE_LOGOUT_EPOCH);
+        window.CURRENT_USER = null;
+        if (overlay) overlay.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        return false;
+      }
+      const sessionStr = sessionStorage.getItem('SA_CURRENT_USER') || localStorage.getItem('SA_CURRENT_USER');
       if (sessionStr) {
         try {
           const savedUser = JSON.parse(sessionStr);
@@ -3787,7 +3801,7 @@
 
       try { updateUserBadge(matched); } catch (e) { console.error(e); }
       try { applyRoleRestrictions(); } catch (e) { console.error(e); }
-      try { renderDashboard(); } catch (e) { console.error(e); }
+      try { applyCleanDefaultThisMonthFilter(); } catch (e) { console.error(e); }
     }
 
     function handleLogout() {
@@ -4216,6 +4230,62 @@
       return s;
     }
 
+    function isFacebookChannel(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)';
+    }
+
+    function isGoogleChannel(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'GOOGLE' || up === 'GOOGLE ADS (TOOL)';
+    }
+
+    function isTikTokChannel(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'TIKTOK';
+    }
+
+    function isPaidMarketingSource(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)' || up === 'GOOGLE' || up === 'GOOGLE ADS (TOOL)' || up === 'TIKTOK' || up === 'CỐC CỐC' || up === 'CHAT GPT ADS';
+    }
+
+    function applyCleanDefaultThisMonthFilter() {
+      try { localStorage.removeItem('SA_SAVED_FILTER_PRESET'); } catch (e) { }
+      const loggedUser = window.CURRENT_USER || null;
+      const isSuperAdmin = loggedUser && (loggedUser.username === 'admin' || loggedUser.role === 'admin');
+      const lockedBranch = (loggedUser && loggedUser.branchScope && loggedUser.branchScope !== 'ALL' && !isSuperAdmin)
+        ? [normalizeBranchName(loggedUser.branchScope)]
+        : [];
+      if (typeof filterState !== 'undefined') {
+        filterState.branches = lockedBranch;
+        filterState.groups = [];
+        filterState.products = [];
+        filterState.sources = [];
+        filterState.sales = [];
+        filterState.keyword = '';
+      }
+      const kwEl = document.getElementById('filterKeyword');
+      if (kwEl) kwEl.value = '';
+      // Guard against browser password-manager autofill injecting username (e.g. "mkt") into search box right after login
+      setTimeout(() => {
+        const k2 = document.getElementById('filterKeyword');
+        if (k2 && document.activeElement !== k2 && k2.value) {
+          k2.value = '';
+          if (typeof filterState !== 'undefined' && filterState.keyword) {
+            filterState.keyword = '';
+            if (typeof applyFilters === 'function') applyFilters();
+          }
+        }
+      }, 200);
+      if (typeof initFilterDropdowns === 'function') initFilterDropdowns();
+      if (typeof setTimePreset === 'function') {
+        setTimePreset('THIS_MONTH');
+      } else if (typeof renderDashboard === 'function') {
+        renderDashboard();
+      }
+    }
+
     function normalizeBranchName(raw) {
       const s = String(raw || '').trim();
       if (!s) return 'Chi Nhánh';
@@ -4383,10 +4453,7 @@
 
       initFilterDropdowns();
       applyRoleRestrictions();
-      if (typeof loadSavedFilterPreset === 'function') {
-        loadSavedFilterPreset();
-      }
-      renderDashboard();
+      applyCleanDefaultThisMonthFilter();
       if (typeof initLiveServerWatchdog === 'function') {
         initLiveServerWatchdog();
       }
@@ -5028,11 +5095,8 @@
         !!filterState.keyword
       );
 
-      const isGgSrc = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFbSrc = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
+      const isGgSrc = s => isGoogleChannel(s);
+      const isFbSrc = s => isFacebookChannel(s);
 
       const labels = [];
       const targetArr = [], revArr = [], studentsArr = [];
@@ -5434,11 +5498,8 @@
       }
       const neededSet = new Set([targetDay, ...prev7Days]);
 
-      const isGg = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFb = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
+      const isGg = s => isGoogleChannel(s);
+      const isFb = s => isFacebookChannel(s);
 
       const careTot = {}, careFb = {}, careGg = {};
       allCares.forEach(c => {
@@ -5642,10 +5703,7 @@
       renderTimeCostDataCplChart(window._lastActiveMonthData || []);
     }
 
-    function isPaidMarketingSource(src) {
-      const s = (src || '').toUpperCase();
-      return s.includes('FACEBOOK ADS') || s.includes('GOOGLE ADS') || s.includes('TIKTOK') || s.includes('ZALO') || s.includes('FB ADS') || s.includes('GG ADS');
-    }
+    // (isPaidMarketingSource defined centrally in Phase 34 channel helpers above)
 
     // HẠNG MỤC TỐI ƯU #1: DỰ BÁO NHỊP ĐỘ HOÀN THÀNH TARGET (MONTHLY PACING & RUN-RATE FORECAST)
     function renderPacingForecastBanner(monthData) {
@@ -5887,19 +5945,19 @@
 
         if (paidChartSourceMode === 'FB') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('FACEBOOK')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && isFacebookChannel(c.s)).length
             : (baseM.LeadFb || Math.round(paidData * 0.62));
         } else if (paidChartSourceMode === 'GG') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('GOOGLE ADS')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && isGoogleChannel(c.s)).length
             : (baseM.LeadGg || Math.round(paidData * 0.30));
         } else if (paidChartSourceMode === 'TK') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('TIKTOK')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && isTikTokChannel(c.s)).length
             : (baseM.LeadTk || Math.round(paidData * 0.05));
         } else if (paidChartSourceMode === 'ZL') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('ZALO')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase() === 'ZALO').length
             : (baseM.LeadZl || Math.round(paidData * 0.05));
         }
 
@@ -7291,13 +7349,13 @@
       const kw = groupKeyword.toLowerCase();
       let matched = [];
       if (kw === 'facebook') {
-        matched = opts.filter(s => s.toLowerCase().includes('fb') || s.toLowerCase().includes('facebook') || s.toLowerCase().includes('page') || s.toLowerCase().includes('mess'));
+        matched = opts.filter(s => isFacebookChannel(s));
       } else if (kw === 'google') {
-        matched = opts.filter(s => s.toLowerCase().includes('google') || s.toLowerCase().includes('web') || s.toLowerCase().includes('seo') || s.toLowerCase().includes('search'));
+        matched = opts.filter(s => isGoogleChannel(s));
       } else if (kw === 'tiktok') {
-        matched = opts.filter(s => s.toLowerCase().includes('tiktok') || s.toLowerCase().includes('tik tok'));
+        matched = opts.filter(s => isTikTokChannel(s));
       } else if (kw === 'zalo') {
-        matched = opts.filter(s => s.toLowerCase().includes('zalo') || s.toLowerCase().includes('hotline') || s.toLowerCase().includes('tổng đài'));
+        matched = opts.filter(s => { const u = (s || '').toUpperCase(); return u === 'ZALO' || u === 'HOTLINE'; });
       }
       if (matched.length === 0 && opts.length > 0) {
         matched = opts.filter(s => s.toLowerCase().includes(kw));
@@ -8341,10 +8399,9 @@
       }
 
       const classifySource = (s) => {
-        const up = (s || '').trim().toUpperCase();
-        if (up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)' || up.includes('FACEBOOK')) return 'Fb';
-        if (up === 'GOOGLE' || up === 'GOOGLE ADS (TOOL)') return 'Gg';
-        if (up === 'TIKTOK' || up.includes('TIKTOK')) return 'Tk';
+        if (isFacebookChannel(s)) return 'Fb';
+        if (isGoogleChannel(s)) return 'Gg';
+        if (isTikTokChannel(s)) return 'Tk';
         return 'Other';
       };
 
