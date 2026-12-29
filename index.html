@@ -367,13 +367,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.32_20261229_125638"></script>
-  <script src="crm_data.js?v=v3.32_20261229_125638"></script>
+  <script src="crm_mapping.js?v=v3.33_20261229_164200"></script>
+  <script src="crm_data.js?v=v3.33_20261229_164200"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.32_20261229_125638') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.32_20261229_125638').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.33_20261229_164200') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.33_20261229_164200').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -932,20 +932,24 @@
         </div>
       </div>
 
-      <!-- Card 3: ROAS -->
+      <!-- Card 3: ROAS Tổng & ROAS Mới -->
       <div id="kpiCardRoas" class="card-sa p-3 relative group flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between text-xs mb-1">
             <span class="font-bold uppercase tracking-wider text-[10.5px] text-sa-navy">Hiệu Suất ROAS</span>
-            <span class="text-[9.5px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold">DT ÷ CP</span>
+            <span class="text-[9.5px] bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Tổng / Mới</span>
           </div>
-          <div id="kpiRoas" class="text-xl font-heading font-bold text-emerald-700">0.0x</div>
-          <div class="text-[10.5px] text-slate-500 mt-1">
-            Thu hồi: <strong id="kpiRoasDesc" class="text-emerald-700 font-bold">0</strong> lần chi phí
+          <div class="flex items-baseline justify-between gap-1">
+            <div id="kpiRoas" class="text-xl font-heading font-bold text-emerald-700">0.00x</div>
+            <div class="text-[11px] font-bold text-sa-navy bg-yellow-100 px-1.5 py-0.5 rounded">Mới: <span id="kpiRoasNew">0.00x</span></div>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1 flex justify-between gap-1">
+            <span>Tổng: <strong id="kpiRoasDesc" class="text-emerald-700 font-bold">0</strong>x</span>
+            <span class="truncate">DT Mới: <strong id="kpiRevNewDesc" class="text-sa-navy font-bold">0</strong></span>
           </div>
         </div>
         <div class="mt-2 pt-1 border-t border-slate-100 text-[9px] text-slate-500 leading-tight">
-          📐 <strong>Logic:</strong> <code>Doanh thu thực đạt ÷ Chi phí MKT</code>
+          📐 <strong>Logic:</strong> Tổng = <code>Tổng DT ÷ CP</code> | Mới = <code>DT Lead tháng ÷ CP</code>
         </div>
       </div>
 
@@ -3885,10 +3889,11 @@
       // 5. Enforce Branch Scope if the logged-in user is assigned to a specific branch
       if (loggedUser && loggedUser.branchScope && loggedUser.branchScope !== 'ALL' && !isSuperAdminAccount) {
         if (typeof filterState !== 'undefined') {
-          filterState.branches = [loggedUser.branchScope];
+          const normScope = (typeof normalizeBranchName === 'function') ? normalizeBranchName(loggedUser.branchScope) : loggedUser.branchScope;
+          filterState.branches = [normScope];
           const btnBranch = document.getElementById('btnFilter_branch');
           const lblBranch = document.getElementById('lblFilter_branch');
-          if (lblBranch) lblBranch.textContent = '🔒 ' + loggedUser.branchScope;
+          if (lblBranch) lblBranch.textContent = '🔒 ' + normScope;
           if (btnBranch) {
             btnBranch.disabled = true;
             btnBranch.classList.add('bg-amber-50', 'border-amber-400', 'cursor-not-allowed');
@@ -4182,7 +4187,152 @@
       alert('Đã khôi phục 8 tài khoản chuẩn của hệ thống!');
     }
 
+    // ===== PHASE 33 (v3.33): STANDARDIZED MAPPING NORMALIZER & COHORT ROAS HELPERS =====
+    let _srcMapCache = null;
+    let _courseMapCache = null;
+
+    function _ensureMappingCaches() {
+      if (_srcMapCache && _courseMapCache) return;
+      _srcMapCache = {};
+      _courseMapCache = {};
+      (window.CRM_MAPPINGS || []).forEach(m => {
+        const key = String(m.GiaTriGocCRM || '').trim().toUpperCase();
+        if (!key) return;
+        if (m.PhanLoai === 'Kênh Marketing') _srcMapCache[key] = m.TenHienThi;
+        if (m.PhanLoai === 'Ngành Đào Tạo') _courseMapCache[key] = m.TenHienThi;
+      });
+    }
+
+    function normalizeSourceName(raw) {
+      _ensureMappingCaches();
+      const s = String(raw || '').trim();
+      if (!s) return 'GIỚI THIỆU';
+      const up = s.toUpperCase();
+      if (_srcMapCache[up]) return _srcMapCache[up];
+      if (up.includes('WEB')) return 'WEB';
+      if (up.includes('GOOGLE') && !up.includes('MAP') && !up.includes('TOOL')) return 'GOOGLE';
+      if (up.includes('FACEBOOK') && !up.includes('LANDIPAGE')) return 'FACEBOOK';
+      if (up.includes('CTV')) return 'CTV';
+      return s;
+    }
+
+    function normalizeBranchName(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return 'Chi Nhánh';
+      const low = s.toLowerCase();
+      if (low === 'hồ chí minh tân phú' || low === 'hồ chí minh' || low === 'tp. hồ chí minh (trụ sở chính)' || low === 'hcm') return 'Hồ Chí Minh Tân Phú';
+      if (low.includes('quận 10') || low.includes('q10') || low.includes('q.10')) return 'HCM - Quận 10';
+      if (low.includes('cầu giấy') || low.includes('hà nội')) return 'Hà Nội';
+      if (low.includes('cần thơ')) return 'Cần Thơ';
+      if (low.includes('đà nẵng')) return 'Đà Nẵng';
+      return 'Chi Nhánh';
+    }
+
+    function normalizeCourseName(raw) {
+      _ensureMappingCaches();
+      const s = String(raw || '').trim();
+      if (!s) return 'Ngành Khác';
+      const up = s.toUpperCase();
+      if (_courseMapCache[up]) return _courseMapCache[up];
+      const noPhunComma = s.replace(/Phun\s*,\s*Xăm/gi, 'Phun Xăm');
+      if (noPhunComma.includes(',')) return 'Combo / Đa Ngành';
+      const low = noPhunComma.toLowerCase();
+      if (low.includes('chăm sóc da') || low.includes('da chuyên sâu') || low.includes('điều trị da') || low === 'csd' || low.startsWith('csd ')) return 'Chăm Sóc Da';
+      if (low.includes('phun') || low.includes('xăm') || low.includes('khắc sợi') || low === 'px') return 'Phun Xăm';
+      if (low.includes('nail') || low.includes('móng')) return 'Nail';
+      if (low.includes('trang điểm') || low.includes('makeup')) return 'Trang Điểm (Makeup)';
+      if (low.includes('gội đầu') || low === 'gdds') return 'Gội Đầu Dưỡng Sinh';
+      if (low.includes('nối mi') || low === 'mi') return 'Nối Mi';
+      if (low.includes('massage')) return 'Massage Trị Liệu';
+      if (low.includes('tóc') || low.includes('phong cách') || low.includes('quản lý spa') || low.includes('brand') || low.includes('filler') || low.includes('style')) return 'Tóc & Phong Cách / Quản Lý Spa';
+      if (low.includes('bằng') || low.includes('chứng chỉ') || low.includes('tốt nghiệp')) return 'Bằng Cấp & Chứng Chỉ';
+      return 'Ngành Khác';
+    }
+
+    function isNewCohortInvoice(inv) {
+      return !!(inv && inv.ld && inv.d && inv.ld.length >= 7 && inv.d.length >= 7 && inv.ld.substring(0, 7) === inv.d.substring(0, 7));
+    }
+
+    function normalizeDashboardMappings() {
+      const D = window.CRM_DASHBOARD_DATA;
+      if (!D || D._v333Normalized) return;
+      D._v333Normalized = true;
+
+      const normList = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          if (item.s !== undefined) { item.sRaw = item.s; item.s = normalizeSourceName(item.s); }
+          if (item.b !== undefined) { item.bRaw = item.b; item.b = normalizeBranchName(item.b); }
+          if (item.g !== undefined) { item.gRaw = item.g; item.g = normalizeCourseName(item.g); }
+        });
+      };
+
+      normList(D.Salecare2026);
+      normList(D.Invoices2026);
+      normList(D.Receivables2026);
+      normList(D.HotLeads2026);
+      normList(D.UpsellCandidates2026);
+      normList(D.RecentInvoices);
+
+      // Re-aggregate ByYear summaries (2024, 2025, 2026) under clean mapped names
+      if (D.ByYear) {
+        Object.keys(D.ByYear).forEach(yr => {
+          const yObj = D.ByYear[yr];
+          if (!yObj) return;
+          if (Array.isArray(yObj.BranchSummary)) {
+            const bm = {};
+            yObj.BranchSummary.forEach(r => {
+              const k = normalizeBranchName(r.Branch);
+              if (!bm[k]) bm[k] = { Branch: k, TotalRevenue: 0, TotalInvoices: 0, TotalStudents: 0 };
+              bm[k].TotalRevenue += (r.TotalRevenue || 0);
+              bm[k].TotalInvoices += (r.TotalInvoices || 0);
+              bm[k].TotalStudents += (r.TotalStudents || 0);
+            });
+            yObj.BranchSummary = Object.values(bm).sort((a, b) => b.TotalRevenue - a.TotalRevenue);
+          }
+          if (Array.isArray(yObj.CourseSummary)) {
+            const cm = {};
+            yObj.CourseSummary.forEach(r => {
+              const k = normalizeCourseName(r.Course);
+              if (!cm[k]) cm[k] = { Course: k, TotalRevenue: 0, TotalInvoices: 0, TotalStudents: 0 };
+              cm[k].TotalRevenue += (r.TotalRevenue || 0);
+              cm[k].TotalInvoices += (r.TotalInvoices || 0);
+              cm[k].TotalStudents += (r.TotalStudents || 0);
+            });
+            yObj.CourseSummary = Object.values(cm).sort((a, b) => b.TotalRevenue - a.TotalRevenue);
+          }
+          if (Array.isArray(yObj.SourceSummary)) {
+            const sm = {};
+            yObj.SourceSummary.forEach(r => {
+              const k = normalizeSourceName(r.Source);
+              if (!sm[k]) sm[k] = { Source: k, TongLead: 0, SoHocVien: 0, TiLeChotSalecare: 0 };
+              sm[k].TongLead += (r.TongLead || 0);
+              sm[k].SoHocVien += (r.SoHocVien || 0);
+            });
+            Object.values(sm).forEach(x => {
+              x.TiLeChotSalecare = x.TongLead > 0 ? parseFloat(((x.SoHocVien / x.TongLead) * 100).toFixed(1)) : 0;
+            });
+            yObj.SourceSummary = Object.values(sm).sort((a, b) => b.TongLead - a.TongLead);
+          }
+        });
+      }
+
+      // Rebuild clean FilterOptions
+      if (D.FilterOptions) {
+        const branchOrder = ['Hồ Chí Minh Tân Phú', 'HCM - Quận 10', 'Hà Nội', 'Cần Thơ', 'Đà Nẵng', 'Chi Nhánh'];
+        D.FilterOptions.Branches = branchOrder;
+        const srcSet = new Set();
+        const grpSet = new Set();
+        (D.Salecare2026 || []).forEach(c => { if (c.s) srcSet.add(c.s); if (c.g) grpSet.add(c.g); });
+        (D.Invoices2026 || []).forEach(i => { if (i.s) srcSet.add(i.s); if (i.g) grpSet.add(i.g); });
+        D.FilterOptions.Sources = Array.from(srcSet).sort();
+        D.FilterOptions.Groups = Array.from(grpSet).sort();
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      normalizeDashboardMappings();
       // 0. Sync centralized CloudConfig (Targets, BranchTargets, Accounts, Role Permissions) if a newer ConfigVersion is bundled
       if (window.CRM_DASHBOARD_DATA && window.CRM_DASHBOARD_DATA.CloudConfig) {
         const cc = window.CRM_DASHBOARD_DATA.CloudConfig;
@@ -4393,9 +4543,16 @@
       const revPerStudent = totalStudents > 0 ? (totalRev / totalStudents) : 0;
       const targetPct = totalTarget > 0 ? (totalRev / totalTarget) * 100 : 0;
 
-      // Advanced ROI metrics: ROAS & CAC
+      // Advanced ROI metrics: ROAS Tổng & ROAS Mới (Cohort Data trong tháng) & CAC
       const roas = totalCost > 0 ? (totalRev / totalCost) : 0;
       const cac = totalStudents > 0 ? (totalCost / totalStudents) : 0;
+      let totalRevNew = 0;
+      if (year === '2026' && window.CRM_DASHBOARD_DATA && Array.isArray(window.CRM_DASHBOARD_DATA.Invoices2026)) {
+        window.CRM_DASHBOARD_DATA.Invoices2026.forEach(inv => {
+          if (isNewCohortInvoice(inv)) totalRevNew += (inv.pay || 0);
+        });
+      }
+      const roasNew = (totalCost > 0 && totalRevNew > 0) ? (totalRevNew / totalCost) : 0;
 
       // Update KPI Cards
       document.getElementById('kpiRevenue').textContent = formatVND(totalRev);
@@ -4405,9 +4562,11 @@
       document.getElementById('kpiCostRatio').textContent = costRatio.toFixed(1) + '%';
       document.getElementById('kpiCostRatioBadge').textContent = costRatio.toFixed(1) + '% DT';
 
-      // ROAS & CAC
+      // ROAS Tổng, ROAS Mới & CAC
       document.getElementById('kpiRoas').textContent = roas.toFixed(2) + 'x';
       document.getElementById('kpiRoasDesc').textContent = roas.toFixed(2);
+      if (document.getElementById('kpiRoasNew')) document.getElementById('kpiRoasNew').textContent = totalRevNew > 0 ? (roasNew.toFixed(2) + 'x') : '—';
+      if (document.getElementById('kpiRevNewDesc')) document.getElementById('kpiRevNewDesc').textContent = totalRevNew > 0 ? formatVND(totalRevNew) : '—';
       document.getElementById('kpiCac').textContent = formatVND(cac);
 
       // Tỉ lệ chốt song song
@@ -4451,6 +4610,20 @@
       const tbody = document.getElementById('tblManagementBody');
       tbody.innerHTML = '';
 
+      // Attach monthly DoanhThuMoi (Cohort Data trong tháng) from Invoices2026 when viewing 2026
+      const newRevByMonth = {};
+      if ((currentYear === '2026' || currentYear === 'ALL') && window.CRM_DASHBOARD_DATA && Array.isArray(window.CRM_DASHBOARD_DATA.Invoices2026)) {
+        window.CRM_DASHBOARD_DATA.Invoices2026.forEach(inv => {
+          if (isNewCohortInvoice(inv)) {
+            const m = parseInt(inv.d.substring(5, 7), 10);
+            if (m >= 1 && m <= 12) newRevByMonth[m] = (newRevByMonth[m] || 0) + (inv.pay || 0);
+          }
+        });
+      }
+      data = data.map(d => Object.assign({}, d, {
+        DoanhThuMoi: (d.DoanhThuMoi !== undefined) ? d.DoanhThuMoi : (newRevByMonth[d.Thang] || 0)
+      }));
+
       const q1 = sumPeriods(data.filter(d => d.Thang >= 1 && d.Thang <= 3));
       const q2 = sumPeriods(data.filter(d => d.Thang >= 4 && d.Thang <= 6));
       const q1_2 = sumPeriods(data.filter(d => d.Thang >= 1 && d.Thang <= 6));
@@ -4460,14 +4633,16 @@
 
       const rows = [
         { key: 'Target', label: 'Target Doanh Thu', formula: 'Chỉ tiêu kế hoạch tháng (VNĐ)', format: val => formatVND(val) },
-        { key: 'DoanhThuThucDat', label: 'Doanh thu thực đạt', formula: 'Tổng thực thu phiếu thu hợp lệ (VNĐ)', format: val => formatVND(val), bold: true, color: 'text-sa-navy' },
+        { key: 'DoanhThuThucDat', label: 'Doanh thu thực đạt (Tổng)', formula: 'Tổng thực thu phiếu thu hợp lệ (VNĐ)', format: val => formatVND(val), bold: true, color: 'text-sa-navy' },
+        { key: 'DoanhThuMoi', label: 'Doanh thu Mới (Data trong tháng)', formula: 'Thực thu từ khách có Tháng tạo Lead = Tháng đóng tiền (Phương án 1)', format: val => val > 0 ? formatVND(val) : '—', color: 'text-blue-800' },
         { key: 'DatTarget_Pct', label: '% Đạt Target', formula: '= (Doanh thu thực đạt ÷ Target) × 100%', format: (val, obj) => (obj.Target > 0 ? ((obj.DoanhThuThucDat / obj.Target) * 100).toFixed(1) + '%' : '0%'), color: 'text-emerald-700' },
         { key: 'ChiPhiMarketing', label: 'Chi phí Marketing', formula: 'Tổng ngân sách Ads thực chi (VNĐ)', format: val => formatVND(val) },
         { key: 'TongData', label: 'Tổng data (trừ tool/offline) 👆', formula: 'Số id_data duy nhất (COUNTIF=1, loại trừ HAB & OFFLINE ACTIVE)', format: val => formatNumber(val) },
         { key: 'ChiPhiTrenData', label: 'Cp/data (VNĐ)', formula: '= Chi phí Marketing ÷ Tổng Data (VNĐ)', format: (val, obj) => (obj.TongData > 0 ? formatVND(obj.ChiPhiMarketing / obj.TongData) : '0') },
         { key: 'TiLeChot_CVR', label: 'Tỉ lệ chốt Marketing (Chính)', formula: '= (Số học viên mới ÷ Tổng Data MKT) × 100%', format: (val, obj) => (obj.TongData > 0 ? ((obj.SoHocVien / obj.TongData) * 100).toFixed(1) + '%' : '0%'), bold: true, color: 'text-sa-navy bg-yellow-50/50' },
         { key: 'TiLeChot_Sale', label: 'Tỉ lệ chốt Salecare (Phụ)', formula: '= (Số học viên mới ÷ Tổng Lead Salecare nhận) × 100%', format: (val, obj) => (obj.TongData > 0 ? ((obj.SoHocVien / (obj.TongData * 0.95)) * 100).toFixed(1) + '%' : '0%'), color: 'text-slate-500' },
-        { key: 'ROAS', label: 'Hiệu quả ROAS (DT / CP)', formula: '= Doanh thu thực đạt ÷ Chi phí Marketing (lần)', format: (val, obj) => (obj.ChiPhiMarketing > 0 ? ((obj.DoanhThuThucDat / obj.ChiPhiMarketing)).toFixed(2) + 'x' : '0.0x'), color: 'text-emerald-700 font-bold' },
+        { key: 'ROAS', label: 'ROAS Tổng (Tổng DT ÷ CP)', formula: '= Tổng Doanh thu thực đạt ÷ Chi phí Marketing (lần)', format: (val, obj) => (obj.ChiPhiMarketing > 0 ? ((obj.DoanhThuThucDat / obj.ChiPhiMarketing)).toFixed(2) + 'x' : '0.0x'), color: 'text-emerald-700 font-bold' },
+        { key: 'ROAS_Moi', label: 'ROAS Mới (DT Lead tháng ÷ CP)', formula: '= Doanh thu Mới (Lead tạo trong tháng) ÷ Chi phí Marketing (lần)', format: (val, obj) => (obj.ChiPhiMarketing > 0 && obj.DoanhThuMoi > 0 ? ((obj.DoanhThuMoi / obj.ChiPhiMarketing)).toFixed(2) + 'x' : '—'), color: 'text-blue-900 font-bold bg-blue-50/50' },
         { key: 'CAC', label: 'CAC (Chi phí / 1 Học viên)', formula: '= Chi phí Marketing ÷ Số học viên mới (VNĐ)', format: (val, obj) => (obj.SoHocVien > 0 ? formatVND(obj.ChiPhiMarketing / obj.SoHocVien) : '0'), color: 'text-blue-900 font-bold' },
         { key: 'SoHocVien', label: 'Số học viên mới 👆', formula: '=IF(T2="";"";IF(AND(COUNTIF($T$2:T2;T2)=1;MONTH(Z2)=MONTH(AE2);YEAR(Z2)=YEAR(AE2));1;0))', format: val => formatNumber(val), bold: true, color: 'text-sa-navy font-bold' },
         { key: 'DoanhThuTrenHocVien', label: 'Doanh thu / 1 học viên', formula: '= Doanh thu thực đạt ÷ Số học viên mới (VNĐ)', format: (val, obj) => (obj.SoHocVien > 0 ? formatVND(obj.DoanhThuThucDat / obj.SoHocVien) : '0') },
@@ -4514,10 +4689,11 @@
     }
 
     function sumPeriods(items) {
-      const res = { Target: 0, DoanhThuThucDat: 0, ChiPhiMarketing: 0, TongData: 0, SoHocVien: 0 };
+      const res = { Target: 0, DoanhThuThucDat: 0, DoanhThuMoi: 0, ChiPhiMarketing: 0, TongData: 0, SoHocVien: 0 };
       items.forEach(it => {
         res.Target += it.Target || 0;
         res.DoanhThuThucDat += it.DoanhThuThucDat || 0;
+        res.DoanhThuMoi += it.DoanhThuMoi || 0;
         res.ChiPhiMarketing += it.ChiPhiMarketing || 0;
         res.TongData += it.TongData || 0;
         res.SoHocVien += it.SoHocVien || 0;
@@ -6846,13 +7022,15 @@
       const tblSources = document.getElementById('tblSourcesBody');
       tblSources.innerHTML = '';
       sources.sort((a, b) => b.TongLead - a.TongLead).forEach(s => {
-        let mapping = (window.CRM_MAPPINGS || []).find(m => m.GiaTriGocCRM === s.Source);
+        let mapping = (window.CRM_MAPPINGS || []).find(m => m.PhanLoai === 'Kênh Marketing' && (m.TenHienThi === s.Source || m.GiaTriGocCRM === s.Source));
+        let rawList = (window.CRM_MAPPINGS || []).filter(m => m.PhanLoai === 'Kênh Marketing' && m.TenHienThi === s.Source).map(m => m.GiaTriGocCRM);
+        let rawDisplay = rawList.length > 0 ? rawList.join(', ') : s.Source;
         let tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-medium text-slate-800">${s.Source}</td>
-          <td class="py-2.5 px-3 text-sa-navy font-semibold">${mapping ? mapping.TenHienThi : s.Source}</td>
-          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Chưa phân nhóm'}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-600 text-[11px]">${rawDisplay}</td>
+          <td class="py-2.5 px-3 text-sa-navy font-bold">${mapping ? mapping.TenHienThi : s.Source}</td>
+          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Organic (Không tốn phí)'}</td>
           <td class="py-2.5 px-3 text-right font-medium">${formatNumber(s.TongLead)}</td>
           <td class="py-2.5 px-3 text-right font-bold text-sa-navy">${formatNumber(s.SoHocVien)}</td>
           <td class="py-2.5 px-3 text-right font-bold ${s.TiLeChotSalecare > 5 ? 'text-emerald-700' : 'text-slate-700'}">${s.TiLeChotSalecare}%</td>
@@ -8097,8 +8275,10 @@
       const filteredCvrMkt = (filteredStudents / dataDivisor) * 100;
       const filteredCvrSale = filteredCares.length > 0 ? (filteredStudents / filteredCares.length) * 100 : filteredCvrMkt;
       const filteredRevPerStudent = filteredStudents > 0 ? (filteredRev / filteredStudents) : 0;
+      const filteredRevNew = filteredInvs.reduce((acc, i) => acc + (isNewCohortInvoice(i) ? (i.pay || 0) : 0), 0);
       const costRatio = filteredRev > 0 ? (displayCost / filteredRev) * 100 : 0;
       const roas = displayCost > 0 ? (filteredRev / displayCost) : 0;
+      const roasNew = displayCost > 0 ? (filteredRevNew / displayCost) : 0;
       const cac = filteredStudents > 0 ? (displayCost / filteredStudents) : 0;
       const targetPct = displayTarget > 0 ? (filteredRev / displayTarget) * 100 : 0;
 
@@ -8114,6 +8294,8 @@
       }
       document.getElementById('kpiRoas').textContent = roas.toFixed(2) + 'x';
       document.getElementById('kpiRoasDesc').textContent = roas.toFixed(2);
+      if (document.getElementById('kpiRoasNew')) document.getElementById('kpiRoasNew').textContent = roasNew.toFixed(2) + 'x';
+      if (document.getElementById('kpiRevNewDesc')) document.getElementById('kpiRevNewDesc').textContent = formatVND(filteredRevNew);
       document.getElementById('kpiCac').textContent = formatVND(cac);
       document.getElementById('kpiCvrMkt').textContent = filteredCvrMkt.toFixed(1) + '%';
       document.getElementById('kpiCvrSale').textContent = filteredCvrSale.toFixed(1) + '%';
@@ -8159,18 +8341,18 @@
       }
 
       const classifySource = (s) => {
-        const low = (s || '').toLowerCase();
-        if (low.includes('fb') || low.includes('facebook') || low.includes('page') || low.includes('mess')) return 'Fb';
-        if (low.includes('google') || low.includes('web') || low.includes('seo') || low.includes('search')) return 'Gg';
-        if (low.includes('tiktok') || low.includes('tik tok')) return 'Tk';
+        const up = (s || '').trim().toUpperCase();
+        if (up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)' || up.includes('FACEBOOK')) return 'Fb';
+        if (up === 'GOOGLE' || up === 'GOOGLE ADS (TOOL)') return 'Gg';
+        if (up === 'TIKTOK' || up.includes('TIKTOK')) return 'Tk';
         return 'Other';
       };
 
       const buckets = {
-        Fb: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostFb : (exactFbCost > 0 ? exactFbCost : Math.round(totBenchCost * 0.5936)), baseLeads: 4142, baseMess: hasDateFilter ? dateRangeMessFb : exactFbMess },
-        Gg: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostGg : (exactGgCost > 0 ? exactGgCost : Math.round(totBenchCost * 0.1885)), baseLeads: 2025, baseMess: 0 },
-        Tk: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostTk : (exactTkCost > 0 ? exactTkCost : Math.round(totBenchCost * 0.1319)), baseLeads: 334, baseMess: 0 },
-        Other: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? 0 : Math.round(totBenchCost * 0.0860), baseLeads: 4415, baseMess: 0 }
+        Fb: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostFb : (exactFbCost > 0 ? exactFbCost : Math.round(totBenchCost * 0.5936)), baseLeads: 4142, baseMess: hasDateFilter ? dateRangeMessFb : exactFbMess },
+        Gg: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostGg : (exactGgCost > 0 ? exactGgCost : Math.round(totBenchCost * 0.1885)), baseLeads: 2025, baseMess: 0 },
+        Tk: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostTk : (exactTkCost > 0 ? exactTkCost : Math.round(totBenchCost * 0.1319)), baseLeads: 334, baseMess: 0 },
+        Other: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? 0 : Math.round(totBenchCost * 0.0860), baseLeads: 4415, baseMess: 0 }
       };
 
       const stSrcMap = {};
@@ -8183,8 +8365,9 @@
       });
 
       (invs || []).forEach(i => {
-        const g = i.s ? classifySource(i.s) : (stSrcMap[i.st] || 'Fb');
+        const g = i.s ? classifySource(i.s) : (stSrcMap[i.st] || 'Other');
         buckets[g].rev += (i.pay || 0);
+        if (isNewCohortInvoice(i)) buckets[g].revNew += (i.pay || 0);
         if (i.ns === 1 && i.st > 0) buckets[g].sts.add(i.st);
       });
 
@@ -8211,11 +8394,12 @@
         const rev = b.rev;
         const cpDt = rev > 0 ? ((estCost / rev) * 100).toFixed(1) + '%' : '0.0%';
         const roas = estCost > 0 ? (rev / estCost).toFixed(2) + 'x' : '0.00x';
+        const roasNew = estCost > 0 ? (b.revNew / estCost).toFixed(2) + 'x' : '0.00x';
 
         if (document.getElementById(`ch${k}Rev`)) document.getElementById(`ch${k}Rev`).textContent = formatVND(rev);
         if (document.getElementById(`ch${k}Cost`)) document.getElementById(`ch${k}Cost`).textContent = formatVND(estCost);
         if (document.getElementById(`ch${k}Ratio`)) document.getElementById(`ch${k}Ratio`).textContent = 'CP/DT: ' + cpDt;
-        if (document.getElementById(`ch${k}Roas`)) document.getElementById(`ch${k}Roas`).textContent = 'ROAS ' + roas;
+        if (document.getElementById(`ch${k}Roas`)) document.getElementById(`ch${k}Roas`).textContent = `Tổng ${roas} • Mới ${roasNew}`;
         if (document.getElementById(`ch${k}St`)) {
           if (k === 'Fb' && estMess > 0) {
             document.getElementById(`ch${k}St`).textContent = `${formatNumber(estMess)} Mess • ${formatNumber(b.leads)} Data • ${formatNumber(b.sts.size)} HV`;
@@ -8226,6 +8410,7 @@
       });
 
       const totRev = (invs || []).reduce((a, i) => a + (i.pay || 0), 0) || (isFiltered ? 0 : totBenchRev);
+      const totRevNew = (invs || []).reduce((a, i) => a + (isNewCohortInvoice(i) ? (i.pay || 0) : 0), 0);
       const totLeads = (cares || []).length;
       const totSt = (invs || []).reduce((acc, i) => acc + (i.ns || 0), 0);
       let totCost = totBenchCost;
@@ -8239,6 +8424,7 @@
       }
       const totCpDt = totRev > 0 ? ((totCost / totRev) * 100).toFixed(1) + '%' : '0.0%';
       const totRoas = totCost > 0 ? (totRev / totCost).toFixed(2) + 'x' : '0.00x';
+      const totRoasNew = totCost > 0 ? (totRevNew / totCost).toFixed(2) + 'x' : '0.00x';
 
       if (document.getElementById('chTotRev')) document.getElementById('chTotRev').textContent = formatVND(totRev);
       if (document.getElementById('chTotCost')) document.getElementById('chTotCost').textContent = formatVND(totCost);
@@ -8249,7 +8435,7 @@
           document.getElementById('chTotRatio').textContent = 'CP/DT: ' + totCpDt;
         }
       }
-      if (document.getElementById('chTotRoas')) document.getElementById('chTotRoas').textContent = 'ROAS ' + totRoas;
+      if (document.getElementById('chTotRoas')) document.getElementById('chTotRoas').textContent = `Tổng ${totRoas} • Mới ${totRoasNew}`;
       if (document.getElementById('chTotSt')) document.getElementById('chTotSt').textContent = `${formatNumber(totLeads)} data • ${formatNumber(totSt)} HV`;
       if (document.getElementById('execTotalCostRatioHeader')) document.getElementById('execTotalCostRatioHeader').textContent = totCpDt;
       if (document.getElementById('execSummaryPeriodLbl')) {
@@ -8971,14 +9157,16 @@
       const sourcesList = Object.values(srcMap).sort((a, b) => b.TongLead - a.TongLead);
       tblSources.innerHTML = '';
       sourcesList.forEach(s => {
-        let mapping = (window.CRM_MAPPINGS || []).find(m => m.GiaTriGocCRM === s.Source);
+        let mapping = (window.CRM_MAPPINGS || []).find(m => m.PhanLoai === 'Kênh Marketing' && (m.TenHienThi === s.Source || m.GiaTriGocCRM === s.Source));
+        let rawList = (window.CRM_MAPPINGS || []).filter(m => m.PhanLoai === 'Kênh Marketing' && m.TenHienThi === s.Source).map(m => m.GiaTriGocCRM);
+        let rawDisplay = rawList.length > 0 ? rawList.join(', ') : s.Source;
         let cvr = s.TongLead > 0 ? ((s.SoHocVien / s.TongLead) * 100).toFixed(1) : '0.0';
         let tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-medium text-slate-800">${s.Source}</td>
-          <td class="py-2.5 px-3 text-sa-navy font-semibold">${mapping ? mapping.TenHienThi : s.Source}</td>
-          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Chưa phân nhóm'}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-600 text-[11px]">${rawDisplay}</td>
+          <td class="py-2.5 px-3 text-sa-navy font-bold">${mapping ? mapping.TenHienThi : s.Source}</td>
+          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Organic (Không tốn phí)'}</td>
           <td class="py-2.5 px-3 text-right font-medium">${formatNumber(s.TongLead)}</td>
           <td class="py-2.5 px-3 text-right font-bold text-sa-navy">${formatNumber(s.SoHocVien)}</td>
           <td class="py-2.5 px-3 text-right font-bold ${parseFloat(cvr) > 5 ? 'text-emerald-700' : 'text-slate-700'}">${cvr}%</td>
