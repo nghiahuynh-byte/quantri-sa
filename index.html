@@ -367,13 +367,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.35_20261229_172000"></script>
-  <script src="crm_data.js?v=v3.35_20261229_172000"></script>
+  <script src="crm_mapping.js?v=v3.36_20261229_174500"></script>
+  <script src="crm_data.js?v=v3.36_20261229_174500"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.35_20261229_172000') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.35_20261229_172000').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.36_20261229_174500') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.36_20261229_174500').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -879,7 +879,7 @@
             <span class="bg-blue-50 text-sa-navy border border-blue-200 px-2 py-0.5 rounded font-semibold">❄️ Đã đóng
               băng lịch sử 2024 &amp; 2025 (Siêu nhẹ 26 KB)</span>
             <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">✅
-              Đã loại trừ nguồn HAB &amp; OFFLINE ACTIVE ở Lead chăm sóc (Giữ 100% Phiếu thu)</span>
+              Đã loại trừ nguồn HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL) ở Lead chăm sóc (Giữ 100% Phiếu thu)</span>
             <span class="bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded font-semibold">🔄 Đã
               đồng bộ API mới: Khôi phục +4.275 Lead khuyết nhóm ngành năm 2026</span>
           </div>
@@ -1126,7 +1126,7 @@
                 Diễn Biến Số Data, Số Học Viên Mới &amp; Tỉ Lệ Chốt (CVR %)
               </h3>
               <p class="text-[11px] text-slate-500">
-                📐 <strong>Logic:</strong> Data hợp lệ (đã trừ HAB &amp; OFFLINE ACTIVE) • Học viên mới (<code>ns = 1</code>) • <code>CVR = Số HV ÷ Số Data</code>
+                📐 <strong>Logic:</strong> Data hợp lệ (đã trừ HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL)) • Học viên mới (<code>ns = 1</code>) • <code>CVR = Số HV ÷ Số Data</code>
               </p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -1159,7 +1159,7 @@
             <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
               <div>
                 <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">1. Data Tổng Nguồn</span>
-                <div class="text-[10px] text-slate-500 mt-1">Gồm: Tất cả Kênh Paid + Organic (đã trừ HAB &amp; OFFLINE)</div>
+                <div class="text-[10px] text-slate-500 mt-1">Gồm: Tất cả Kênh Paid + Organic (đã trừ HAB, OFFLINE &amp; GOOGLE ADS TOOL)</div>
               </div>
               <div id="metaTrendTotalSource" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
@@ -1170,7 +1170,7 @@
             <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
               <div>
                 <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">2. Data GOOGLE</span>
-                <div class="text-[10px] text-slate-500 mt-1">Gồm: GOOGLE (Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều) + GOOGLE ADS (TOOL)</div>
+                <div class="text-[10px] text-slate-500 mt-1">Gồm: GOOGLE ADS, NGOÀI, CHATBOX, BẠN BÈ, SHOPING, MÃ, VIỆT KIỀU</div>
               </div>
               <div id="metaTrendGoogle" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
@@ -1181,7 +1181,7 @@
             <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
               <div>
                 <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">3. Data FACEBOOK</span>
-                <div class="text-[10px] text-slate-500 mt-1">Gồm: FACEBOOK (Messenger, Ngưỡng, Remarketing) + FACEBOOK ADS (LANDIPAGE)</div>
+                <div class="text-[10px] text-slate-500 mt-1">Gồm: FACEBOOK ADS (MESSENGER), NGƯỠNG, REMARKETING</div>
               </div>
               <div id="metaTrendFacebook" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
@@ -1338,13 +1338,13 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
             <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer flex flex-col justify-between"
-              onclick="setSingleSourceGroupFilter('FACEBOOK')" title="Bấm để lọc nhóm FACEBOOK (gồm FACEBOOK + FACEBOOK ADS LANDIPAGE)">
+              onclick="setSingleSourceGroupFilter('FACEBOOK')" title="Bấm để lọc kênh FACEBOOK">
               <div>
                 <div class="flex items-center justify-between text-xs mb-0.5">
                   <span class="font-bold text-white uppercase">📘 FACEBOOK</span>
                   <span id="chFbRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
                 </div>
-                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: FACEBOOK (Messenger, Ngưỡng, Remarketing) + FACEBOOK ADS (LANDIPAGE)</div>
+                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: FACEBOOK ADS (MESSENGER), NGƯỠNG, REMARKETING</div>
                 <div id="chFbRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
               <div class="text-[11px] text-slate-300 mt-1 space-y-0.5">
@@ -1355,13 +1355,13 @@
             </div>
 
             <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer flex flex-col justify-between"
-              onclick="setSingleSourceGroupFilter('GOOGLE')" title="Bấm để lọc nhóm GOOGLE (gồm GOOGLE + GOOGLE ADS TOOL)">
+              onclick="setSingleSourceGroupFilter('GOOGLE')" title="Bấm để lọc kênh GOOGLE">
               <div>
                 <div class="flex items-center justify-between text-xs mb-0.5">
                   <span class="font-bold text-white uppercase">📕 GOOGLE</span>
                   <span id="chGgRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
                 </div>
-                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: GOOGLE (Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều) + GOOGLE ADS (TOOL)</div>
+                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: GOOGLE ADS, NGOÀI, CHATBOX, BẠN BÈ, SHOPING, MÃ, VIỆT KIỀU</div>
                 <div id="chGgRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
               <div class="text-[11px] text-slate-300 mt-1 space-y-0.5">
@@ -1395,7 +1395,7 @@
                   <span class="font-bold text-sa-gold uppercase">🌐 TOÀN HỆ THỐNG</span>
                   <span id="chTotRatio" class="text-[10px] bg-sa-gold text-sa-navy px-1.5 py-0.5 rounded font-black">CP/DT: 0%</span>
                 </div>
-                <div class="text-[10px] text-slate-200/90 leading-tight mb-1.5">Tổng Kênh Paid + Organic (Lead đã trừ HAB &amp; OFFLINE)</div>
+                <div class="text-[10px] text-slate-200/90 leading-tight mb-1.5">Tổng Kênh Paid + Organic (Lead đã trừ HAB, OFFLINE &amp; GOOGLE ADS TOOL)</div>
                 <div id="chTotRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
               <div class="text-[11px] text-slate-200 mt-1 space-y-0.5">
@@ -1838,7 +1838,7 @@
             <h2 class="text-base font-heading font-bold text-sa-navy uppercase">
               🎯 Phễu Chuyển Đổi Tuyển Sinh Toàn Hệ Thống (5 Bước)
             </h2>
-            <p class="text-[11px] text-slate-500">📐 <strong>Logic phễu:</strong> Tổng Lead Tiếp Nhận (đã trừ HAB &amp; OFFLINE ACTIVE) ➔ Đã Tư Vấn ➔ Đặt Lịch Hẹn ➔ Khách Đến Trường ➔ Học Viên Nhập Học.</p>
+            <p class="text-[11px] text-slate-500">📐 <strong>Logic phễu:</strong> Tổng Lead Tiếp Nhận (đã trừ HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL)) ➔ Đã Tư Vấn ➔ Đặt Lịch Hẹn ➔ Khách Đến Trường ➔ Học Viên Nhập Học.</p>
           </div>
         </div>
         <div id="funnelVisualContainer" class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center"></div>
@@ -1911,7 +1911,7 @@
               <h3 class="text-sm font-heading font-bold text-sa-navy uppercase">
                 Chi Phí Thực Chi Từng Kênh (FACEBOOK / GOOGLE / TIKTOK) &amp; Chuyển Đổi Mess FB Sang SĐT (<span id="lblChannelMessRoiYear">2026</span>)
               </h3>
-              <p class="text-[11px] text-slate-500">📐 <code>Giá 1 Mess = CP FB ÷ Số Mess</code> • <code>% Xin SĐT = Lead FB ÷ Số Mess</code> • <code>CPL = CP Kênh ÷ Lead Kênh</code> | <strong>Phạm vi nguồn:</strong> FACEBOOK (gồm FB Landipage) • GOOGLE (gồm Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều, Tool) • TIKTOK.</p>
+              <p class="text-[11px] text-slate-500">📐 <code>Giá 1 Mess = CP FB ÷ Số Mess</code> • <code>% Xin SĐT = Lead FB ÷ Số Mess</code> • <code>CPL = CP Kênh ÷ Lead Kênh</code> | <strong>Phạm vi nguồn:</strong> FACEBOOK (Messenger, Ngưỡng, Remarketing) • GOOGLE (Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều) • TIKTOK.</p>
             </div>
             <button onclick="exportTableToExcel('tblChannelMessRoi', 'Doi_Soat_CP_Nguon_Mess_Sang_Lead_CRM')"
               class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition no-print">
@@ -3203,7 +3203,7 @@
             sẽ tự động:</div>
           <ul class="space-y-1 text-[11px] text-slate-700 list-disc list-inside">
             <li>Kéo toàn bộ <strong>Phiếu thu mới</strong> &amp; <strong>Lead chăm sóc mới</strong> (tự động loại trừ
-              <code>HAB</code> &amp; <code>OFFLINE ACTIVE</code>) từ API CRM.
+              <code>HAB</code>, <code>OFFLINE ACTIVE</code> &amp; <code>GOOGLE ADS (TOOL)</code>) từ API CRM.
             </li>
             <li>Tải bảng <strong>Chi phí Marketing &amp; Số lượt Tin nhắn (Mess)</strong> mới nhất từ Google Sheet
               <code>CP Nguồn</code>.
@@ -4267,12 +4267,12 @@
 
     function isFacebookChannel(raw) {
       const up = normalizeSourceName(raw).toUpperCase();
-      return up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)';
+      return up === 'FACEBOOK';
     }
 
     function isGoogleChannel(raw) {
       const up = normalizeSourceName(raw).toUpperCase();
-      return up === 'GOOGLE' || up === 'GOOGLE ADS (TOOL)';
+      return up === 'GOOGLE';
     }
 
     function isTikTokChannel(raw) {
@@ -4280,9 +4280,14 @@
       return up === 'TIKTOK';
     }
 
+    function isExcludedLeadSource(raw) {
+      const up = String(raw || '').trim().toUpperCase();
+      return up === 'HAB' || up.includes('OFFLINE ACTIVE') || up.includes('OFFLICE ACTIVE') || up === 'GOOGLE ADS (TOOL)';
+    }
+
     function isPaidMarketingSource(raw) {
       const up = normalizeSourceName(raw).toUpperCase();
-      return up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)' || up === 'GOOGLE' || up === 'GOOGLE ADS (TOOL)' || up === 'TIKTOK' || up === 'CỐC CỐC' || up === 'CHAT GPT ADS';
+      return up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)' || up === 'GOOGLE' || up === 'TIKTOK' || up === 'CỐC CỐC' || up === 'CHAT GPT ADS';
     }
 
     let _subSourceNoteCache = null;
@@ -4405,6 +4410,13 @@
         });
       };
 
+      if (Array.isArray(D.Salecare2026)) {
+        D.Salecare2026 = D.Salecare2026.filter(item => !item || !isExcludedLeadSource(item.s));
+      }
+      if (Array.isArray(D.HotLeads2026)) {
+        D.HotLeads2026 = D.HotLeads2026.filter(item => !item || !isExcludedLeadSource(item.s));
+      }
+
       normList(D.Salecare2026);
       normList(D.Invoices2026);
       normList(D.Receivables2026);
@@ -4442,6 +4454,7 @@
           if (Array.isArray(yObj.SourceSummary)) {
             const sm = {};
             yObj.SourceSummary.forEach(r => {
+              if (isExcludedLeadSource(r.Source)) return;
               const k = normalizeSourceName(r.Source);
               if (!sm[k]) sm[k] = { Source: k, TongLead: 0, SoHocVien: 0, TiLeChotSalecare: 0 };
               sm[k].TongLead += (r.TongLead || 0);
@@ -4471,6 +4484,7 @@
         });
         D.Benchmarks.forEach(b => {
           if (b && b.Nam == 2026 && mCounts[b.Thang]) {
+            b.TongData = mCounts[b.Thang].tot;
             b.LeadFb = mCounts[b.Thang].fb;
             b.LeadGg = mCounts[b.Thang].gg;
             b.LeadTk = mCounts[b.Thang].tk;
@@ -4795,7 +4809,7 @@
         { key: 'DoanhThuMoi', label: 'Doanh thu Mới (Data trong tháng)', formula: 'Thực thu từ khách có Tháng tạo Lead = Tháng đóng tiền (Phương án 1)', format: val => val > 0 ? formatVND(val) : '—', color: 'text-blue-800' },
         { key: 'DatTarget_Pct', label: '% Đạt Target', formula: '= (Doanh thu thực đạt ÷ Target) × 100%', format: (val, obj) => (obj.Target > 0 ? ((obj.DoanhThuThucDat / obj.Target) * 100).toFixed(1) + '%' : '0%'), color: 'text-emerald-700' },
         { key: 'ChiPhiMarketing', label: 'Chi phí Marketing', formula: 'Tổng ngân sách Ads thực chi (VNĐ)', format: val => formatVND(val) },
-        { key: 'TongData', label: 'Tổng data (trừ tool/offline) 👆', formula: 'Số id_data duy nhất (COUNTIF=1, loại trừ HAB & OFFLINE ACTIVE)', format: val => formatNumber(val) },
+        { key: 'TongData', label: 'Tổng data (trừ tool/offline) 👆', formula: 'Số id_data duy nhất (COUNTIF=1, loại trừ HAB, OFFLINE ACTIVE & GOOGLE ADS (TOOL))', format: val => formatNumber(val) },
         { key: 'ChiPhiTrenData', label: 'Cp/data (VNĐ)', formula: '= Chi phí Marketing ÷ Tổng Data (VNĐ)', format: (val, obj) => (obj.TongData > 0 ? formatVND(obj.ChiPhiMarketing / obj.TongData) : '0') },
         { key: 'TiLeChot_CVR', label: 'Tỉ lệ chốt Marketing (Chính)', formula: '= (Số học viên mới ÷ Tổng Data MKT) × 100%', format: (val, obj) => (obj.TongData > 0 ? ((obj.SoHocVien / obj.TongData) * 100).toFixed(1) + '%' : '0%'), bold: true, color: 'text-sa-navy bg-yellow-50/50' },
         { key: 'TiLeChot_Sale', label: 'Tỉ lệ chốt Salecare (Phụ)', formula: '= (Số học viên mới ÷ Tổng Lead Salecare nhận) × 100%', format: (val, obj) => (obj.TongData > 0 ? ((obj.SoHocVien / (obj.TongData * 0.95)) * 100).toFixed(1) + '%' : '0%'), color: 'text-slate-500' },
@@ -5602,9 +5616,9 @@
       });
 
       const defs = [
-        { key: 'TOTAL', name: 'Tổng Nguồn', sub: 'Paid + Organic (trừ HAB & OFFLINE)', unit: 'data', cKey: 'c', dMap: careTot, isMess: false },
-        { key: 'FB', name: 'FACEBOOK', sub: 'FACEBOOK + FACEBOOK ADS (LANDIPAGE)', unit: 'data', cKey: 'fb', dMap: careFb, isMess: false },
-        { key: 'GG', name: 'GOOGLE', sub: 'GOOGLE + GOOGLE ADS (TOOL)', unit: 'data', cKey: 'gg', dMap: careGg, isMess: false },
+        { key: 'TOTAL', name: 'Tổng Nguồn', sub: 'Paid + Organic (trừ HAB, OFFLINE & GG TOOL)', unit: 'data', cKey: 'c', dMap: careTot, isMess: false },
+        { key: 'FB', name: 'FACEBOOK', sub: 'FB Messenger, Ngưỡng, Remarketing', unit: 'data', cKey: 'fb', dMap: careFb, isMess: false },
+        { key: 'GG', name: 'GOOGLE', sub: 'GG Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều', unit: 'data', cKey: 'gg', dMap: careGg, isMess: false },
         { key: 'MESS', name: 'Mess FACEBOOK', sub: 'Tổng Mess từ Sheet CP Nguồn', unit: 'mess', cKey: 'fb', dMap: null, isMess: true }
       ];
 
@@ -8065,7 +8079,7 @@
       } else {
         const list = activeCares.filter(c => matchPeriodCode(c.d, periodCode));
         titleEl.textContent = `DANH SÁCH TỔNG DATA (UNIQUE ID_DATA) — ${periodLabel.toUpperCase()} (${formatNumber(list.length)} LEAD)`;
-        subEl.innerHTML = `📐 <strong>Công thức chuẩn:</strong> Khử trùng lặp 100% theo <code>id_data</code> duy nhất (<code>COUNTIF($A$2:A2; A2)=1</code>), đã loại trừ nguồn <code>HAB</code> &amp; <code>OFFLINE ACTIVE</code>.`;
+        subEl.innerHTML = `📐 <strong>Công thức chuẩn:</strong> Khử trùng lặp 100% theo <code>id_data</code> duy nhất (<code>COUNTIF($A$2:A2; A2)=1</code>), đã loại trừ nguồn <code>HAB</code>, <code>OFFLINE ACTIVE</code> &amp; <code>GOOGLE ADS (TOOL)</code>.`;
         countEl.textContent = `${formatNumber(list.length)} data duy nhất`;
 
         thead.innerHTML = `
@@ -10681,7 +10695,7 @@
                   <div class="border border-blue-200 rounded-xl overflow-hidden">
                     <div class="bg-sa-navy text-white px-4 py-2 font-heading font-bold flex items-center justify-between">
                       <span>📞 2. HỒ SƠ CHĂM SÓC LEAD SALECARE (${cares.length} hồ sơ)</span>
-                      <span class="text-sa-gold text-[11px]">Đã loại trừ HAB &amp; OFFLINE ACTIVE</span>
+                      <span class="text-sa-gold text-[11px]">Đã loại trừ HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL)</span>
                     </div>
                     <div class="overflow-x-auto">
                       <table class="min-w-full text-xs text-left divide-y divide-slate-200">

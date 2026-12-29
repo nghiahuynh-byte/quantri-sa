@@ -143,8 +143,8 @@ window.CRM_MAPPINGS = [
         "PhanLoai":  "Kênh Marketing",
         "GiaTriGocCRM":  "GOOGLE ADS (TOOL)",
         "TenHienThi":  "GOOGLE ADS (TOOL)",
-        "NhomQuyGom":  "Paid Ads (Tốn phí)",
-        "GhiChu":  "Quảng cáo Google Ads (Tool)"
+        "NhomQuyGom":  "Loại trừ Lead chăm sóc",
+        "GhiChu":  "Google Ads Tool (loại trừ ở Lead chăm sóc, giữ 100% phiếu thu)"
     },
     {
         "PhanLoai":  "Kênh Marketing",
