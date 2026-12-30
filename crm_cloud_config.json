@@ -1,6 +1,6 @@
 {
-    "ConfigVersion":  "20261220135600",
-    "UpdatedAt":  "20:56:00 20/12/2026",
+    "ConfigVersion":  "20261230160000",
+    "UpdatedAt":  "16:00:00 30/12/2026",
     "UpdatedBy":  "admin",
     "TargetsByYear":  {
                           "2026":  {
@@ -93,7 +93,17 @@
                                              "viewSales":  true,
                                              "viewCourse":  true,
                                              "editTarget":  false
-                                         }
+                                         },
+                            "seo":  {
+                                        "title":  "Chuyên Viên SEO (Chỉ xem MKT & Phễu)",
+                                        "viewRevenue":  false,
+                                        "viewCost":  false,
+                                        "viewFunnel":  true,
+                                        "viewSales":  false,
+                                        "viewCourse":  false,
+                                        "editTarget":  false,
+                                        "onlyTabChannel":  true
+                                    }
                         },
     "SystemAccounts":  [
                            {
@@ -158,6 +168,14 @@
                                "name":  "Thơm Nguyễn",
                                "role":  "viewonly",
                                "roleTitle":  "Kiểm Soát Nội Bộ / Kế Toán",
+                               "branchScope":  "ALL"
+                           },
+                           {
+                               "username":  "seo",
+                               "password":  "DiemNhan123@@",
+                               "name":  "Đội Ngũ SEO",
+                               "role":  "seo",
+                               "roleTitle":  "Chuyên Viên SEO (Chỉ xem MKT & Phễu)",
                                "branchScope":  "ALL"
                            }
                        ]

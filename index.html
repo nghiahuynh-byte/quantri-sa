@@ -367,13 +367,13 @@
   </style>
 
   <!-- Load Local CRM Data Bundle & Mappings -->
-  <script src="crm_mapping.js?v=v3.32_20261230_115727"></script>
-  <script src="crm_data.js?v=v3.32_20261230_115727"></script>
+  <script src="crm_mapping.js?v=v3.37_20261230_160000"></script>
+  <script src="crm_data.js?v=v3.37_20261230_160000"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.32_20261230_115727') caches.delete(k); })); }
-        navigator.serviceWorker.register('./sw.js?v=v3.32_20261230_115727').then(reg => { reg.update(); }).catch(() => { });
+        if ('caches' in window) { caches.keys().then(ks => ks.forEach(k => { if (k !== 'sa-crm-cache-v3.37_20261230_160000') caches.delete(k); })); }
+        navigator.serviceWorker.register('./sw.js?v=v3.37_20261230_160000').then(reg => { reg.update(); }).catch(() => { });
       });
     }
   </script>
@@ -450,6 +450,7 @@
               <option value="marketing" class="bg-sa-navyDark text-white">Trưởng Phòng Marketing</option>
               <option value="sales" class="bg-sa-navyDark text-white">Trưởng Phòng Tuyển Sinh</option>
               <option value="branch" class="bg-sa-navyDark text-white">Giám Đốc Chi Nhánh</option>
+              <option value="seo" class="bg-sa-navyDark text-white">Chuyên Viên SEO (Chỉ xem MKT &amp; Phễu)</option>
               <option value="viewonly" class="bg-sa-navyDark text-white">Chế độ Xem (View-Only)</option>
             </select>
           </div>
@@ -692,7 +693,7 @@
             <button onclick="setTimePreset('ALL')" id="preset-ALL"
               class="preset-btn active-preset px-2.5 py-1 rounded bg-sa-navy text-sa-gold font-bold text-[11px] transition">Cả
               năm</button>
-            <button onclick="switchTab('tab-multiyear')"
+            <button id="btnQuickCompareYoY" onclick="switchTab('tab-multiyear')"
               class="px-2.5 py-1 rounded bg-sa-gold/30 hover:bg-sa-gold text-sa-navy border border-sa-gold font-bold text-[11px] transition flex items-center gap-1"
               title="Mở bảng so sánh 3 tháng/tuần liền kề, cùng kỳ 3 năm & tùy chọn ngày">
               ⚖️ So sánh cùng kỳ / liền kề
@@ -727,7 +728,8 @@
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
               </svg>
             </div>
-            <input type="text" id="filterKeyword" oninput="onKeywordSearchChange(this.value)"
+            <input type="search" id="filterKeyword" name="sa_dashboard_search_kw" autocomplete="off" readonly
+              onfocus="this.removeAttribute('readonly')" oninput="onKeywordSearchChange(this.value)"
               placeholder="🔍 Tìm nhanh mọi dữ liệu: Tên HV, SĐT, Khóa học, Cơ sở, TVV, Nguồn, Mã phiếu..."
               class="w-full pl-8 pr-3 py-1 border border-sa-gold/80 rounded text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sa-navy shadow-inner">
           </div>
@@ -878,7 +880,7 @@
             <span class="bg-blue-50 text-sa-navy border border-blue-200 px-2 py-0.5 rounded font-semibold">❄️ Đã đóng
               băng lịch sử 2024 &amp; 2025 (Siêu nhẹ 26 KB)</span>
             <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">✅
-              Đã loại trừ nguồn HAB &amp; OFFLINE ACTIVE ở Lead chăm sóc (Giữ 100% Phiếu thu)</span>
+              Đã loại trừ nguồn HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL) ở Lead chăm sóc (Giữ 100% Phiếu thu)</span>
             <span class="bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded font-semibold">🔄 Đã
               đồng bộ API mới: Khôi phục +4.275 Lead khuyết nhóm ngành năm 2026</span>
           </div>
@@ -932,20 +934,24 @@
         </div>
       </div>
 
-      <!-- Card 3: ROAS -->
+      <!-- Card 3: ROAS Tổng & ROAS Mới -->
       <div id="kpiCardRoas" class="card-sa p-3 relative group flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between text-xs mb-1">
             <span class="font-bold uppercase tracking-wider text-[10.5px] text-sa-navy">Hiệu Suất ROAS</span>
-            <span class="text-[9.5px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold">DT ÷ CP</span>
+            <span class="text-[9.5px] bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Tổng / Mới</span>
           </div>
-          <div id="kpiRoas" class="text-xl font-heading font-bold text-emerald-700">0.0x</div>
-          <div class="text-[10.5px] text-slate-500 mt-1">
-            Thu hồi: <strong id="kpiRoasDesc" class="text-emerald-700 font-bold">0</strong> lần chi phí
+          <div class="flex items-baseline justify-between gap-1">
+            <div id="kpiRoas" class="text-xl font-heading font-bold text-emerald-700">0.00x</div>
+            <div class="text-[11px] font-bold text-sa-navy bg-yellow-100 px-1.5 py-0.5 rounded">Mới: <span id="kpiRoasNew">0.00x</span></div>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1 flex justify-between gap-1">
+            <span>Tổng: <strong id="kpiRoasDesc" class="text-emerald-700 font-bold">0</strong>x</span>
+            <span class="truncate">DT Mới: <strong id="kpiRevNewDesc" class="text-sa-navy font-bold">0</strong></span>
           </div>
         </div>
         <div class="mt-2 pt-1 border-t border-slate-100 text-[9px] text-slate-500 leading-tight">
-          📐 <strong>Logic:</strong> <code>Doanh thu thực đạt ÷ Chi phí MKT</code>
+          📐 <strong>Logic:</strong> Tổng = <code>Tổng DT ÷ CP</code> | Mới = <code>DT Lead tháng ÷ CP</code>
         </div>
       </div>
 
@@ -1121,7 +1127,7 @@
                 Diễn Biến Số Data, Số Học Viên Mới &amp; Tỉ Lệ Chốt (CVR %)
               </h3>
               <p class="text-[11px] text-slate-500">
-                📐 <strong>Logic:</strong> Data hợp lệ (đã trừ HAB &amp; OFFLINE ACTIVE) • Học viên mới (<code>ns = 1</code>) • <code>CVR = Số HV ÷ Số Data</code>
+                📐 <strong>Logic:</strong> Data hợp lệ (đã trừ HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL)) • Học viên mới (<code>ns = 1</code>) • <code>CVR = Số HV ÷ Số Data</code>
               </p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -1151,32 +1157,44 @@
         <!-- PANEL 0: 4 BIỂU ĐỒ XU HƯỚNG KÊNH ADS & MESS (LƯỚI 2x2 TRỰC QUAN TRÊN DESKTOP) -->
         <div id="panelTimeChart_0" class="hidden grid grid-cols-1 xl:grid-cols-2 gap-4">
           <div class="card-sa p-3.5 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded">1. Data Tổng Nguồn</span>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">1. Data Tổng Nguồn</span>
+                <div class="text-[10px] text-slate-500 mt-1">Gồm: Tất cả Kênh Paid + Organic (đã trừ HAB, OFFLINE &amp; GOOGLE ADS TOOL)</div>
+              </div>
               <div id="metaTrendTotalSource" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
             <div class="h-[260px] sm:h-[290px] w-full"><canvas id="chartTrendTotalSource"></canvas></div>
           </div>
 
           <div class="card-sa p-3.5 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded">2. Data Google Ads</span>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">2. Data GOOGLE</span>
+                <div class="text-[10px] text-slate-500 mt-1">Gồm: GOOGLE ADS, NGOÀI, CHATBOX, BẠN BÈ, SHOPING, MÃ, VIỆT KIỀU</div>
+              </div>
               <div id="metaTrendGoogle" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
             <div class="h-[260px] sm:h-[290px] w-full"><canvas id="chartTrendGoogle"></canvas></div>
           </div>
 
           <div class="card-sa p-3.5 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded">3. Data Facebook Ads</span>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">3. Data FACEBOOK</span>
+                <div class="text-[10px] text-slate-500 mt-1">Gồm: FACEBOOK ADS (MESSENGER), NGƯỠNG, REMARKETING</div>
+              </div>
               <div id="metaTrendFacebook" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
             <div class="h-[260px] sm:h-[290px] w-full"><canvas id="chartTrendFacebook"></canvas></div>
           </div>
 
           <div class="card-sa p-3.5 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded">4. Tin Nhắn Mess Facebook</span>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="bg-sa-navy text-sa-gold font-heading font-bold text-xs uppercase px-3 py-1 rounded inline-block">4. Tin Nhắn Mess FACEBOOK</span>
+                <div class="text-[10px] text-slate-500 mt-1">Tổng Mess Facebook từ Sheet CP Nguồn (đối chiếu Giá/Mess &amp; tỷ lệ SĐT/Mess)</div>
+              </div>
               <div id="metaTrendMessFb" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-700"></div>
             </div>
             <div class="h-[260px] sm:h-[290px] w-full"><canvas id="chartTrendMessFb"></canvas></div>
@@ -1320,13 +1338,16 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
-            <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer"
-              onclick="setSingleSourceGroupFilter('FACEBOOK')" title="Bấm để lọc Facebook Ads">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-white">📘 Facebook Ads</span>
-                <span id="chFbRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
+            <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer flex flex-col justify-between"
+              onclick="setSingleSourceGroupFilter('FACEBOOK')" title="Bấm để lọc kênh FACEBOOK">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-0.5">
+                  <span class="font-bold text-white uppercase">📘 FACEBOOK</span>
+                  <span id="chFbRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
+                </div>
+                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: FACEBOOK ADS (MESSENGER), NGƯỠNG, REMARKETING</div>
+                <div id="chFbRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
-              <div id="chFbRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               <div class="text-[11px] text-slate-300 mt-1 space-y-0.5">
                 <div class="flex justify-between"><span>Doanh thu:</span><strong id="chFbRev" class="text-white">0</strong></div>
                 <div class="flex justify-between"><span>Chi phí:</span><strong id="chFbCost" class="text-slate-200">0</strong></div>
@@ -1334,13 +1355,16 @@
               </div>
             </div>
 
-            <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer"
-              onclick="setSingleSourceGroupFilter('GOOGLE')" title="Bấm để lọc Google Ads">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-white">📕 Google &amp; Search</span>
-                <span id="chGgRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
+            <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer flex flex-col justify-between"
+              onclick="setSingleSourceGroupFilter('GOOGLE')" title="Bấm để lọc kênh GOOGLE">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-0.5">
+                  <span class="font-bold text-white uppercase">📕 GOOGLE</span>
+                  <span id="chGgRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
+                </div>
+                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: GOOGLE ADS, NGOÀI, CHATBOX, BẠN BÈ, SHOPING, MÃ, VIỆT KIỀU</div>
+                <div id="chGgRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
-              <div id="chGgRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               <div class="text-[11px] text-slate-300 mt-1 space-y-0.5">
                 <div class="flex justify-between"><span>Doanh thu:</span><strong id="chGgRev" class="text-white">0</strong></div>
                 <div class="flex justify-between"><span>Chi phí:</span><strong id="chGgCost" class="text-slate-200">0</strong></div>
@@ -1348,13 +1372,16 @@
               </div>
             </div>
 
-            <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer"
-              onclick="setSingleSourceGroupFilter('TIKTOK')" title="Bấm để lọc TikTok Ads">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-white">🎵 TikTok Ads</span>
-                <span id="chTkRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
+            <div class="bg-white/10 rounded-lg p-3 border border-white/15 hover:border-sa-gold transition cursor-pointer flex flex-col justify-between"
+              onclick="setSingleSourceGroupFilter('TIKTOK')" title="Bấm để lọc kênh TIKTOK">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-0.5">
+                  <span class="font-bold text-white uppercase">🎵 TIKTOK</span>
+                  <span id="chTkRatio" class="text-[10px] bg-white/15 text-sa-gold px-1.5 py-0.5 rounded font-bold">CP/DT: 0%</span>
+                </div>
+                <div class="text-[10px] text-slate-300/90 leading-tight mb-1.5">Gồm: TIKTOK (Quảng cáo &amp; Lead kênh TikTok)</div>
+                <div id="chTkRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
-              <div id="chTkRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               <div class="text-[11px] text-slate-300 mt-1 space-y-0.5">
                 <div class="flex justify-between"><span>Doanh thu:</span><strong id="chTkRev" class="text-white">0</strong></div>
                 <div class="flex justify-between"><span>Chi phí:</span><strong id="chTkCost" class="text-slate-200">0</strong></div>
@@ -1362,13 +1389,16 @@
               </div>
             </div>
 
-            <div class="bg-sa-gold/15 rounded-lg p-3 border-2 border-sa-gold cursor-pointer"
+            <div class="bg-sa-gold/15 rounded-lg p-3 border-2 border-sa-gold cursor-pointer flex flex-col justify-between"
               onclick="clearMulti('source')" title="Bấm để xem tổng tất cả kênh">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-sa-gold uppercase">🌐 Toàn Hệ Thống</span>
-                <span id="chTotRatio" class="text-[10px] bg-sa-gold text-sa-navy px-1.5 py-0.5 rounded font-black">CP/DT: 0%</span>
+              <div>
+                <div class="flex items-center justify-between text-xs mb-0.5">
+                  <span class="font-bold text-sa-gold uppercase">🌐 TOÀN HỆ THỐNG</span>
+                  <span id="chTotRatio" class="text-[10px] bg-sa-gold text-sa-navy px-1.5 py-0.5 rounded font-black">CP/DT: 0%</span>
+                </div>
+                <div class="text-[10px] text-slate-200/90 leading-tight mb-1.5">Tổng Kênh Paid + Organic (Lead đã trừ HAB, OFFLINE &amp; GOOGLE ADS TOOL)</div>
+                <div id="chTotRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               </div>
-              <div id="chTotRoas" class="text-base font-heading font-bold text-sa-gold">ROAS 0.0x</div>
               <div class="text-[11px] text-slate-200 mt-1 space-y-0.5">
                 <div class="flex justify-between"><span>Tổng DT:</span><strong id="chTotRev" class="text-white">0</strong></div>
                 <div class="flex justify-between"><span>Tổng CP:</span><strong id="chTotCost" class="text-sa-gold">0</strong></div>
@@ -1802,47 +1832,52 @@
     <!-- ========================================================================= -->
     <section id="tab-channel" class="tab-content hidden space-y-5">
 
-      <!-- 3.1 Phễu Chuyển Đổi Tuyển Sinh 5 Bước Toàn Hệ Thống (Đưa lên đầu tiên) -->
+      <!-- 3.1 Phễu Chuyển Đổi Tuyển Sinh 4 Bước Toàn Hệ Thống -->
       <div id="tab-funnel" class="card-sa p-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
           <div>
             <h2 class="text-base font-heading font-bold text-sa-navy uppercase">
-              🎯 Phễu Chuyển Đổi Tuyển Sinh Toàn Hệ Thống (5 Bước)
+              🎯 Phễu Chuyển Đổi Tuyển Sinh Toàn Hệ Thống (4 Bước)
             </h2>
-            <p class="text-[11px] text-slate-500">📐 <strong>Logic phễu:</strong> Tổng Lead Tiếp Nhận (đã trừ HAB &amp; OFFLINE ACTIVE) ➔ Đã Tư Vấn ➔ Đặt Lịch Hẹn ➔ Khách Đến Trường ➔ Học Viên Nhập Học.</p>
+            <p class="text-[11px] text-slate-500">📐 <strong>Logic phễu:</strong> Tổng Lead Tiếp Nhận (đã trừ HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL)) ➔ Đã Tư Vấn ➔ Đặt Lịch Hẹn ➔ Học Viên Nhập Học.</p>
           </div>
         </div>
-        <div id="funnelVisualContainer" class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center"></div>
+        <div id="funnelVisualContainer" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center"></div>
         <div class="hidden"><span id="sourceYearTitle">2026</span><table><tbody id="tblSourcesBody"></tbody></table></div>
       </div>
 
-      <!-- 3.2 Bảng Chính: Hiệu Quả Chuyển Đổi & Doanh Thu Theo Kênh Nguồn -->
+      <!-- 3.2 Bảng Chính: Hiệu Quả Chuyển Đổi & Doanh Thu Theo Kênh Nguồn (Kênh Lớn -> Nguồn Nhỏ) -->
       <div class="card-sa p-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
           <div>
             <h2 class="text-base font-heading font-bold text-sa-navy uppercase">
-              📊 Hiệu Quả Chuyển Đổi &amp; Doanh Thu Theo Kênh Nguồn
+              📊 Hiệu Quả Chuyển Đổi &amp; Doanh Thu Theo Kênh Nguồn (Tổng Kênh Lớn &amp; Chi Tiết Nguồn Nhỏ)
             </h2>
-            <p class="text-[11px] text-slate-500">📐 Đối soát Lead chăm sóc hợp lệ và Doanh thu thực thu theo từng nguồn tiếp thị (VNĐ đầy đủ đến hàng đơn vị). Bấm tiêu đề cột để sắp xếp.</p>
+            <p class="text-[11px] text-slate-500">📐 Gom 2 nhóm <strong>Trả Phí (Paid)</strong> &amp; <strong>Không Tốn Phí (Organic)</strong>. Bấm nút <strong>▸</strong> ở từng Kênh lớn (hoặc bấm <em>Mở hết nguồn nhỏ</em>) để xem tổng hợp chi tiết từng nguồn gốc CRM.</p>
           </div>
-          <button onclick="exportTableToExcel('tblChannelDeepDive', 'Hieu_Qua_Kenh_Tiep_Thi')"
-            class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition no-print">
-            📥 Xuất Excel Kênh Nguồn
-          </button>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btnToggleAllSubSources" onclick="toggleAllChannelSubSources()"
+              class="bg-sa-navy/10 hover:bg-sa-navy hover:text-sa-gold text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-sa-navy/30 transition">
+              📂 Mở hết nguồn nhỏ
+            </button>
+            <button onclick="exportTableToExcel('tblChannelDeepDive', 'Hieu_Qua_Kenh_Tiep_Thi')"
+              class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition">
+              📥 Xuất Excel Kênh Nguồn
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
           <table id="tblChannelDeepDive" class="min-w-full text-xs text-left divide-y divide-slate-200">
             <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase tracking-wider select-none cursor-pointer">
               <tr>
-                <th onclick="sortTable('tblChannelDeepDive', 0, false)" class="py-2.5 px-3">Kênh Nguồn <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 1, true)" class="py-2.5 px-2 text-right">Tổng Lead <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 2, true)" class="py-2.5 px-2 text-right">Tỷ Trọng (%) <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 3, true)" class="py-2.5 px-2 text-right">Đã Tư Vấn <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 4, true)" class="py-2.5 px-2 text-right">Đến Trường <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 5, true)" class="py-2.5 px-2 text-right">HV Chốt <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 6, true)" class="py-2.5 px-2 text-right">Tỉ Lệ Chốt (%) <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 7, true)" class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu (VNĐ) <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblChannelDeepDive', 8, true)" class="py-2.5 px-2 text-right">DT / 1 Lead <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('source')" class="py-2.5 px-3">Kênh Lớn / Nguồn Nhỏ <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('leads')" class="py-2.5 px-2 text-right">Tổng Lead <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('leads')" class="py-2.5 px-2 text-right">Tỷ Trọng (%) <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('cared')" class="py-2.5 px-2 text-right">Đã Tư Vấn <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('closed')" class="py-2.5 px-2 text-right">HV Chốt <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('cvr')" class="py-2.5 px-2 text-right">Tỉ Lệ Chốt (%) <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('rev')" class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu (VNĐ) <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortChannelDeepDive('rpl')" class="py-2.5 px-2 text-right">DT / 1 Lead <span class="sort-arrow">⇅</span></th>
               </tr>
             </thead>
             <tbody id="tblChannelDeepDiveBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700"></tbody>
@@ -1880,9 +1915,9 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div>
               <h3 class="text-sm font-heading font-bold text-sa-navy uppercase">
-                Chi Phí Thực Chi Từng Kênh (FB / GG / TikTok) &amp; Chuyển Đổi Mess FB Sang SĐT (<span id="lblChannelMessRoiYear">2026</span>)
+                Chi Phí Thực Chi Từng Kênh (FACEBOOK / GOOGLE / TIKTOK) &amp; Chuyển Đổi Mess FB Sang SĐT (<span id="lblChannelMessRoiYear">2026</span>)
               </h3>
-              <p class="text-[11px] text-slate-500">📐 <code>Giá 1 Mess = Chi phí FB ÷ Số Mess</code> • <code>Tỷ lệ xin SĐT = Lead FB ÷ Số Mess</code> • <code>CPL = Chi phí Kênh ÷ Lead Kênh</code></p>
+              <p class="text-[11px] text-slate-500">📐 <code>Giá 1 Mess = CP FB ÷ Số Mess</code> • <code>% Xin SĐT = Lead FB ÷ Số Mess</code> • <code>CPL = CP Kênh ÷ Lead Kênh</code> | <strong>Phạm vi nguồn:</strong> FACEBOOK (Messenger, Ngưỡng, Remarketing) • GOOGLE (Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều) • TIKTOK.</p>
             </div>
             <button onclick="exportTableToExcel('tblChannelMessRoi', 'Doi_Soat_CP_Nguon_Mess_Sang_Lead_CRM')"
               class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition no-print">
@@ -1969,7 +2004,6 @@
                   <th class="py-2.5 px-2 text-right">Tỷ Trọng (%)</th>
                   <th class="py-2.5 px-2 text-right">Nghe Máy (%)</th>
                   <th class="py-2.5 px-2 text-right">Hẹn Đến</th>
-                  <th class="py-2.5 px-2 text-right">Đến Trường</th>
                   <th class="py-2.5 px-2 text-right">HV Chốt</th>
                   <th class="py-2.5 px-2 text-right">Tỉ Lệ Chốt (%)</th>
                   <th class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu (VNĐ)</th>
@@ -2000,7 +2034,6 @@
                   <th class="py-2.5 px-2 text-right">Tổng Lead</th>
                   <th class="py-2.5 px-2 text-right">Tỷ Trọng (%)</th>
                   <th class="py-2.5 px-2 text-right">Nghe Máy (%)</th>
-                  <th class="py-2.5 px-2 text-right">Đến Trường</th>
                   <th class="py-2.5 px-2 text-right">HV Chốt</th>
                   <th class="py-2.5 px-2 text-right">Tỉ Lệ Chốt (%)</th>
                   <th class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu (VNĐ)</th>
@@ -2064,9 +2097,9 @@
           <div class="text-[10.5px] text-slate-500 mt-0.5">Lead tiếp nhận chăm sóc</div>
         </div>
         <div class="card-sa p-3.5">
-          <div class="text-[11px] text-sa-navy font-bold uppercase">Khách Đến Trường</div>
+          <div class="text-[11px] text-sa-navy font-bold uppercase">Đặt Lịch Hẹn</div>
           <div id="lblTotalSaleArrived" class="text-xl font-heading font-bold text-emerald-700 mt-1">0</div>
-          <div id="lblArrivedRate" class="text-[10.5px] text-emerald-700 font-semibold mt-0.5">0% trên tổng lead</div>
+          <div id="lblArrivedRate" class="text-[10.5px] text-emerald-700 font-semibold mt-0.5">0% đặt hẹn / tổng lead</div>
         </div>
         <div class="card-sa p-3.5">
           <div class="text-[11px] text-sa-navy font-bold uppercase">Tổng Học Viên Chốt</div>
@@ -2100,12 +2133,11 @@
                 <th onclick="sortTable('tblSalesLeaderboard', 3, true)" class="py-2.5 px-2 text-right">Đã Gọi <span class="sort-arrow">⇅</span></th>
                 <th onclick="sortTable('tblSalesLeaderboard', 4, true)" class="py-2.5 px-2 text-right" title="Cuộc gọi nghe máy ÷ Tổng cuộc gọi">Nghe Máy (%) <span class="sort-arrow">⇅</span></th>
                 <th onclick="sortTable('tblSalesLeaderboard', 5, true)" class="py-2.5 px-2 text-right">Hẹn Đến <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblSalesLeaderboard', 6, true)" class="py-2.5 px-2 text-right">Đến Trường <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblSalesLeaderboard', 7, true)" class="py-2.5 px-2 text-right">HV Chốt <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblSalesLeaderboard', 8, true)" class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Tổng Doanh Thu <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblSalesLeaderboard', 9, true)" class="py-2.5 px-2 text-right">DT / 1 HV <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblSalesLeaderboard', 10, true)" class="py-2.5 px-2 text-right">CVR (%) <span class="sort-arrow">⇅</span></th>
-                <th onclick="sortTable('tblSalesLeaderboard', 11, false)" class="py-2.5 px-3 text-center">Đề Xuất Chia Lead <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblSalesLeaderboard', 6, true)" class="py-2.5 px-2 text-right">HV Chốt <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblSalesLeaderboard', 7, true)" class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Tổng Doanh Thu <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblSalesLeaderboard', 8, true)" class="py-2.5 px-2 text-right">DT / 1 HV <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblSalesLeaderboard', 9, true)" class="py-2.5 px-2 text-right">CVR (%) <span class="sort-arrow">⇅</span></th>
+                <th onclick="sortTable('tblSalesLeaderboard', 10, false)" class="py-2.5 px-3 text-center">Đề Xuất Chia Lead <span class="sort-arrow">⇅</span></th>
               </tr>
             </thead>
             <tbody id="tblSalesLeaderboardBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700"></tbody>
@@ -2143,7 +2175,6 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <span class="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">Đã hẹn: <strong id="lblHotLeadsUnpaidTotal">0 lead</strong></span>
-              <span class="px-2.5 py-1 rounded bg-yellow-50 border border-sa-gold/60 text-xs font-bold text-amber-900">Đã đến trường: <strong id="lblHotLeadsArrivedUnpaid">0 khách</strong></span>
               <button onclick="exportTableToExcel('tblHotLeadsUnpaid', 'Danh_Sach_Lead_Nong_Da_Hen_Lich_Chua_Dong_Tien')"
                 class="bg-slate-100 hover:bg-slate-200 text-sa-navy text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 transition">
                 📥 Xuất Excel
@@ -2247,9 +2278,9 @@
           <div id="tab-insights" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div class="card-sa p-3">
-                <div class="text-[10.5px] font-bold text-sa-navy uppercase">Rơi Rụng Sau Khi Đến Trường</div>
+                <div class="text-[10.5px] font-bold text-sa-navy uppercase">Rơi Rụng Sau Khi Đặt Hẹn</div>
                 <div id="insShowupLeakRate" class="text-lg font-heading font-bold text-amber-700 mt-0.5">0%</div>
-                <div id="insShowupLeakDetail" class="text-[11px] text-slate-500">0 khách đến chưa chốt</div>
+                <div id="insShowupLeakDetail" class="text-[11px] text-slate-500">0 khách hẹn chưa chốt</div>
               </div>
               <div class="card-sa p-3">
                 <div class="text-[10.5px] font-bold text-sa-navy uppercase">Tỷ Trọng Doanh Thu Đa Khóa</div>
@@ -2270,18 +2301,18 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div class="card-sa p-4 lg:col-span-2">
-                <h3 class="font-heading font-bold text-sa-navy text-sm uppercase">🎯 Ma Trận Điểm Nghẽn Phễu Theo Cơ Sở (Telesale Hẹn vs. Direct Sale Chốt)</h3>
-                <p class="text-[11px] text-slate-500 mb-3">📐 Tách rõ tỷ lệ khách đến trường (Telesale) và tỷ lệ chốt tại trường (Direct Sale cơ sở).</p>
+                <h3 class="font-heading font-bold text-sa-navy text-sm uppercase">🎯 Ma Trận Điểm Nghẽn Phễu Theo Cơ Sở (Telesale Hẹn vs. Chốt Nhập Học)</h3>
+                <p class="text-[11px] text-slate-500 mb-3">📐 Tách rõ tỷ lệ đặt lịch hẹn (Telesale) và tỷ lệ chốt nhập học trên số hẹn theo từng cơ sở.</p>
                 <div class="overflow-x-auto custom-scrollbar border border-sa-borderGray rounded-lg">
                   <table class="min-w-full text-xs text-left divide-y divide-slate-200">
                     <thead class="bg-sa-navy text-white font-heading font-bold text-[11px] uppercase">
                       <tr>
                         <th class="py-2.5 px-3">Cơ Sở</th>
                         <th class="py-2.5 px-2 text-right">Tổng Lead</th>
-                        <th class="py-2.5 px-2 text-right">Đến Trường</th>
-                        <th class="py-2.5 px-2 text-right">% Đến Trường</th>
+                        <th class="py-2.5 px-2 text-right">Đặt Lịch Hẹn</th>
+                        <th class="py-2.5 px-2 text-right">% Hẹn</th>
                         <th class="py-2.5 px-2 text-right">HV Chốt</th>
-                        <th class="py-2.5 px-2 text-right">Chốt / Đến</th>
+                        <th class="py-2.5 px-2 text-right">Chốt / Hẹn</th>
                         <th class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu</th>
                         <th class="py-2.5 px-3">Chẩn Đoán</th>
                       </tr>
@@ -2327,10 +2358,9 @@
                 <tr>
                   <th onclick="sortTable('tblGeoDistribution', 0, false)" class="py-2.5 px-3">Cơ Sở <span class="sort-arrow">⇅</span></th>
                   <th onclick="sortTable('tblGeoDistribution', 1, true)" class="py-2.5 px-2 text-right">Lead <span class="sort-arrow">⇅</span></th>
-                  <th onclick="sortTable('tblGeoDistribution', 2, true)" class="py-2.5 px-2 text-right">Đến Trường <span class="sort-arrow">⇅</span></th>
-                  <th onclick="sortTable('tblGeoDistribution', 3, true)" class="py-2.5 px-2 text-right">HV Chốt <span class="sort-arrow">⇅</span></th>
-                  <th onclick="sortTable('tblGeoDistribution', 4, true)" class="py-2.5 px-2 text-right">CVR (%) <span class="sort-arrow">⇅</span></th>
-                  <th onclick="sortTable('tblGeoDistribution', 5, true)" class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu (VNĐ) <span class="sort-arrow">⇅</span></th>
+                  <th onclick="sortTable('tblGeoDistribution', 2, true)" class="py-2.5 px-2 text-right">HV Chốt <span class="sort-arrow">⇅</span></th>
+                  <th onclick="sortTable('tblGeoDistribution', 3, true)" class="py-2.5 px-2 text-right">CVR (%) <span class="sort-arrow">⇅</span></th>
+                  <th onclick="sortTable('tblGeoDistribution', 4, true)" class="py-2.5 px-3 text-right bg-sa-navyDark text-sa-gold">Doanh Thu (VNĐ) <span class="sort-arrow">⇅</span></th>
                 </tr>
               </thead>
               <tbody id="tblGeoDistributionBody" class="divide-y divide-slate-100 bg-white font-medium text-slate-700"></tbody>
@@ -2771,11 +2801,12 @@
               onchange="renderTargetInputs(document.getElementById('modalTargetYear').value)"
               class="w-full text-xs font-bold border border-slate-300 rounded px-3 py-1.5 text-sa-navy bg-slate-50 focus:outline-none focus:border-sa-navy">
               <option value="ALL">🌐 Toàn hệ thống (Tổng các cơ sở)</option>
-              <option value="Hồ Chí Minh">📍 Cơ sở Hồ Chí Minh</option>
-              <option value="HCM - Quận 10">📍 Cơ sở HCM - Quận 10</option>
-              <option value="Đà Nẵng">📍 Cơ sở Đà Nẵng</option>
-              <option value="Cần Thơ">📍 Cơ sở Cần Thơ</option>
-              <option value="Cầu Giấy">📍 Cơ sở Cầu Giấy (Hà Nội)</option>
+              <option value="Hồ Chí Minh Tân Phú">📍 Hồ Chí Minh Tân Phú</option>
+              <option value="HCM - Quận 10">📍 HCM - Quận 10</option>
+              <option value="Hà Nội">📍 Hà Nội</option>
+              <option value="Cần Thơ">📍 Cần Thơ</option>
+              <option value="Đà Nẵng">📍 Đà Nẵng</option>
+              <option value="Chi Nhánh">📍 Chi Nhánh (Các chi nhánh khác)</option>
             </select>
           </div>
         </div>
@@ -3041,6 +3072,7 @@
                 <option value="marketing">Trưởng Phòng / Quản Lý Marketing</option>
                 <option value="sales">Trưởng Phòng / Quản Lý Tuyển Sinh (Sale)</option>
                 <option value="branch">Giám Đốc Chi Nhánh</option>
+                <option value="seo">Chuyên Viên SEO (Chỉ xem MKT &amp; Phễu)</option>
                 <option value="viewonly">Chế độ Xem (View-Only)</option>
                 <option value="admin">Ban Giám Đốc (Super Admin)</option>
               </select>
@@ -3050,11 +3082,12 @@
               <select id="newBranchScope"
                 class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-sa-navy">
                 <option value="ALL">🌐 Toàn Hệ Thống (Tất cả cơ sở)</option>
-                <option value="Hồ Chí Minh">📍 Cơ sở Hồ Chí Minh</option>
-                <option value="HCM - Quận 10">📍 Cơ sở HCM - Quận 10</option>
-                <option value="Đà Nẵng">📍 Cơ sở Đà Nẵng</option>
-                <option value="Cần Thơ">📍 Cơ sở Cần Thơ</option>
-                <option value="Cầu Giấy">📍 Cơ sở Hà Nội (Cầu Giấy)</option>
+                <option value="Hồ Chí Minh Tân Phú">📍 Hồ Chí Minh Tân Phú</option>
+                <option value="HCM - Quận 10">📍 HCM - Quận 10</option>
+                <option value="Hà Nội">📍 Hà Nội</option>
+                <option value="Cần Thơ">📍 Cần Thơ</option>
+                <option value="Đà Nẵng">📍 Đà Nẵng</option>
+                <option value="Chi Nhánh">📍 Chi Nhánh (Các chi nhánh khác)</option>
               </select>
             </div>
           </div>
@@ -3172,7 +3205,7 @@
             sẽ tự động:</div>
           <ul class="space-y-1 text-[11px] text-slate-700 list-disc list-inside">
             <li>Kéo toàn bộ <strong>Phiếu thu mới</strong> &amp; <strong>Lead chăm sóc mới</strong> (tự động loại trừ
-              <code>HAB</code> &amp; <code>OFFLINE ACTIVE</code>) từ API CRM.
+              <code>HAB</code>, <code>OFFLINE ACTIVE</code> &amp; <code>GOOGLE ADS (TOOL)</code>) từ API CRM.
             </li>
             <li>Tải bảng <strong>Chi phí Marketing &amp; Số lượt Tin nhắn (Mess)</strong> mới nhất từ Google Sheet
               <code>CP Nguồn</code>.
@@ -3566,20 +3599,28 @@
 
     function getStoredBranchTargets(year, branch) {
       if (!branch || branch === 'ALL') return getStoredTargets(year);
-      const key = `SA_BRANCH_TARGETS_${year}_${branch}`;
-      const stored = localStorage.getItem(key);
-      if (stored) {
-        try { return JSON.parse(stored); } catch (e) { }
+      const normB = (typeof normalizeBranchName === 'function') ? normalizeBranchName(branch) : branch;
+      const legacyAlias = normB === 'Hồ Chí Minh Tân Phú' ? 'Hồ Chí Minh' : (normB === 'Hà Nội' ? 'Cầu Giấy' : null);
+      const candidates = [normB, branch, legacyAlias].filter((v, idx, a) => v && a.indexOf(v) === idx);
+      for (const bKey of candidates) {
+        const stored = localStorage.getItem(`SA_BRANCH_TARGETS_${year}_${bKey}`);
+        if (stored) {
+          try { return JSON.parse(stored); } catch (e) { }
+        }
       }
       if (window.CRM_DASHBOARD_DATA && window.CRM_DASHBOARD_DATA.CloudConfig && window.CRM_DASHBOARD_DATA.CloudConfig.BranchTargetsByYear) {
         const byYr = window.CRM_DASHBOARD_DATA.CloudConfig.BranchTargetsByYear[year];
-        if (byYr && byYr[branch]) return byYr[branch];
+        if (byYr) {
+          for (const bKey of candidates) {
+            if (byYr[bKey]) return byYr[bKey];
+          }
+        }
       }
       return null;
     }
 
     function getAllBranchTargetsByYear() {
-      const branchesList = ['Hồ Chí Minh', 'HCM - Quận 10', 'Đà Nẵng', 'Cần Thơ', 'Cầu Giấy'];
+      const branchesList = ['Hồ Chí Minh Tân Phú', 'HCM - Quận 10', 'Hà Nội', 'Cần Thơ', 'Đà Nẵng', 'Chi Nhánh'];
       const res = {};
       ['2024', '2025', '2026', '2027'].forEach(yr => {
         res[yr] = {};
@@ -3628,7 +3669,8 @@
       { username: 'tinhnguyen@diemnhan.vn', password: 'DiemNhan123@@', name: 'Tình Nguyễn', role: 'sales', roleTitle: 'Quản Lý Tuyển Sinh (Sale)', branchScope: 'ALL' },
       { username: 'thuyntt@diemnhan.vn', password: 'DiemNhan123@@', name: 'Thủy Nguyễn', role: 'sales', roleTitle: 'Chuyên Viên Quản Trị Sale', branchScope: 'ALL' },
       { username: 'ngocanhle@diemnhan.vn', password: 'DiemNhan123@@', name: 'Ngọc Ánh Lê', role: 'branch', roleTitle: 'Quản Lý Vận Hành Cơ Sở', branchScope: 'ALL' },
-      { username: 'thomnt@diemnhan.vn', password: 'DiemNhan123@@', name: 'Thơm Nguyễn', role: 'viewonly', roleTitle: 'Kiểm Soát Nội Bộ / Kế Toán', branchScope: 'ALL' }
+      { username: 'thomnt@diemnhan.vn', password: 'DiemNhan123@@', name: 'Thơm Nguyễn', role: 'viewonly', roleTitle: 'Kiểm Soát Nội Bộ / Kế Toán', branchScope: 'ALL' },
+      { username: 'seo', password: 'DiemNhan123@@', name: 'Đội Ngũ SEO', role: 'seo', roleTitle: 'Chuyên Viên SEO (Chỉ xem MKT & Phễu)', branchScope: 'ALL' }
     ];
 
     const ROLE_TITLES_MAP = {
@@ -3636,6 +3678,7 @@
       'marketing': 'Trưởng Phòng / Quản Lý Marketing',
       'sales': 'Trưởng Phòng / Quản Lý Tuyển Sinh',
       'branch': 'Giám Đốc Chi Nhánh',
+      'seo': 'Chuyên Viên SEO (Chỉ xem MKT & Phễu)',
       'viewonly': 'Chế độ Xem (View-Only)'
     };
 
@@ -3644,6 +3687,7 @@
       marketing: { title: 'Trưởng Phòng / Quản Lý Marketing', viewRevenue: true, viewCost: true, viewFunnel: true, viewSales: false, viewCourse: true, editTarget: false },
       sales: { title: 'Trưởng Phòng Tuyển Sinh / Salecare', viewRevenue: true, viewCost: false, viewFunnel: true, viewSales: true, viewCourse: true, editTarget: false },
       branch: { title: 'Giám Đốc Chi Nhánh / Vận Hành', viewRevenue: true, viewCost: false, viewFunnel: true, viewSales: true, viewCourse: true, editTarget: false },
+      seo: { title: 'Chuyên Viên SEO (Chỉ xem MKT & Phễu)', viewRevenue: false, viewCost: false, viewFunnel: true, viewSales: false, viewCourse: false, editTarget: false, onlyTabChannel: true },
       viewonly: { title: 'Kiểm Soát Nội Bộ / Kế Toán (View-Only)', viewRevenue: true, viewCost: true, viewFunnel: true, viewSales: true, viewCourse: true, editTarget: false }
     };
 
@@ -3654,6 +3698,7 @@
           const parsed = JSON.parse(stored);
           if (parsed && parsed.admin) {
             parsed.admin = { ...DEFAULT_ROLE_PERMISSIONS.admin };
+            if (!parsed.seo) parsed.seo = { ...DEFAULT_ROLE_PERMISSIONS.seo };
             return parsed;
           }
         } catch (e) { }
@@ -3695,10 +3740,23 @@
       if (typeof syncCloudConfigToGitHub === 'function') syncCloudConfigToGitHub(true);
     }
 
+    const FORCE_LOGOUT_EPOCH = 'v3.34_20261229_1705';
+
     function checkAuthSession() {
       const accounts = getAccountsList();
-      const sessionStr = sessionStorage.getItem('SA_CURRENT_USER') || localStorage.getItem('SA_CURRENT_USER');
       const overlay = document.getElementById('loginGateOverlay');
+      // Force logout all currently logged-in sessions when epoch advances
+      if (localStorage.getItem('SA_AUTH_EPOCH') !== FORCE_LOGOUT_EPOCH) {
+        sessionStorage.removeItem('SA_CURRENT_USER');
+        localStorage.removeItem('SA_CURRENT_USER');
+        localStorage.removeItem('SA_SAVED_FILTER_PRESET');
+        localStorage.setItem('SA_AUTH_EPOCH', FORCE_LOGOUT_EPOCH);
+        window.CURRENT_USER = null;
+        if (overlay) overlay.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        return false;
+      }
+      const sessionStr = sessionStorage.getItem('SA_CURRENT_USER') || localStorage.getItem('SA_CURRENT_USER');
       if (sessionStr) {
         try {
           const savedUser = JSON.parse(sessionStr);
@@ -3783,7 +3841,7 @@
 
       try { updateUserBadge(matched); } catch (e) { console.error(e); }
       try { applyRoleRestrictions(); } catch (e) { console.error(e); }
-      try { renderDashboard(); } catch (e) { console.error(e); }
+      try { applyCleanDefaultThisMonthFilter(); } catch (e) { console.error(e); }
     }
 
     function handleLogout() {
@@ -3863,16 +3921,18 @@
         else kpiRev.classList.add('hidden');
       }
 
+      const isSeoOnly = (currentRole === 'seo' || !!activePerm.onlyTabChannel);
       const tabPermMap = {
-        'nav-tab-channel': activePerm.viewFunnel,
-        'nav-tab-funnel': activePerm.viewFunnel,
-        'nav-tab-sales': activePerm.viewSales,
-        'nav-tab-cash': activePerm.viewRevenue,
-        'nav-tab-course': activePerm.viewCourse,
-        'nav-tab-demo': activePerm.viewCourse,
-        'nav-tab-insights': activePerm.viewCourse,
-        'nav-tab-multiyear': activePerm.viewRevenue,
-        'nav-tab-data': activePerm.viewRevenue
+        'nav-tab-pnl': !isSeoOnly,
+        'nav-tab-channel': activePerm.viewFunnel || isSeoOnly,
+        'nav-tab-funnel': activePerm.viewFunnel || isSeoOnly,
+        'nav-tab-sales': !isSeoOnly && activePerm.viewSales,
+        'nav-tab-cash': !isSeoOnly && activePerm.viewRevenue,
+        'nav-tab-course': !isSeoOnly && activePerm.viewCourse,
+        'nav-tab-demo': !isSeoOnly && activePerm.viewCourse,
+        'nav-tab-insights': !isSeoOnly && activePerm.viewCourse,
+        'nav-tab-multiyear': !isSeoOnly && activePerm.viewRevenue,
+        'nav-tab-data': !isSeoOnly && activePerm.viewRevenue
       };
       Object.entries(tabPermMap).forEach(([navId, allowed]) => {
         const btn = document.getElementById(navId);
@@ -3882,13 +3942,26 @@
         }
       });
 
+      // Hide executive header tools for SEO-only role (strictly Tab 3: Marketing & Phễu)
+      ['btnHeaderExecBriefing', 'btnHeaderGlobalSearch', 'btnHeaderToolsMenu', 'btnQuickCompareYoY'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (isSeoOnly) el.classList.add('hidden');
+          else el.classList.remove('hidden');
+        }
+      });
+      if (isSeoOnly && typeof switchTab === 'function') {
+        switchTab('tab-channel');
+      }
+
       // 5. Enforce Branch Scope if the logged-in user is assigned to a specific branch
       if (loggedUser && loggedUser.branchScope && loggedUser.branchScope !== 'ALL' && !isSuperAdminAccount) {
         if (typeof filterState !== 'undefined') {
-          filterState.branches = [loggedUser.branchScope];
+          const normScope = (typeof normalizeBranchName === 'function') ? normalizeBranchName(loggedUser.branchScope) : loggedUser.branchScope;
+          filterState.branches = [normScope];
           const btnBranch = document.getElementById('btnFilter_branch');
           const lblBranch = document.getElementById('lblFilter_branch');
-          if (lblBranch) lblBranch.textContent = '🔒 ' + loggedUser.branchScope;
+          if (lblBranch) lblBranch.textContent = '🔒 ' + normScope;
           if (btnBranch) {
             btnBranch.disabled = true;
             btnBranch.classList.add('bg-amber-50', 'border-amber-400', 'cursor-not-allowed');
@@ -3932,18 +4005,19 @@
 
       const branchOptions = [
         { val: 'ALL', label: '🌐 Toàn Hệ Thống (Tất cả)' },
-        { val: 'Hồ Chí Minh', label: '📍 Cơ sở Hồ Chí Minh' },
-        { val: 'HCM - Quận 10', label: '📍 Cơ sở HCM - Quận 10' },
-        { val: 'Đà Nẵng', label: '📍 Cơ sở Đà Nẵng' },
-        { val: 'Cần Thơ', label: '📍 Cơ sở Cần Thơ' },
-        { val: 'Cầu Giấy', label: '📍 Cơ sở Hà Nội (Cầu Giấy)' }
+        { val: 'Hồ Chí Minh Tân Phú', label: '📍 Hồ Chí Minh Tân Phú' },
+        { val: 'HCM - Quận 10', label: '📍 HCM - Quận 10' },
+        { val: 'Hà Nội', label: '📍 Hà Nội' },
+        { val: 'Cần Thơ', label: '📍 Cần Thơ' },
+        { val: 'Đà Nẵng', label: '📍 Đà Nẵng' },
+        { val: 'Chi Nhánh', label: '📍 Chi Nhánh' }
       ];
 
       accounts.forEach((acc, idx) => {
         const tr = document.createElement('tr');
         tr.className = "hover:bg-yellow-50/30 transition";
         const isMaster = (acc.username.toLowerCase() === 'admin');
-        const curScope = acc.branchScope || 'ALL';
+        const curScope = (!acc.branchScope || acc.branchScope === 'ALL') ? 'ALL' : ((typeof normalizeBranchName === 'function') ? normalizeBranchName(acc.branchScope) : acc.branchScope);
 
         const roleOptsHtml = Object.entries(ROLE_TITLES_MAP).map(([rKey, rTitle]) =>
           `<option value="${rKey}" ${acc.role === rKey ? 'selected' : ''}>${rTitle}</option>`
@@ -4182,7 +4256,278 @@
       alert('Đã khôi phục 8 tài khoản chuẩn của hệ thống!');
     }
 
+    // ===== PHASE 33 (v3.33): STANDARDIZED MAPPING NORMALIZER & COHORT ROAS HELPERS =====
+    let _srcMapCache = null;
+    let _courseMapCache = null;
+
+    function _ensureMappingCaches() {
+      if (_srcMapCache && _courseMapCache) return;
+      _srcMapCache = {};
+      _courseMapCache = {};
+      (window.CRM_MAPPINGS || []).forEach(m => {
+        const key = String(m.GiaTriGocCRM || '').trim().toUpperCase();
+        if (!key) return;
+        if (m.PhanLoai === 'Kênh Marketing') _srcMapCache[key] = m.TenHienThi;
+        if (m.PhanLoai === 'Ngành Đào Tạo') _courseMapCache[key] = m.TenHienThi;
+      });
+    }
+
+    function normalizeSourceName(raw) {
+      _ensureMappingCaches();
+      const s = String(raw || '').trim();
+      if (!s) return 'GIỚI THIỆU';
+      const up = s.toUpperCase();
+      if (_srcMapCache[up]) return _srcMapCache[up];
+      if (up.includes('WEB')) return 'WEB';
+      if (up.includes('GOOGLE') && !up.includes('MAP') && !up.includes('TOOL')) return 'GOOGLE';
+      if (up.includes('FACEBOOK') && !up.includes('LANDIPAGE')) return 'FACEBOOK';
+      if (up.includes('CTV')) return 'CTV';
+      return s;
+    }
+
+    function isFacebookChannel(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'FACEBOOK';
+    }
+
+    function isGoogleChannel(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'GOOGLE';
+    }
+
+    function isTikTokChannel(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'TIKTOK';
+    }
+
+    function isExcludedLeadSource(raw) {
+      const up = String(raw || '').trim().toUpperCase();
+      return up === 'HAB' || up.includes('OFFLINE ACTIVE') || up.includes('OFFLICE ACTIVE') || up === 'GOOGLE ADS (TOOL)';
+    }
+
+    function isPaidMarketingSource(raw) {
+      const up = normalizeSourceName(raw).toUpperCase();
+      return up === 'FACEBOOK' || up === 'FACEBOOK ADS (LANDIPAGE)' || up === 'GOOGLE' || up === 'TIKTOK' || up === 'CỐC CỐC' || up === 'CHAT GPT ADS';
+    }
+
+    let _subSourceNoteCache = null;
+    function getChannelSubSourceNote(displayChannel) {
+      if (!_subSourceNoteCache) {
+        _subSourceNoteCache = {};
+        const groups = {};
+        (window.CRM_MAPPINGS || []).forEach(m => {
+          if (!m || m.PhanLoai !== 'Kênh Marketing' || !m.TenHienThi || !m.GiaTriGocCRM) return;
+          const k = String(m.TenHienThi).trim().toUpperCase();
+          if (!groups[k]) groups[k] = [];
+          const rawVal = String(m.GiaTriGocCRM).trim();
+          if (!groups[k].includes(rawVal)) groups[k].push(rawVal);
+        });
+        Object.keys(groups).forEach(k => {
+          const items = groups[k];
+          if (items.length > 1 || (items.length === 1 && items[0].toUpperCase() !== k)) {
+            _subSourceNoteCache[k] = items.map(v => v === 'HAB' ? 'HAB (phiếu thu)' : v).join(', ');
+          } else {
+            _subSourceNoteCache[k] = '';
+          }
+        });
+      }
+      const key = String(displayChannel || '').trim().toUpperCase();
+      return _subSourceNoteCache[key] || '';
+    }
+
+    function getChannelPaidBadgeHtml(displayChannel) {
+      if (isPaidMarketingSource(displayChannel)) {
+        return '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-bold uppercase tracking-tight">Paid</span>';
+      }
+      return '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-bold uppercase tracking-tight">Organic</span>';
+    }
+
+    function applyCleanDefaultThisMonthFilter() {
+      try { localStorage.removeItem('SA_SAVED_FILTER_PRESET'); } catch (e) { }
+      const loggedUser = window.CURRENT_USER || null;
+      const isSuperAdmin = loggedUser && (loggedUser.username === 'admin' || loggedUser.role === 'admin');
+      const lockedBranch = (loggedUser && loggedUser.branchScope && loggedUser.branchScope !== 'ALL' && !isSuperAdmin)
+        ? [normalizeBranchName(loggedUser.branchScope)]
+        : [];
+      if (typeof filterState !== 'undefined') {
+        filterState.branches = lockedBranch;
+        filterState.groups = [];
+        filterState.products = [];
+        filterState.sources = [];
+        filterState.sales = [];
+        filterState.keyword = '';
+      }
+      const kwEl = document.getElementById('filterKeyword');
+      if (kwEl) kwEl.value = '';
+      // Guard against browser password-manager autofill injecting username (e.g. "mkt") into search box right after login
+      setTimeout(() => {
+        const k2 = document.getElementById('filterKeyword');
+        if (k2 && document.activeElement !== k2 && k2.value) {
+          k2.value = '';
+          if (typeof filterState !== 'undefined' && filterState.keyword) {
+            filterState.keyword = '';
+            if (typeof applyFilters === 'function') applyFilters();
+          }
+        }
+      }, 200);
+      if (typeof initFilterDropdowns === 'function') initFilterDropdowns();
+      if (typeof setTimePreset === 'function') {
+        setTimePreset('THIS_MONTH');
+      } else if (typeof renderDashboard === 'function') {
+        renderDashboard();
+      }
+    }
+
+    function normalizeBranchName(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return 'Chi Nhánh';
+      const low = s.toLowerCase();
+      if (low === 'hồ chí minh tân phú' || low === 'hồ chí minh' || low === 'tp. hồ chí minh (trụ sở chính)' || low === 'hcm') return 'Hồ Chí Minh Tân Phú';
+      if (low.includes('quận 10') || low.includes('q10') || low.includes('q.10')) return 'HCM - Quận 10';
+      if (low.includes('cầu giấy') || low.includes('hà nội')) return 'Hà Nội';
+      if (low.includes('cần thơ')) return 'Cần Thơ';
+      if (low.includes('đà nẵng')) return 'Đà Nẵng';
+      return 'Chi Nhánh';
+    }
+
+    function normalizeCourseName(raw) {
+      _ensureMappingCaches();
+      const s = String(raw || '').trim();
+      if (!s) return 'Ngành Khác';
+      const up = s.toUpperCase();
+      if (_courseMapCache[up]) return _courseMapCache[up];
+      const noPhunComma = s.replace(/Phun\s*,\s*Xăm/gi, 'Phun Xăm');
+      if (noPhunComma.includes(',')) return 'Combo / Đa Ngành';
+      const low = noPhunComma.toLowerCase();
+      if (low.includes('chăm sóc da') || low.includes('da chuyên sâu') || low.includes('điều trị da') || low === 'csd' || low.startsWith('csd ')) return 'Chăm Sóc Da';
+      if (low.includes('phun') || low.includes('xăm') || low.includes('khắc sợi') || low === 'px') return 'Phun Xăm';
+      if (low.includes('nail') || low.includes('móng')) return 'Nail';
+      if (low.includes('trang điểm') || low.includes('makeup')) return 'Trang Điểm (Makeup)';
+      if (low.includes('gội đầu') || low === 'gdds') return 'Gội Đầu Dưỡng Sinh';
+      if (low.includes('nối mi') || low === 'mi') return 'Nối Mi';
+      if (low.includes('massage')) return 'Massage Trị Liệu';
+      if (low.includes('tóc') || low.includes('phong cách') || low.includes('quản lý spa') || low.includes('brand') || low.includes('filler') || low.includes('style')) return 'Tóc & Phong Cách / Quản Lý Spa';
+      if (low.includes('bằng') || low.includes('chứng chỉ') || low.includes('tốt nghiệp')) return 'Bằng Cấp & Chứng Chỉ';
+      return 'Ngành Khác';
+    }
+
+    function isNewCohortInvoice(inv) {
+      return !!(inv && inv.ld && inv.d && inv.ld.length >= 7 && inv.d.length >= 7 && inv.ld.substring(0, 7) === inv.d.substring(0, 7));
+    }
+
+    function normalizeDashboardMappings() {
+      const D = window.CRM_DASHBOARD_DATA;
+      if (!D || D._v333Normalized) return;
+      D._v333Normalized = true;
+
+      const normList = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          if (item.s !== undefined) { item.sRaw = item.s; item.s = normalizeSourceName(item.s); }
+          if (item.b !== undefined) { item.bRaw = item.b; item.b = normalizeBranchName(item.b); }
+          if (item.g !== undefined) { item.gRaw = item.g; item.g = normalizeCourseName(item.g); }
+        });
+      };
+
+      if (Array.isArray(D.Salecare2026)) {
+        D.Salecare2026 = D.Salecare2026.filter(item => !item || !isExcludedLeadSource(item.s));
+      }
+      if (Array.isArray(D.HotLeads2026)) {
+        D.HotLeads2026 = D.HotLeads2026.filter(item => !item || !isExcludedLeadSource(item.s));
+      }
+
+      normList(D.Salecare2026);
+      normList(D.Invoices2026);
+      normList(D.Receivables2026);
+      normList(D.HotLeads2026);
+      normList(D.UpsellCandidates2026);
+      normList(D.RecentInvoices);
+
+      // Re-aggregate ByYear summaries (2024, 2025, 2026) under clean mapped names
+      if (D.ByYear) {
+        Object.keys(D.ByYear).forEach(yr => {
+          const yObj = D.ByYear[yr];
+          if (!yObj) return;
+          if (Array.isArray(yObj.BranchSummary)) {
+            const bm = {};
+            yObj.BranchSummary.forEach(r => {
+              const k = normalizeBranchName(r.Branch);
+              if (!bm[k]) bm[k] = { Branch: k, TotalRevenue: 0, TotalInvoices: 0, TotalStudents: 0 };
+              bm[k].TotalRevenue += (r.TotalRevenue || 0);
+              bm[k].TotalInvoices += (r.TotalInvoices || 0);
+              bm[k].TotalStudents += (r.TotalStudents || 0);
+            });
+            yObj.BranchSummary = Object.values(bm).sort((a, b) => b.TotalRevenue - a.TotalRevenue);
+          }
+          if (Array.isArray(yObj.CourseSummary)) {
+            const cm = {};
+            yObj.CourseSummary.forEach(r => {
+              const k = normalizeCourseName(r.Course);
+              if (!cm[k]) cm[k] = { Course: k, TotalRevenue: 0, TotalInvoices: 0, TotalStudents: 0 };
+              cm[k].TotalRevenue += (r.TotalRevenue || 0);
+              cm[k].TotalInvoices += (r.TotalInvoices || 0);
+              cm[k].TotalStudents += (r.TotalStudents || 0);
+            });
+            yObj.CourseSummary = Object.values(cm).sort((a, b) => b.TotalRevenue - a.TotalRevenue);
+          }
+          if (Array.isArray(yObj.SourceSummary)) {
+            const sm = {};
+            yObj.SourceSummary.forEach(r => {
+              if (isExcludedLeadSource(r.Source)) return;
+              const k = normalizeSourceName(r.Source);
+              if (!sm[k]) sm[k] = { Source: k, TongLead: 0, SoHocVien: 0, TiLeChotSalecare: 0 };
+              sm[k].TongLead += (r.TongLead || 0);
+              sm[k].SoHocVien += (r.SoHocVien || 0);
+            });
+            Object.values(sm).forEach(x => {
+              x.TiLeChotSalecare = x.TongLead > 0 ? parseFloat(((x.SoHocVien / x.TongLead) * 100).toFixed(1)) : 0;
+            });
+            yObj.SourceSummary = Object.values(sm).sort((a, b) => b.TongLead - a.TongLead);
+          }
+        });
+      }
+
+      // Recompute 2026 monthly channel lead counts in Benchmarks from normalized Salecare2026
+      if (Array.isArray(D.Benchmarks) && Array.isArray(D.Salecare2026) && D.Salecare2026.length > 0) {
+        const mCounts = {};
+        D.Salecare2026.forEach(c => {
+          if (!c || !c.d || !c.d.startsWith('2026-')) return;
+          const m = parseInt(c.d.substring(5, 7), 10);
+          if (!(m >= 1 && m <= 12)) return;
+          if (!mCounts[m]) mCounts[m] = { fb: 0, gg: 0, tk: 0, paid: 0, tot: 0 };
+          mCounts[m].tot++;
+          if (isFacebookChannel(c.s)) mCounts[m].fb++;
+          if (isGoogleChannel(c.s)) mCounts[m].gg++;
+          if (isTikTokChannel(c.s)) mCounts[m].tk++;
+          if (isPaidMarketingSource(c.s)) mCounts[m].paid++;
+        });
+        D.Benchmarks.forEach(b => {
+          if (b && b.Nam == 2026 && mCounts[b.Thang]) {
+            b.TongData = mCounts[b.Thang].tot;
+            b.LeadFb = mCounts[b.Thang].fb;
+            b.LeadGg = mCounts[b.Thang].gg;
+            b.LeadTk = mCounts[b.Thang].tk;
+            b.DataNguonTraPhi = mCounts[b.Thang].paid;
+          }
+        });
+      }
+
+      // Rebuild clean FilterOptions
+      if (D.FilterOptions) {
+        const branchOrder = ['Hồ Chí Minh Tân Phú', 'HCM - Quận 10', 'Hà Nội', 'Cần Thơ', 'Đà Nẵng', 'Chi Nhánh'];
+        D.FilterOptions.Branches = branchOrder;
+        const srcSet = new Set();
+        const grpSet = new Set();
+        (D.Salecare2026 || []).forEach(c => { if (c.s) srcSet.add(c.s); if (c.g) grpSet.add(c.g); });
+        (D.Invoices2026 || []).forEach(i => { if (i.s) srcSet.add(i.s); if (i.g) grpSet.add(i.g); });
+        D.FilterOptions.Sources = Array.from(srcSet).sort();
+        D.FilterOptions.Groups = Array.from(grpSet).sort();
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      normalizeDashboardMappings();
       // 0. Sync centralized CloudConfig (Targets, BranchTargets, Accounts, Role Permissions) if a newer ConfigVersion is bundled
       if (window.CRM_DASHBOARD_DATA && window.CRM_DASHBOARD_DATA.CloudConfig) {
         const cc = window.CRM_DASHBOARD_DATA.CloudConfig;
@@ -4233,10 +4578,7 @@
 
       initFilterDropdowns();
       applyRoleRestrictions();
-      if (typeof loadSavedFilterPreset === 'function') {
-        loadSavedFilterPreset();
-      }
-      renderDashboard();
+      applyCleanDefaultThisMonthFilter();
       if (typeof initLiveServerWatchdog === 'function') {
         initLiveServerWatchdog();
       }
@@ -4278,6 +4620,9 @@
     }
 
     function switchTab(tabId) {
+      if (currentRole === 'seo' && tabId !== 'tab-channel' && tabId !== 'tab-funnel') {
+        tabId = 'tab-channel';
+      }
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('tab-active');
@@ -4393,9 +4738,16 @@
       const revPerStudent = totalStudents > 0 ? (totalRev / totalStudents) : 0;
       const targetPct = totalTarget > 0 ? (totalRev / totalTarget) * 100 : 0;
 
-      // Advanced ROI metrics: ROAS & CAC
+      // Advanced ROI metrics: ROAS Tổng & ROAS Mới (Cohort Data trong tháng) & CAC
       const roas = totalCost > 0 ? (totalRev / totalCost) : 0;
       const cac = totalStudents > 0 ? (totalCost / totalStudents) : 0;
+      let totalRevNew = 0;
+      if (year === '2026' && window.CRM_DASHBOARD_DATA && Array.isArray(window.CRM_DASHBOARD_DATA.Invoices2026)) {
+        window.CRM_DASHBOARD_DATA.Invoices2026.forEach(inv => {
+          if (isNewCohortInvoice(inv)) totalRevNew += (inv.pay || 0);
+        });
+      }
+      const roasNew = (totalCost > 0 && totalRevNew > 0) ? (totalRevNew / totalCost) : 0;
 
       // Update KPI Cards
       document.getElementById('kpiRevenue').textContent = formatVND(totalRev);
@@ -4405,9 +4757,11 @@
       document.getElementById('kpiCostRatio').textContent = costRatio.toFixed(1) + '%';
       document.getElementById('kpiCostRatioBadge').textContent = costRatio.toFixed(1) + '% DT';
 
-      // ROAS & CAC
+      // ROAS Tổng, ROAS Mới & CAC
       document.getElementById('kpiRoas').textContent = roas.toFixed(2) + 'x';
       document.getElementById('kpiRoasDesc').textContent = roas.toFixed(2);
+      if (document.getElementById('kpiRoasNew')) document.getElementById('kpiRoasNew').textContent = totalRevNew > 0 ? (roasNew.toFixed(2) + 'x') : '—';
+      if (document.getElementById('kpiRevNewDesc')) document.getElementById('kpiRevNewDesc').textContent = totalRevNew > 0 ? formatVND(totalRevNew) : '—';
       document.getElementById('kpiCac').textContent = formatVND(cac);
 
       // Tỉ lệ chốt song song
@@ -4451,6 +4805,20 @@
       const tbody = document.getElementById('tblManagementBody');
       tbody.innerHTML = '';
 
+      // Attach monthly DoanhThuMoi (Cohort Data trong tháng) from Invoices2026 when viewing 2026
+      const newRevByMonth = {};
+      if ((currentYear === '2026' || currentYear === 'ALL') && window.CRM_DASHBOARD_DATA && Array.isArray(window.CRM_DASHBOARD_DATA.Invoices2026)) {
+        window.CRM_DASHBOARD_DATA.Invoices2026.forEach(inv => {
+          if (isNewCohortInvoice(inv)) {
+            const m = parseInt(inv.d.substring(5, 7), 10);
+            if (m >= 1 && m <= 12) newRevByMonth[m] = (newRevByMonth[m] || 0) + (inv.pay || 0);
+          }
+        });
+      }
+      data = data.map(d => Object.assign({}, d, {
+        DoanhThuMoi: (d.DoanhThuMoi !== undefined) ? d.DoanhThuMoi : (newRevByMonth[d.Thang] || 0)
+      }));
+
       const q1 = sumPeriods(data.filter(d => d.Thang >= 1 && d.Thang <= 3));
       const q2 = sumPeriods(data.filter(d => d.Thang >= 4 && d.Thang <= 6));
       const q1_2 = sumPeriods(data.filter(d => d.Thang >= 1 && d.Thang <= 6));
@@ -4460,14 +4828,16 @@
 
       const rows = [
         { key: 'Target', label: 'Target Doanh Thu', formula: 'Chỉ tiêu kế hoạch tháng (VNĐ)', format: val => formatVND(val) },
-        { key: 'DoanhThuThucDat', label: 'Doanh thu thực đạt', formula: 'Tổng thực thu phiếu thu hợp lệ (VNĐ)', format: val => formatVND(val), bold: true, color: 'text-sa-navy' },
+        { key: 'DoanhThuThucDat', label: 'Doanh thu thực đạt (Tổng)', formula: 'Tổng thực thu phiếu thu hợp lệ (VNĐ)', format: val => formatVND(val), bold: true, color: 'text-sa-navy' },
+        { key: 'DoanhThuMoi', label: 'Doanh thu Mới (Data trong tháng)', formula: 'Thực thu từ khách có Tháng tạo Lead = Tháng đóng tiền (Phương án 1)', format: val => val > 0 ? formatVND(val) : '—', color: 'text-blue-800' },
         { key: 'DatTarget_Pct', label: '% Đạt Target', formula: '= (Doanh thu thực đạt ÷ Target) × 100%', format: (val, obj) => (obj.Target > 0 ? ((obj.DoanhThuThucDat / obj.Target) * 100).toFixed(1) + '%' : '0%'), color: 'text-emerald-700' },
         { key: 'ChiPhiMarketing', label: 'Chi phí Marketing', formula: 'Tổng ngân sách Ads thực chi (VNĐ)', format: val => formatVND(val) },
-        { key: 'TongData', label: 'Tổng data (trừ tool/offline) 👆', formula: 'Số id_data duy nhất (COUNTIF=1, loại trừ HAB & OFFLINE ACTIVE)', format: val => formatNumber(val) },
+        { key: 'TongData', label: 'Tổng data (trừ tool/offline) 👆', formula: 'Số id_data duy nhất (COUNTIF=1, loại trừ HAB, OFFLINE ACTIVE & GOOGLE ADS (TOOL))', format: val => formatNumber(val) },
         { key: 'ChiPhiTrenData', label: 'Cp/data (VNĐ)', formula: '= Chi phí Marketing ÷ Tổng Data (VNĐ)', format: (val, obj) => (obj.TongData > 0 ? formatVND(obj.ChiPhiMarketing / obj.TongData) : '0') },
         { key: 'TiLeChot_CVR', label: 'Tỉ lệ chốt Marketing (Chính)', formula: '= (Số học viên mới ÷ Tổng Data MKT) × 100%', format: (val, obj) => (obj.TongData > 0 ? ((obj.SoHocVien / obj.TongData) * 100).toFixed(1) + '%' : '0%'), bold: true, color: 'text-sa-navy bg-yellow-50/50' },
         { key: 'TiLeChot_Sale', label: 'Tỉ lệ chốt Salecare (Phụ)', formula: '= (Số học viên mới ÷ Tổng Lead Salecare nhận) × 100%', format: (val, obj) => (obj.TongData > 0 ? ((obj.SoHocVien / (obj.TongData * 0.95)) * 100).toFixed(1) + '%' : '0%'), color: 'text-slate-500' },
-        { key: 'ROAS', label: 'Hiệu quả ROAS (DT / CP)', formula: '= Doanh thu thực đạt ÷ Chi phí Marketing (lần)', format: (val, obj) => (obj.ChiPhiMarketing > 0 ? ((obj.DoanhThuThucDat / obj.ChiPhiMarketing)).toFixed(2) + 'x' : '0.0x'), color: 'text-emerald-700 font-bold' },
+        { key: 'ROAS', label: 'ROAS Tổng (Tổng DT ÷ CP)', formula: '= Tổng Doanh thu thực đạt ÷ Chi phí Marketing (lần)', format: (val, obj) => (obj.ChiPhiMarketing > 0 ? ((obj.DoanhThuThucDat / obj.ChiPhiMarketing)).toFixed(2) + 'x' : '0.0x'), color: 'text-emerald-700 font-bold' },
+        { key: 'ROAS_Moi', label: 'ROAS Mới (DT Lead tháng ÷ CP)', formula: '= Doanh thu Mới (Lead tạo trong tháng) ÷ Chi phí Marketing (lần)', format: (val, obj) => (obj.ChiPhiMarketing > 0 && obj.DoanhThuMoi > 0 ? ((obj.DoanhThuMoi / obj.ChiPhiMarketing)).toFixed(2) + 'x' : '—'), color: 'text-blue-900 font-bold bg-blue-50/50' },
         { key: 'CAC', label: 'CAC (Chi phí / 1 Học viên)', formula: '= Chi phí Marketing ÷ Số học viên mới (VNĐ)', format: (val, obj) => (obj.SoHocVien > 0 ? formatVND(obj.ChiPhiMarketing / obj.SoHocVien) : '0'), color: 'text-blue-900 font-bold' },
         { key: 'SoHocVien', label: 'Số học viên mới 👆', formula: '=IF(T2="";"";IF(AND(COUNTIF($T$2:T2;T2)=1;MONTH(Z2)=MONTH(AE2);YEAR(Z2)=YEAR(AE2));1;0))', format: val => formatNumber(val), bold: true, color: 'text-sa-navy font-bold' },
         { key: 'DoanhThuTrenHocVien', label: 'Doanh thu / 1 học viên', formula: '= Doanh thu thực đạt ÷ Số học viên mới (VNĐ)', format: (val, obj) => (obj.SoHocVien > 0 ? formatVND(obj.DoanhThuThucDat / obj.SoHocVien) : '0') },
@@ -4514,10 +4884,11 @@
     }
 
     function sumPeriods(items) {
-      const res = { Target: 0, DoanhThuThucDat: 0, ChiPhiMarketing: 0, TongData: 0, SoHocVien: 0 };
+      const res = { Target: 0, DoanhThuThucDat: 0, DoanhThuMoi: 0, ChiPhiMarketing: 0, TongData: 0, SoHocVien: 0 };
       items.forEach(it => {
         res.Target += it.Target || 0;
         res.DoanhThuThucDat += it.DoanhThuThucDat || 0;
+        res.DoanhThuMoi += it.DoanhThuMoi || 0;
         res.ChiPhiMarketing += it.ChiPhiMarketing || 0;
         res.TongData += it.TongData || 0;
         res.SoHocVien += it.SoHocVien || 0;
@@ -4852,11 +5223,8 @@
         !!filterState.keyword
       );
 
-      const isGgSrc = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFbSrc = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
+      const isGgSrc = s => isGoogleChannel(s);
+      const isFbSrc = s => isFacebookChannel(s);
 
       const labels = [];
       const targetArr = [], revArr = [], studentsArr = [];
@@ -5258,11 +5626,8 @@
       }
       const neededSet = new Set([targetDay, ...prev7Days]);
 
-      const isGg = s => (s || '').toUpperCase().includes('GOOGLE ADS');
-      const isFb = s => {
-        const u = (s || '').toUpperCase();
-        return u.includes('FACEBOOK ADS') || u.includes('FB ADS') || u === 'FACEBOOK';
-      };
+      const isGg = s => isGoogleChannel(s);
+      const isFb = s => isFacebookChannel(s);
 
       const careTot = {}, careFb = {}, careGg = {};
       allCares.forEach(c => {
@@ -5274,10 +5639,10 @@
       });
 
       const defs = [
-        { key: 'TOTAL', name: 'Tổng Nguồn', unit: 'data', cKey: 'c', dMap: careTot, isMess: false },
-        { key: 'FB', name: 'Facebook Ads', unit: 'data', cKey: 'fb', dMap: careFb, isMess: false },
-        { key: 'GG', name: 'Google Ads', unit: 'data', cKey: 'gg', dMap: careGg, isMess: false },
-        { key: 'MESS', name: 'Mess Facebook', unit: 'mess', cKey: 'fb', dMap: null, isMess: true }
+        { key: 'TOTAL', name: 'Tổng Nguồn', sub: 'Paid + Organic (trừ HAB, OFFLINE & GG TOOL)', unit: 'data', cKey: 'c', dMap: careTot, isMess: false },
+        { key: 'FB', name: 'FACEBOOK', sub: 'FB Messenger, Ngưỡng, Remarketing', unit: 'data', cKey: 'fb', dMap: careFb, isMess: false },
+        { key: 'GG', name: 'GOOGLE', sub: 'GG Ads, Ngoài, Chatbox, Bạn bè, Shopping, Mã, Việt kiều', unit: 'data', cKey: 'gg', dMap: careGg, isMess: false },
+        { key: 'MESS', name: 'Mess FACEBOOK', sub: 'Tổng Mess từ Sheet CP Nguồn', unit: 'mess', cKey: 'fb', dMap: null, isMess: true }
       ];
 
       const alerts = [];
@@ -5405,10 +5770,11 @@
             : `<span class="${c.cntPct < -30 ? 'text-rose-600 font-extrabold' : (c.cntPct >= 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold')}">${c.cntPct > 0 ? '+' : ''}${c.cntPct}%</span>`;
           return `
             <div class="p-2.5 rounded-lg bg-white border ${isAlert ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'}">
-              <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center justify-between mb-0.5">
                 <span class="font-bold text-sa-navy text-[11px] uppercase">${c.name}</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isAlert ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${isAlert ? '⚠️ Cần kiểm tra' : '✓ Ổn định'}</span>
               </div>
+              ${c.sub ? `<div class="text-[9.5px] text-slate-400 leading-tight mb-1">${c.sub}</div>` : ''}
               <div class="flex justify-between text-[11px] text-slate-600">
                 <span>Giá/${c.unit}:</span>
                 <span><strong class="text-sa-navy">${formatVND(c.yCpl)} đ</strong> (${cplDeltaHtml})</span>
@@ -5466,10 +5832,7 @@
       renderTimeCostDataCplChart(window._lastActiveMonthData || []);
     }
 
-    function isPaidMarketingSource(src) {
-      const s = (src || '').toUpperCase();
-      return s.includes('FACEBOOK ADS') || s.includes('GOOGLE ADS') || s.includes('TIKTOK') || s.includes('ZALO') || s.includes('FB ADS') || s.includes('GG ADS');
-    }
+    // (isPaidMarketingSource defined centrally in Phase 34 channel helpers above)
 
     // HẠNG MỤC TỐI ƯU #1: DỰ BÁO NHỊP ĐỘ HOÀN THÀNH TARGET (MONTHLY PACING & RUN-RATE FORECAST)
     function renderPacingForecastBanner(monthData) {
@@ -5711,19 +6074,19 @@
 
         if (paidChartSourceMode === 'FB') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('FACEBOOK')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && isFacebookChannel(c.s)).length
             : (baseM.LeadFb || Math.round(paidData * 0.62));
         } else if (paidChartSourceMode === 'GG') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('GOOGLE ADS')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && isGoogleChannel(c.s)).length
             : (baseM.LeadGg || Math.round(paidData * 0.30));
         } else if (paidChartSourceMode === 'TK') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('TIKTOK')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && isTikTokChannel(c.s)).length
             : (baseM.LeadTk || Math.round(paidData * 0.05));
         } else if (paidChartSourceMode === 'ZL') {
           paidData = hasLiveCares
-            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase().includes('ZALO')).length
+            ? activeCares.filter(c => c.d && c.d.startsWith(`2026-${String(m).padStart(2, '0')}`) && (c.s || '').toUpperCase() === 'ZALO').length
             : (baseM.LeadZl || Math.round(paidData * 0.05));
         }
 
@@ -6035,16 +6398,13 @@
     function renderHotLeadsUnpaidTable(filteredCares) {
       const tbody = document.getElementById('tblHotLeadsUnpaidBody');
       const lblTotal = document.getElementById('lblHotLeadsUnpaidTotal');
-      const lblArr = document.getElementById('lblHotLeadsArrivedUnpaid');
       if (!tbody) return;
 
       const rawHot = (window.CRM_DASHBOARD_DATA && window.CRM_DASHBOARD_DATA.HotLeads2026) ? window.CRM_DASHBOARD_DATA.HotLeads2026 : [];
       const activeCareIds = new Set((filteredCares || []).map(c => c.id));
       const allUnpaidHen = (filteredCares || []).filter(c => c.hen === 1 && (!c.st || c.st <= 0));
-      const allArrUnpaid = allUnpaidHen.filter(c => c.arr === 1);
 
       if (lblTotal) lblTotal.textContent = formatNumber(allUnpaidHen.length) + ' lead hẹn lịch';
-      if (lblArr) lblArr.textContent = formatNumber(allArrUnpaid.length) + ' khách đã đến';
 
       const list = window._isCurrentlyFiltered ? rawHot.filter(h => activeCareIds.has(h.id)) : rawHot;
       tbody.innerHTML = '';
@@ -6819,7 +7179,7 @@
 
     function renderFunnelAndSources(year) {
       if (!window.CRM_DASHBOARD_DATA) return;
-      const funnel = window.CRM_DASHBOARD_DATA.FunnelSummary || [];
+      const funnel = (window.CRM_DASHBOARD_DATA.FunnelSummary || []).filter(st => !/đến trường|den truong|arrived/i.test(String(st.Stage || '')));
 
       // Dynamic source data for active year
       let sources = [];
@@ -6846,13 +7206,15 @@
       const tblSources = document.getElementById('tblSourcesBody');
       tblSources.innerHTML = '';
       sources.sort((a, b) => b.TongLead - a.TongLead).forEach(s => {
-        let mapping = (window.CRM_MAPPINGS || []).find(m => m.GiaTriGocCRM === s.Source);
+        let mapping = (window.CRM_MAPPINGS || []).find(m => m.PhanLoai === 'Kênh Marketing' && (m.TenHienThi === s.Source || m.GiaTriGocCRM === s.Source));
+        let rawList = (window.CRM_MAPPINGS || []).filter(m => m.PhanLoai === 'Kênh Marketing' && m.TenHienThi === s.Source).map(m => m.GiaTriGocCRM);
+        let rawDisplay = rawList.length > 0 ? rawList.join(', ') : s.Source;
         let tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-medium text-slate-800">${s.Source}</td>
-          <td class="py-2.5 px-3 text-sa-navy font-semibold">${mapping ? mapping.TenHienThi : s.Source}</td>
-          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Chưa phân nhóm'}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-600 text-[11px]">${rawDisplay}</td>
+          <td class="py-2.5 px-3 text-sa-navy font-bold">${mapping ? mapping.TenHienThi : s.Source}</td>
+          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Organic (Không tốn phí)'}</td>
           <td class="py-2.5 px-3 text-right font-medium">${formatNumber(s.TongLead)}</td>
           <td class="py-2.5 px-3 text-right font-bold text-sa-navy">${formatNumber(s.SoHocVien)}</td>
           <td class="py-2.5 px-3 text-right font-bold ${s.TiLeChotSalecare > 5 ? 'text-emerald-700' : 'text-slate-700'}">${s.TiLeChotSalecare}%</td>
@@ -7113,13 +7475,13 @@
       const kw = groupKeyword.toLowerCase();
       let matched = [];
       if (kw === 'facebook') {
-        matched = opts.filter(s => s.toLowerCase().includes('fb') || s.toLowerCase().includes('facebook') || s.toLowerCase().includes('page') || s.toLowerCase().includes('mess'));
+        matched = opts.filter(s => isFacebookChannel(s));
       } else if (kw === 'google') {
-        matched = opts.filter(s => s.toLowerCase().includes('google') || s.toLowerCase().includes('web') || s.toLowerCase().includes('seo') || s.toLowerCase().includes('search'));
+        matched = opts.filter(s => isGoogleChannel(s));
       } else if (kw === 'tiktok') {
-        matched = opts.filter(s => s.toLowerCase().includes('tiktok') || s.toLowerCase().includes('tik tok'));
+        matched = opts.filter(s => isTikTokChannel(s));
       } else if (kw === 'zalo') {
-        matched = opts.filter(s => s.toLowerCase().includes('zalo') || s.toLowerCase().includes('hotline') || s.toLowerCase().includes('tổng đài'));
+        matched = opts.filter(s => { const u = (s || '').toUpperCase(); return u === 'ZALO' || u === 'HOTLINE'; });
       }
       if (matched.length === 0 && opts.length > 0) {
         matched = opts.filter(s => s.toLowerCase().includes(kw));
@@ -7737,7 +8099,7 @@
       } else {
         const list = activeCares.filter(c => matchPeriodCode(c.d, periodCode));
         titleEl.textContent = `DANH SÁCH TỔNG DATA (UNIQUE ID_DATA) — ${periodLabel.toUpperCase()} (${formatNumber(list.length)} LEAD)`;
-        subEl.innerHTML = `📐 <strong>Công thức chuẩn:</strong> Khử trùng lặp 100% theo <code>id_data</code> duy nhất (<code>COUNTIF($A$2:A2; A2)=1</code>), đã loại trừ nguồn <code>HAB</code> &amp; <code>OFFLINE ACTIVE</code>.`;
+        subEl.innerHTML = `📐 <strong>Công thức chuẩn:</strong> Khử trùng lặp 100% theo <code>id_data</code> duy nhất (<code>COUNTIF($A$2:A2; A2)=1</code>), đã loại trừ nguồn <code>HAB</code>, <code>OFFLINE ACTIVE</code> &amp; <code>GOOGLE ADS (TOOL)</code>.`;
         countEl.textContent = `${formatNumber(list.length)} data duy nhất`;
 
         thead.innerHTML = `
@@ -7932,10 +8294,9 @@
           const m = parseInt(c.d.substring(5, 7), 10);
           if (m >= 1 && m <= 12) {
             monthlyCares[m]++;
-            const sLow = (c.s || '').toLowerCase();
-            if (sLow.includes('fb') || sLow.includes('facebook') || sLow.includes('page') || sLow.includes('mess')) monthlyLeadFb[m]++;
-            else if (sLow.includes('google') || sLow.includes('web') || sLow.includes('seo') || sLow.includes('search')) monthlyLeadGg[m]++;
-            else if (sLow.includes('tiktok') || sLow.includes('tik tok')) monthlyLeadTk[m]++;
+            if (isFacebookChannel(c.s)) monthlyLeadFb[m]++;
+            else if (isGoogleChannel(c.s)) monthlyLeadGg[m]++;
+            else if (isTikTokChannel(c.s)) monthlyLeadTk[m]++;
           }
         }
       });
@@ -8019,17 +8380,21 @@
           totFullTkCostInRange += baseCost;
         }
 
-        // Nếu người dùng lọc theo Kênh nguồn cụ thể (Facebook / Google / TikTok), lấy đúng chi phí của kênh đó
+        // Nếu người dùng lọc theo Kênh nguồn cụ thể, tính đúng chi phí Paid (Organic = 0 đ)
         if (filterState.sources.length > 0) {
-          const sJoined = filterState.sources.join(' ').toLowerCase();
-          const hasFb = sJoined.includes('fb') || sJoined.includes('facebook') || sJoined.includes('page') || sJoined.includes('mess');
-          const hasGg = sJoined.includes('google') || sJoined.includes('web') || sJoined.includes('seo');
-          const hasTk = sJoined.includes('tiktok') || sJoined.includes('tik tok');
-          let chSelectedCost = 0;
-          if (hasFb) chSelectedCost += mCostFb;
-          if (hasGg) chSelectedCost += mCostGg;
-          if (hasTk) chSelectedCost += mCostTk;
-          if (chSelectedCost > 0) baseCost = chSelectedCost;
+          const hasFb = filterState.sources.some(s => isFacebookChannel(s));
+          const hasGg = filterState.sources.some(s => isGoogleChannel(s));
+          const hasTk = filterState.sources.some(s => isTikTokChannel(s));
+          const hasAnyPaid = filterState.sources.some(s => isPaidMarketingSource(s));
+          if (!hasAnyPaid) {
+            baseCost = 0; mCostFb = 0; mCostGg = 0; mCostTk = 0; mMessFb = 0;
+          } else {
+            let chSelectedCost = 0;
+            if (hasFb) chSelectedCost += mCostFb; else { mCostFb = 0; mMessFb = 0; }
+            if (hasGg) chSelectedCost += mCostGg; else { mCostGg = 0; }
+            if (hasTk) chSelectedCost += mCostTk; else { mCostTk = 0; }
+            baseCost = chSelectedCost;
+          }
         }
 
         let shareRatio = 1;
@@ -8097,8 +8462,10 @@
       const filteredCvrMkt = (filteredStudents / dataDivisor) * 100;
       const filteredCvrSale = filteredCares.length > 0 ? (filteredStudents / filteredCares.length) * 100 : filteredCvrMkt;
       const filteredRevPerStudent = filteredStudents > 0 ? (filteredRev / filteredStudents) : 0;
+      const filteredRevNew = filteredInvs.reduce((acc, i) => acc + (isNewCohortInvoice(i) ? (i.pay || 0) : 0), 0);
       const costRatio = filteredRev > 0 ? (displayCost / filteredRev) * 100 : 0;
       const roas = displayCost > 0 ? (filteredRev / displayCost) : 0;
+      const roasNew = displayCost > 0 ? (filteredRevNew / displayCost) : 0;
       const cac = filteredStudents > 0 ? (displayCost / filteredStudents) : 0;
       const targetPct = displayTarget > 0 ? (filteredRev / displayTarget) * 100 : 0;
 
@@ -8114,6 +8481,8 @@
       }
       document.getElementById('kpiRoas').textContent = roas.toFixed(2) + 'x';
       document.getElementById('kpiRoasDesc').textContent = roas.toFixed(2);
+      if (document.getElementById('kpiRoasNew')) document.getElementById('kpiRoasNew').textContent = roasNew.toFixed(2) + 'x';
+      if (document.getElementById('kpiRevNewDesc')) document.getElementById('kpiRevNewDesc').textContent = formatVND(filteredRevNew);
       document.getElementById('kpiCac').textContent = formatVND(cac);
       document.getElementById('kpiCvrMkt').textContent = filteredCvrMkt.toFixed(1) + '%';
       document.getElementById('kpiCvrSale').textContent = filteredCvrSale.toFixed(1) + '%';
@@ -8159,18 +8528,17 @@
       }
 
       const classifySource = (s) => {
-        const low = (s || '').toLowerCase();
-        if (low.includes('fb') || low.includes('facebook') || low.includes('page') || low.includes('mess')) return 'Fb';
-        if (low.includes('google') || low.includes('web') || low.includes('seo') || low.includes('search')) return 'Gg';
-        if (low.includes('tiktok') || low.includes('tik tok')) return 'Tk';
+        if (isFacebookChannel(s)) return 'Fb';
+        if (isGoogleChannel(s)) return 'Gg';
+        if (isTikTokChannel(s)) return 'Tk';
         return 'Other';
       };
 
       const buckets = {
-        Fb: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostFb : (exactFbCost > 0 ? exactFbCost : Math.round(totBenchCost * 0.5936)), baseLeads: 4142, baseMess: hasDateFilter ? dateRangeMessFb : exactFbMess },
-        Gg: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostGg : (exactGgCost > 0 ? exactGgCost : Math.round(totBenchCost * 0.1885)), baseLeads: 2025, baseMess: 0 },
-        Tk: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostTk : (exactTkCost > 0 ? exactTkCost : Math.round(totBenchCost * 0.1319)), baseLeads: 334, baseMess: 0 },
-        Other: { rev: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? 0 : Math.round(totBenchCost * 0.0860), baseLeads: 4415, baseMess: 0 }
+        Fb: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostFb : (exactFbCost > 0 ? exactFbCost : Math.round(totBenchCost * 0.5936)), baseLeads: 4142, baseMess: hasDateFilter ? dateRangeMessFb : exactFbMess },
+        Gg: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostGg : (exactGgCost > 0 ? exactGgCost : Math.round(totBenchCost * 0.1885)), baseLeads: 2025, baseMess: 0 },
+        Tk: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? dateRangeCostTk : (exactTkCost > 0 ? exactTkCost : Math.round(totBenchCost * 0.1319)), baseLeads: 334, baseMess: 0 },
+        Other: { rev: 0, revNew: 0, leads: 0, sts: new Set(), baseCost: hasDateFilter ? 0 : Math.round(totBenchCost * 0.0860), baseLeads: 4415, baseMess: 0 }
       };
 
       const stSrcMap = {};
@@ -8183,8 +8551,9 @@
       });
 
       (invs || []).forEach(i => {
-        const g = i.s ? classifySource(i.s) : (stSrcMap[i.st] || 'Fb');
+        const g = i.s ? classifySource(i.s) : (stSrcMap[i.st] || 'Other');
         buckets[g].rev += (i.pay || 0);
+        if (isNewCohortInvoice(i)) buckets[g].revNew += (i.pay || 0);
         if (i.ns === 1 && i.st > 0) buckets[g].sts.add(i.st);
       });
 
@@ -8211,11 +8580,12 @@
         const rev = b.rev;
         const cpDt = rev > 0 ? ((estCost / rev) * 100).toFixed(1) + '%' : '0.0%';
         const roas = estCost > 0 ? (rev / estCost).toFixed(2) + 'x' : '0.00x';
+        const roasNew = estCost > 0 ? (b.revNew / estCost).toFixed(2) + 'x' : '0.00x';
 
         if (document.getElementById(`ch${k}Rev`)) document.getElementById(`ch${k}Rev`).textContent = formatVND(rev);
         if (document.getElementById(`ch${k}Cost`)) document.getElementById(`ch${k}Cost`).textContent = formatVND(estCost);
         if (document.getElementById(`ch${k}Ratio`)) document.getElementById(`ch${k}Ratio`).textContent = 'CP/DT: ' + cpDt;
-        if (document.getElementById(`ch${k}Roas`)) document.getElementById(`ch${k}Roas`).textContent = 'ROAS ' + roas;
+        if (document.getElementById(`ch${k}Roas`)) document.getElementById(`ch${k}Roas`).textContent = `Tổng ${roas} • Mới ${roasNew}`;
         if (document.getElementById(`ch${k}St`)) {
           if (k === 'Fb' && estMess > 0) {
             document.getElementById(`ch${k}St`).textContent = `${formatNumber(estMess)} Mess • ${formatNumber(b.leads)} Data • ${formatNumber(b.sts.size)} HV`;
@@ -8226,6 +8596,7 @@
       });
 
       const totRev = (invs || []).reduce((a, i) => a + (i.pay || 0), 0) || (isFiltered ? 0 : totBenchRev);
+      const totRevNew = (invs || []).reduce((a, i) => a + (isNewCohortInvoice(i) ? (i.pay || 0) : 0), 0);
       const totLeads = (cares || []).length;
       const totSt = (invs || []).reduce((acc, i) => acc + (i.ns || 0), 0);
       let totCost = totBenchCost;
@@ -8239,6 +8610,7 @@
       }
       const totCpDt = totRev > 0 ? ((totCost / totRev) * 100).toFixed(1) + '%' : '0.0%';
       const totRoas = totCost > 0 ? (totRev / totCost).toFixed(2) + 'x' : '0.00x';
+      const totRoasNew = totCost > 0 ? (totRevNew / totCost).toFixed(2) + 'x' : '0.00x';
 
       if (document.getElementById('chTotRev')) document.getElementById('chTotRev').textContent = formatVND(totRev);
       if (document.getElementById('chTotCost')) document.getElementById('chTotCost').textContent = formatVND(totCost);
@@ -8249,7 +8621,7 @@
           document.getElementById('chTotRatio').textContent = 'CP/DT: ' + totCpDt;
         }
       }
-      if (document.getElementById('chTotRoas')) document.getElementById('chTotRoas').textContent = 'ROAS ' + totRoas;
+      if (document.getElementById('chTotRoas')) document.getElementById('chTotRoas').textContent = `Tổng ${totRoas} • Mới ${totRoasNew}`;
       if (document.getElementById('chTotSt')) document.getElementById('chTotSt').textContent = `${formatNumber(totLeads)} data • ${formatNumber(totSt)} HV`;
       if (document.getElementById('execTotalCostRatioHeader')) document.getElementById('execTotalCostRatioHeader').textContent = totCpDt;
       if (document.getElementById('execSummaryPeriodLbl')) {
@@ -8447,30 +8819,30 @@
         }
       }
 
-      // 2. Show-up to Close Rate & Branch Leak Matrix
+      // 2. Appointment to Close Rate & Branch Leak Matrix
       const branchMap = {};
       cares.forEach(c => {
-        const b = c.b || 'TP. Hồ Chí Minh';
-        if (!branchMap[b]) branchMap[b] = { branch: b, leads: 0, arrived: 0, closedSts: new Set(), rev: 0 };
+        const b = c.b || 'Hồ Chí Minh Tân Phú';
+        if (!branchMap[b]) branchMap[b] = { branch: b, leads: 0, hen: 0, closedSts: new Set(), rev: 0 };
         branchMap[b].leads++;
-        if (c.arr) branchMap[b].arrived++;
+        if (c.hen) branchMap[b].hen++;
         if (c.st > 0) branchMap[b].closedSts.add(c.st);
       });
       invs.forEach(i => {
-        const b = i.b || 'TP. Hồ Chí Minh';
-        if (!branchMap[b]) branchMap[b] = { branch: b, leads: 0, arrived: 0, closedSts: new Set(), rev: 0 };
+        const b = i.b || 'Hồ Chí Minh Tân Phú';
+        if (!branchMap[b]) branchMap[b] = { branch: b, leads: 0, hen: 0, closedSts: new Set(), rev: 0 };
         branchMap[b].rev += (i.pay || 0);
         if (i.ns === 1 && i.st > 0) branchMap[b].closedSts.add(i.st);
       });
 
       const branchList = Object.values(branchMap).sort((a, b) => b.rev - a.rev);
-      const totArrived = branchList.reduce((acc, b) => acc + b.arrived, 0);
+      const totHen = branchList.reduce((acc, b) => acc + b.hen, 0);
       const totClosed = branchList.reduce((acc, b) => acc + b.closedSts.size, 0);
-      const unclosedArrived = Math.max(0, totArrived - totClosed);
-      const leakPct = totArrived > 0 ? ((unclosedArrived / totArrived) * 100).toFixed(1) : '0.0';
+      const unclosedHen = Math.max(0, totHen - totClosed);
+      const leakPct = totHen > 0 ? ((unclosedHen / totHen) * 100).toFixed(1) : '0.0';
 
       if (document.getElementById('insShowupLeakRate')) document.getElementById('insShowupLeakRate').textContent = leakPct + '%';
-      if (document.getElementById('insShowupLeakDetail')) document.getElementById('insShowupLeakDetail').textContent = `${formatNumber(unclosedArrived)} / ${formatNumber(totArrived)} khách đến trường chưa chốt`;
+      if (document.getElementById('insShowupLeakDetail')) document.getElementById('insShowupLeakDetail').textContent = `${formatNumber(unclosedHen)} / ${formatNumber(totHen)} khách hẹn chưa chốt`;
 
       // Multi-course Revenue Share
       const totRev = invs.reduce((acc, i) => acc + (i.pay || 0), 0) || 1;
@@ -8486,13 +8858,13 @@
         tbodyLeak.innerHTML = '';
         branchList.forEach(b => {
           const closedCount = b.closedSts.size;
-          const showupRate = b.leads > 0 ? ((b.arrived / b.leads) * 100).toFixed(1) : '0.0';
-          const closeOnShowup = b.arrived > 0 ? Math.min(100, (closedCount / b.arrived) * 100).toFixed(1) : '0.0';
+          const henRate = b.leads > 0 ? ((b.hen / b.leads) * 100).toFixed(1) : '0.0';
+          const closeOnHen = b.hen > 0 ? Math.min(100, (closedCount / b.hen) * 100).toFixed(1) : '0.0';
           let diagBadge = '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">✅ Chuyển đổi tốt</span>';
-          if (parseFloat(showupRate) < 10) {
-            diagBadge = '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">⚠️ Telesale hẹn đến trường thấp</span>';
-          } else if (parseFloat(closeOnShowup) < 55) {
-            diagBadge = '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">🚨 Rò rỉ Direct Sale tại cơ sở</span>';
+          if (parseFloat(henRate) < 10) {
+            diagBadge = '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">⚠️ Tỉ lệ đặt hẹn thấp</span>';
+          } else if (parseFloat(closeOnHen) < 55) {
+            diagBadge = '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">🚨 Rò rỉ chốt sau hẹn</span>';
           }
 
           const tr = document.createElement('tr');
@@ -8501,10 +8873,10 @@
           tr.innerHTML = `
             <td class="py-2.5 px-3 font-bold text-sa-navy hover:underline">${b.branch}</td>
             <td class="py-2.5 px-2 text-right">${formatNumber(b.leads)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-blue-800">${formatNumber(b.arrived)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold">${showupRate}%</td>
+            <td class="py-2.5 px-2 text-right font-semibold text-blue-800">${formatNumber(b.hen)}</td>
+            <td class="py-2.5 px-2 text-right font-semibold">${henRate}%</td>
             <td class="py-2.5 px-2 text-right font-bold text-emerald-700">${formatNumber(closedCount)}</td>
-            <td class="py-2.5 px-2 text-right font-bold text-sa-navy bg-yellow-50/40">${closeOnShowup}%</td>
+            <td class="py-2.5 px-2 text-right font-bold text-sa-navy bg-yellow-50/40">${closeOnHen}%</td>
             <td class="py-2.5 px-3 text-right font-bold text-sa-navy">${formatVND(b.rev)}</td>
             <td class="py-2.5 px-3">${diagBadge}</td>
           `;
@@ -8940,12 +9312,11 @@
         { Stage: 'Lead Tiếp Nhận', Count: totalLeads },
         { Stage: 'Đã Liên Hệ / Kết Nối', Count: cared },
         { Stage: 'Đặt Lịch Hẹn Đến Cơ Sở', Count: appointed },
-        { Stage: 'Đã Đến Trực Tiếp Chi Nhánh', Count: arrived },
         { Stage: 'Học Viên Nhập Học (Chốt Mới)', Count: closed }
       ];
 
       fContainer.innerHTML = '';
-      const colors = ['bg-blue-50 border-blue-200 text-blue-900', 'bg-indigo-50 border-indigo-200 text-indigo-900', 'bg-purple-50 border-purple-200 text-purple-900', 'bg-amber-50 border-amber-200 text-amber-900', 'bg-emerald-50 border-emerald-300 text-emerald-900'];
+      const colors = ['bg-blue-50 border-blue-200 text-blue-900', 'bg-indigo-50 border-indigo-200 text-indigo-900', 'bg-purple-50 border-purple-200 text-purple-900', 'bg-emerald-50 border-emerald-300 text-emerald-900'];
 
       stages.forEach((st, idx) => {
         let div = document.createElement('div');
@@ -8971,14 +9342,16 @@
       const sourcesList = Object.values(srcMap).sort((a, b) => b.TongLead - a.TongLead);
       tblSources.innerHTML = '';
       sourcesList.forEach(s => {
-        let mapping = (window.CRM_MAPPINGS || []).find(m => m.GiaTriGocCRM === s.Source);
+        let mapping = (window.CRM_MAPPINGS || []).find(m => m.PhanLoai === 'Kênh Marketing' && (m.TenHienThi === s.Source || m.GiaTriGocCRM === s.Source));
+        let rawList = (window.CRM_MAPPINGS || []).filter(m => m.PhanLoai === 'Kênh Marketing' && m.TenHienThi === s.Source).map(m => m.GiaTriGocCRM);
+        let rawDisplay = rawList.length > 0 ? rawList.join(', ') : s.Source;
         let cvr = s.TongLead > 0 ? ((s.SoHocVien / s.TongLead) * 100).toFixed(1) : '0.0';
         let tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-medium text-slate-800">${s.Source}</td>
-          <td class="py-2.5 px-3 text-sa-navy font-semibold">${mapping ? mapping.TenHienThi : s.Source}</td>
-          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Chưa phân nhóm'}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-600 text-[11px]">${rawDisplay}</td>
+          <td class="py-2.5 px-3 text-sa-navy font-bold">${mapping ? mapping.TenHienThi : s.Source}</td>
+          <td class="py-2.5 px-3 text-slate-500">${mapping ? mapping.NhomQuyGom : 'Organic (Không tốn phí)'}</td>
           <td class="py-2.5 px-3 text-right font-medium">${formatNumber(s.TongLead)}</td>
           <td class="py-2.5 px-3 text-right font-bold text-sa-navy">${formatNumber(s.SoHocVien)}</td>
           <td class="py-2.5 px-3 text-right font-bold ${parseFloat(cvr) > 5 ? 'text-emerald-700' : 'text-slate-700'}">${cvr}%</td>
@@ -9067,12 +9440,12 @@
         document.getElementById('lblTop1Rev').textContent = formatVND(list[0].rev);
       }
       const totalLeads = list.reduce((acc, s) => acc + s.leads, 0);
-      const totalArrived = list.reduce((acc, s) => acc + s.arrived, 0);
+      const totalAppointed = list.reduce((acc, s) => acc + s.appointed, 0);
       const totalClosed = list.reduce((acc, s) => acc + s.closedSts.size, 0);
 
       document.getElementById('lblTotalSaleLeads').textContent = formatNumber(totalLeads);
-      document.getElementById('lblTotalSaleArrived').textContent = formatNumber(totalArrived);
-      document.getElementById('lblArrivedRate').textContent = totalLeads > 0 ? ((totalArrived / totalLeads) * 100).toFixed(1) + '% trên tổng lead' : '0%';
+      document.getElementById('lblTotalSaleArrived').textContent = formatNumber(totalAppointed);
+      document.getElementById('lblArrivedRate').textContent = totalLeads > 0 ? ((totalAppointed / totalLeads) * 100).toFixed(1) + '% đặt hẹn / tổng lead' : '0%';
       document.getElementById('lblTotalSaleClosed').textContent = formatNumber(totalClosed);
       document.getElementById('lblAvgSaleCvr').textContent = totalLeads > 0 ? 'Tỉ lệ chốt TB: ' + ((totalClosed / totalLeads) * 100).toFixed(1) + '%' : 'Tỉ lệ chốt TB: 0%';
 
@@ -9115,7 +9488,6 @@
             <td class="py-2.5 px-2 text-right">${formatNumber(s.cared)}</td>
             <td class="py-2.5 px-2 text-right font-semibold ${pickupVal >= 35 ? 'text-emerald-700' : (pickupVal < 20 && s.totCalls >= 10 ? 'text-rose-700' : 'text-indigo-800')} bg-indigo-50/30">${pickupStr}<div class="text-[9.5px] text-slate-400 font-normal">${formatNumber(s.succCalls)}/${formatNumber(s.totCalls)} cuộc</div></td>
             <td class="py-2.5 px-2 text-right">${formatNumber(s.appointed)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-emerald-700">${formatNumber(s.arrived)}</td>
             <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNumber(s.closedSts.size)}</td>
             <td class="py-2.5 px-3 text-right font-bold text-sa-navy bg-yellow-50/30">${formatVND(s.rev)}</td>
             <td class="py-2.5 px-2 text-right text-slate-600">${revPerSt}</td>
@@ -9355,65 +9727,228 @@
       }
     }
 
+    let _channelDeepDiveSort = { key: 'leads', dir: 'desc' };
+    let _channelDeepDiveLastArgs = { cares: [], invs: [] };
+    let _channelSubExpandedAll = false;
+
+    function sortChannelDeepDive(colKey) {
+      if (_channelDeepDiveSort.key === colKey) {
+        _channelDeepDiveSort.dir = (_channelDeepDiveSort.dir === 'desc') ? 'asc' : 'desc';
+      } else {
+        _channelDeepDiveSort = { key: colKey, dir: colKey === 'source' ? 'asc' : 'desc' };
+      }
+      renderChannelDeepDive(_channelDeepDiveLastArgs.cares, _channelDeepDiveLastArgs.invs);
+    }
+
+    function toggleChannelSubGroup(groupKey) {
+      const rows = document.querySelectorAll(`tr[data-parent-ch="${groupKey}"]`);
+      if (!rows.length) return;
+      const shouldShow = rows[0].classList.contains('hidden');
+      rows.forEach(r => r.classList.toggle('hidden', !shouldShow));
+      const arrow = document.querySelector(`[data-arrow-ch="${groupKey}"]`);
+      if (arrow) arrow.textContent = shouldShow ? '▾' : '▸';
+    }
+
+    function toggleAllChannelSubSources() {
+      _channelSubExpandedAll = !_channelSubExpandedAll;
+      document.querySelectorAll('tr[data-parent-ch]').forEach(r => r.classList.toggle('hidden', !_channelSubExpandedAll));
+      document.querySelectorAll('[data-arrow-ch]').forEach(a => { a.textContent = _channelSubExpandedAll ? '▾' : '▸'; });
+      const btn = document.getElementById('btnToggleAllSubSources');
+      if (btn) btn.textContent = _channelSubExpandedAll ? '📁 Thu gọn nguồn nhỏ' : '📂 Mở hết nguồn nhỏ';
+    }
+
     function renderChannelDeepDive(cares, invs) {
+      _channelDeepDiveLastArgs = { cares: cares || [], invs: invs || [] };
       const srcMap = {};
 
-      cares.forEach(c => {
-        const s = c.s || 'Khác';
-        if (!srcMap[s]) srcMap[s] = { source: s, leads: 0, cared: 0, arrived: 0, closedSts: new Set(), rev: 0 };
-        srcMap[s].leads++;
-        if (c.conn) srcMap[s].cared++;
-        if (c.arr) srcMap[s].arrived++;
-        if (c.st > 0) srcMap[s].closedSts.add(c.st);
-      });
+      const ensureNode = (ch) => {
+        if (!srcMap[ch]) srcMap[ch] = { source: ch, leads: 0, cared: 0, closedSts: new Set(), rev: 0, subs: {} };
+        return srcMap[ch];
+      };
+      const ensureSub = (node, raw) => {
+        const rk = String(raw || node.source || 'Khác').trim() || node.source;
+        if (!node.subs[rk]) node.subs[rk] = { name: rk, leads: 0, cared: 0, closedSts: new Set(), rev: 0 };
+        return node.subs[rk];
+      };
 
       const studentSourceMap = {};
-      cares.forEach(c => {
-        if (c.st > 0) studentSourceMap[c.st] = c.s;
+      const studentRawSourceMap = {};
+
+      (cares || []).forEach(c => {
+        const s = c.s || 'Khác';
+        const sRaw = c.sRaw || s;
+        const node = ensureNode(s);
+        const sub = ensureSub(node, sRaw);
+        node.leads++; sub.leads++;
+        if (c.conn) { node.cared++; sub.cared++; }
+        if (c.st > 0) {
+          node.closedSts.add(c.st); sub.closedSts.add(c.st);
+          studentSourceMap[c.st] = s;
+          studentRawSourceMap[c.st] = sRaw;
+        }
       });
 
-      invs.forEach(i => {
+      (invs || []).forEach(i => {
         const s = i.s || studentSourceMap[i.st] || 'Khác';
-        if (!srcMap[s]) srcMap[s] = { source: s, leads: 0, cared: 0, arrived: 0, closedSts: new Set(), rev: 0 };
-        srcMap[s].rev += (i.pay || 0);
-        if (i.ns === 1 && i.st > 0) srcMap[s].closedSts.add(i.st);
+        const sRaw = i.sRaw || studentRawSourceMap[i.st] || s;
+        const node = ensureNode(s);
+        const sub = ensureSub(node, sRaw);
+        node.rev += (i.pay || 0);
+        sub.rev += (i.pay || 0);
+        if (i.ns === 1 && i.st > 0) {
+          node.closedSts.add(i.st);
+          sub.closedSts.add(i.st);
+        }
       });
 
-      const list = Object.values(srcMap).sort((a, b) => b.leads - a.leads);
-      const totalLeads = list.reduce((acc, s) => acc + s.leads, 0) || 1;
+      const sortFn = (a, b) => {
+        const dir = _channelDeepDiveSort.dir === 'asc' ? 1 : -1;
+        const k = _channelDeepDiveSort.key;
+        if (k === 'source') return dir * (a.source || '').localeCompare(b.source || '', 'vi');
+        const valOf = (x) => {
+          if (k === 'cared') return x.cared;
+          if (k === 'closed') return x.closedSts.size;
+          if (k === 'cvr') return x.leads > 0 ? (x.closedSts.size / x.leads) : 0;
+          if (k === 'rev') return x.rev;
+          if (k === 'rpl') return x.leads > 0 ? (x.rev / x.leads) : 0;
+          return x.leads;
+        };
+        return dir * (valOf(a) - valOf(b));
+      };
+
+      const allList = Object.values(srcMap);
+      const paidList = allList.filter(x => isPaidMarketingSource(x.source)).sort(sortFn);
+      const orgList = allList.filter(x => !isPaidMarketingSource(x.source)).sort(sortFn);
+      const totalLeads = allList.reduce((acc, s) => acc + s.leads, 0) || 1;
+
+      const calcGroupTot = (arr) => {
+        const g = { leads: 0, cared: 0, closedSts: new Set(), rev: 0 };
+        arr.forEach(x => {
+          g.leads += x.leads;
+          g.cared += x.cared;
+          g.rev += x.rev;
+          x.closedSts.forEach(id => g.closedSts.add(id));
+        });
+        return g;
+      };
 
       const tbody = document.getElementById('tblChannelDeepDiveBody');
       if (tbody) {
         tbody.innerHTML = '';
-        list.forEach(s => {
-          const leadPct = ((s.leads / totalLeads) * 100).toFixed(1) + '%';
-          const cvr = s.leads > 0 ? ((s.closedSts.size / s.leads) * 100).toFixed(1) + '%' : '0%';
-          const revPerLead = s.leads > 0 ? formatVND(s.rev / s.leads) : '0';
-          const safeSrc = (s.source || '').replace(/'/g, "\\'");
 
-          const tr = document.createElement('tr');
-          tr.className = "hover:bg-yellow-50/50 transition cursor-pointer";
-          tr.title = "Bấm tên để lọc toàn bộ báo cáo hoặc bấm 🔍 Xem DS";
-          tr.innerHTML = `
-            <td class="py-2.5 px-3 font-semibold text-sa-navy">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="hover:underline" onclick="setFilter('source', '${safeSrc}')">${s.source}</span>
-                <button type="button" onclick="event.stopPropagation(); openEntityDrillDownModal('SOURCE', '${safeSrc}')" class="px-1.5 py-0.5 rounded bg-sa-navy/10 hover:bg-sa-navy hover:text-sa-gold text-sa-navy text-[9.5px] font-bold transition shrink-0">🔍 Xem DS</button>
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-right">${formatNumber(s.leads)}</td>
-            <td class="py-2.5 px-2 text-right font-medium text-slate-500">${leadPct}</td>
-            <td class="py-2.5 px-2 text-right">${formatNumber(s.cared)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-emerald-700">${formatNumber(s.arrived)}</td>
-            <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNumber(s.closedSts.size)}</td>
-            <td class="py-2.5 px-2 text-right font-bold text-emerald-700">${cvr}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-sa-navy bg-yellow-50/30">${formatVND(s.rev)}</td>
-            <td class="py-2.5 px-2 text-right text-slate-600">${revPerLead}</td>
+        const appendGroup = (groupTitle, arr, subTotalLabel, subTotalCls) => {
+          if (arr.length === 0) return;
+          const hdr = document.createElement('tr');
+          hdr.className = 'bg-slate-100/90 border-t border-slate-200';
+          hdr.innerHTML = `<td colspan="8" class="py-1.5 px-3 font-heading font-bold text-[11px] text-sa-navy uppercase tracking-wide">${groupTitle}</td>`;
+          tbody.appendChild(hdr);
+
+          arr.forEach((s, idx) => {
+            const leadPct = ((s.leads / totalLeads) * 100).toFixed(1) + '%';
+            const cvr = s.leads > 0 ? ((s.closedSts.size / s.leads) * 100).toFixed(1) + '%' : '0%';
+            const revPerLead = s.leads > 0 ? formatVND(s.rev / s.leads) : '0';
+            const safeSrc = (s.source || '').replace(/'/g, "\\'");
+            const subList = Object.values(s.subs).sort((a, b) => b.leads - a.leads || b.rev - a.rev);
+            const hasExpand = subList.length > 1 || (subList.length === 1 && subList[0].name.toUpperCase() !== s.source.toUpperCase());
+            const chKey = 'ch_' + (isPaidMarketingSource(s.source) ? 'p_' : 'o_') + idx;
+            const paidBadge = getChannelPaidBadgeHtml(s.source);
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-yellow-50/50 transition cursor-pointer';
+            tr.title = hasExpand ? 'Bấm ▸ để bung chi tiết từng nguồn nhỏ, bấm tên để lọc, bấm 🔍 Xem DS' : 'Bấm tên để lọc toàn bộ báo cáo hoặc bấm 🔍 Xem DS';
+            tr.innerHTML = `
+              <td class="py-2.5 px-3 font-semibold text-sa-navy">
+                <div class="flex items-start justify-between gap-1.5">
+                  <div class="min-w-0 flex items-start gap-1.5">
+                    ${hasExpand
+                      ? `<button type="button" onclick="event.stopPropagation(); toggleChannelSubGroup('${chKey}')" class="mt-0.5 w-4 h-4 rounded bg-sa-navy/10 hover:bg-sa-navy hover:text-sa-gold text-sa-navy text-[10px] font-bold flex items-center justify-center shrink-0" title="Bấm để xem ${subList.length} nguồn nhỏ"><span data-arrow-ch="${chKey}">${_channelSubExpandedAll ? '▾' : '▸'}</span></button>`
+                      : `<span class="w-4 inline-block shrink-0"></span>`
+                    }
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="hover:underline font-bold" onclick="setFilter('source', '${safeSrc}')">${s.source}</span>
+                        ${paidBadge}
+                        ${hasExpand ? `<span class="text-[9.5px] text-slate-400 font-normal">(${subList.length} nguồn nhỏ)</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="event.stopPropagation(); openEntityDrillDownModal('SOURCE', '${safeSrc}')" class="px-1.5 py-0.5 rounded bg-sa-navy/10 hover:bg-sa-navy hover:text-sa-gold text-sa-navy text-[9.5px] font-bold transition shrink-0">🔍 Xem DS</button>
+                </div>
+              </td>
+              <td class="py-2.5 px-2 text-right font-semibold">${formatNumber(s.leads)}</td>
+              <td class="py-2.5 px-2 text-right font-medium text-slate-500">${leadPct}</td>
+              <td class="py-2.5 px-2 text-right">${formatNumber(s.cared)}</td>
+              <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNumber(s.closedSts.size)}</td>
+              <td class="py-2.5 px-2 text-right font-bold text-emerald-700">${cvr}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-sa-navy bg-yellow-50/30">${formatVND(s.rev)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-600">${revPerLead}</td>
+            `;
+            tbody.appendChild(tr);
+
+            if (hasExpand) {
+              subList.forEach(sub => {
+                const subPct = ((sub.leads / totalLeads) * 100).toFixed(1) + '%';
+                const subCvr = sub.leads > 0 ? ((sub.closedSts.size / sub.leads) * 100).toFixed(1) + '%' : '0%';
+                const subRpl = sub.leads > 0 ? formatVND(sub.rev / sub.leads) : '0';
+                const subTr = document.createElement('tr');
+                subTr.setAttribute('data-parent-ch', chKey);
+                subTr.className = (_channelSubExpandedAll ? '' : 'hidden ') + 'bg-slate-50/80 hover:bg-blue-50/40 text-[11px] text-slate-600 transition';
+                subTr.innerHTML = `
+                  <td class="py-1.5 pl-9 pr-3 text-slate-600"><span class="text-slate-400 mr-1">↳</span>${sub.name}</td>
+                  <td class="py-1.5 px-2 text-right">${formatNumber(sub.leads)}</td>
+                  <td class="py-1.5 px-2 text-right text-slate-400">${subPct}</td>
+                  <td class="py-1.5 px-2 text-right">${formatNumber(sub.cared)}</td>
+                  <td class="py-1.5 px-2 text-right font-semibold text-slate-700">${formatNumber(sub.closedSts.size)}</td>
+                  <td class="py-1.5 px-2 text-right font-semibold text-emerald-700">${subCvr}</td>
+                  <td class="py-1.5 px-3 text-right font-semibold text-sa-navy">${formatVND(sub.rev)}</td>
+                  <td class="py-1.5 px-2 text-right text-slate-500">${subRpl}</td>
+                `;
+                tbody.appendChild(subTr);
+              });
+            }
+          });
+
+          const gt = calcGroupTot(arr);
+          const gtPct = ((gt.leads / totalLeads) * 100).toFixed(1) + '%';
+          const gtCvr = gt.leads > 0 ? ((gt.closedSts.size / gt.leads) * 100).toFixed(1) + '%' : '0%';
+          const gtRpl = gt.leads > 0 ? formatVND(gt.rev / gt.leads) : '0';
+          const subTotTr = document.createElement('tr');
+          subTotTr.className = subTotalCls + ' font-bold border-t border-slate-300';
+          subTotTr.innerHTML = `
+            <td class="py-2 px-3">${subTotalLabel}</td>
+            <td class="py-2 px-2 text-right">${formatNumber(gt.leads)}</td>
+            <td class="py-2 px-2 text-right">${gtPct}</td>
+            <td class="py-2 px-2 text-right">${formatNumber(gt.cared)}</td>
+            <td class="py-2 px-2 text-right">${formatNumber(gt.closedSts.size)}</td>
+            <td class="py-2 px-2 text-right">${gtCvr}</td>
+            <td class="py-2 px-3 text-right">${formatVND(gt.rev)}</td>
+            <td class="py-2 px-2 text-right">${gtRpl}</td>
           `;
-          tbody.appendChild(tr);
-        });
+          tbody.appendChild(subTotTr);
+        };
+
+        appendGroup('I. NHÓM KÊNH TRẢ PHÍ (PAID ADS)', paidList, 'Tổng Nhóm Tốn Phí (Paid)', 'bg-amber-50/80 text-sa-navy');
+        appendGroup('II. NHÓM NGUỒN KHÔNG TỐN PHÍ (ORGANIC & HỆ SINH THÁI)', orgList, 'Tổng Nhóm Không Tốn Phí (Organic)', 'bg-emerald-50/80 text-emerald-900');
+
+        const grand = calcGroupTot(allList);
+        const grandCvr = grand.leads > 0 ? ((grand.closedSts.size / grand.leads) * 100).toFixed(1) + '%' : '0%';
+        const grandRpl = grand.leads > 0 ? formatVND(grand.rev / grand.leads) : '0';
+        const grandTr = document.createElement('tr');
+        grandTr.className = 'bg-sa-navy text-white font-heading font-bold border-t-2 border-sa-gold';
+        grandTr.innerHTML = `
+          <td class="py-2.5 px-3 text-sa-gold uppercase">TỔNG TOÀN HỆ THỐNG</td>
+          <td class="py-2.5 px-2 text-right">${formatNumber(grand.leads)}</td>
+          <td class="py-2.5 px-2 text-right">100,0%</td>
+          <td class="py-2.5 px-2 text-right">${formatNumber(grand.cared)}</td>
+          <td class="py-2.5 px-2 text-right">${formatNumber(grand.closedSts.size)}</td>
+          <td class="py-2.5 px-2 text-right text-sa-gold">${grandCvr}</td>
+          <td class="py-2.5 px-3 text-right text-sa-gold">${formatVND(grand.rev)}</td>
+          <td class="py-2.5 px-2 text-right">${grandRpl}</td>
+        `;
+        tbody.appendChild(grandTr);
       }
 
+      const list = [...allList].sort((a, b) => b.leads - a.leads);
       const top6 = list.slice(0, 6);
       if (chartInstances.channelLeads) chartInstances.channelLeads.destroy();
       const canvasLeads = document.getElementById('chartChannelLeadsDoughnut');
@@ -9455,9 +9990,8 @@
       const stPageMap = {};
 
       (cares || []).forEach(c => {
-        const sLow = (c.s || '').toLowerCase();
-        const isFb = sLow.includes('fb') || sLow.includes('facebook') || sLow.includes('page') || sLow.includes('mess') || !!c.pg;
-        let pgName = c.pg ? ('📘 ' + c.pg) : (isFb ? '📘 FB Ads (Chưa gắn mã Page phụ)' : '🌐 Kênh Khác (GG / TikTok / Zalo / Nội bộ)');
+        const isFb = isFacebookChannel(c.s) || !!c.pg;
+        let pgName = c.pg ? ('📘 ' + c.pg) : (isFb ? '📘 FACEBOOK (Chưa gắn mã Page phụ)' : '🌐 Kênh Khác (GOOGLE / TIKTOK / Organic)');
         if (!pgMap[pgName]) {
           pgMap[pgName] = { name: pgName, leads: 0, totCalls: 0, succCalls: 0, hen: 0, arr: 0, closedSts: new Set(), rev: 0 };
         }
@@ -9474,7 +10008,7 @@
       });
 
       (invs || []).forEach(i => {
-        const pgName = stPageMap[i.st] || ((i.s && (i.s.toLowerCase().includes('fb') || i.s.toLowerCase().includes('page'))) ? '📘 FB Ads (Chưa gắn mã Page phụ)' : '🌐 Kênh Khác (GG / TikTok / Zalo / Nội bộ)');
+        const pgName = stPageMap[i.st] || (isFacebookChannel(i.s) ? '📘 FACEBOOK (Chưa gắn mã Page phụ)' : '🌐 Kênh Khác (GOOGLE / TIKTOK / Organic)');
         if (!pgMap[pgName]) {
           pgMap[pgName] = { name: pgName, leads: 0, totCalls: 0, succCalls: 0, hen: 0, arr: 0, closedSts: new Set(), rev: 0 };
         }
@@ -9503,7 +10037,6 @@
             <td class="py-2 px-2 text-right text-slate-500">${sharePct}</td>
             <td class="py-2 px-2 text-right font-semibold text-indigo-800 bg-indigo-50/30">${pickupPct} <span class="text-[9.5px] text-slate-400">(${formatNumber(r.succCalls)}/${formatNumber(r.totCalls)})</span></td>
             <td class="py-2 px-2 text-right">${formatNumber(r.hen)}</td>
-            <td class="py-2 px-2 text-right font-semibold text-blue-800">${formatNumber(r.arr)}</td>
             <td class="py-2 px-2 text-right font-bold text-slate-800">${formatNumber(closedCount)}</td>
             <td class="py-2 px-2 text-right font-bold text-emerald-700 bg-emerald-50/30">${cvrPct}</td>
             <td class="py-2 px-3 text-right font-bold text-sa-navy bg-yellow-50/30">${formatVND(r.rev)}</td>
@@ -9566,7 +10099,6 @@
             <td class="py-2 px-2 text-right font-semibold">${formatNumber(r.leads)}</td>
             <td class="py-2 px-2 text-right text-slate-500">${sharePct}</td>
             <td class="py-2 px-2 text-right font-semibold text-indigo-800 bg-indigo-50/30">${pickupPct} <span class="text-[9.5px] text-slate-400">(${formatNumber(r.succCalls)}/${formatNumber(r.totCalls)})</span></td>
-            <td class="py-2 px-2 text-right font-semibold text-blue-800">${formatNumber(r.arr)}</td>
             <td class="py-2 px-2 text-right font-bold text-slate-800">${formatNumber(closedCount)}</td>
             <td class="py-2 px-2 text-right font-bold text-emerald-700 bg-emerald-50/30">${cvrPct}</td>
             <td class="py-2 px-3 text-right font-bold text-sa-navy bg-yellow-50/30">${formatVND(r.rev)}</td>
@@ -9664,7 +10196,6 @@
           tr.innerHTML = `
             <td class="py-2.5 px-3 font-semibold text-sa-navy hover:underline" onclick="setFilter('branch', '${b.branch}')">${b.branch}</td>
             <td class="py-2.5 px-2 text-right">${formatNumber(b.leads)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-emerald-700">${formatNumber(b.arrived)}</td>
             <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNumber(b.closedSts.size)}</td>
             <td class="py-2.5 px-2 text-right font-bold text-emerald-700">${cvr}</td>
             <td class="py-2.5 px-3 text-right font-bold text-sa-navy bg-yellow-50/30">${formatVND(b.rev)}</td>
@@ -9965,7 +10496,7 @@
         ``,
         `3️⃣ CẢNH BÁO & CƠ HỘI DOANH THU NGẮN HẠN (CAC = 0Đ):`,
         `- 🚨 Lead mới chờ gọi (0 care): ${formatNumber(uncaredCount)} lead | K.Nghe/Thuê bao: ${formatNumber(noAnswerCount)} lead`,
-        `- 🔥 Lead nóng đã hẹn lịch chưa đóng tiền: ${formatNumber(hotUnpaidCount)} khách (${formatNumber(arrivedUnpaidCount)} khách đã đến trường)`,
+        `- 🔥 Lead nóng đã hẹn lịch chưa đóng tiền: ${formatNumber(hotUnpaidCount)} khách`,
         `- 💰 Công nợ học phí đợt 2+ cần thu: ${formatVND(totalDebt)} đ (${formatNumber(recs.length)} HV) | Tiềm năng Upsell: ${formatNumber(upsells.length)} HV`,
         `🔗 Xem chi tiết trực tiếp: https://quantri.hethongseoulacademy.edu.vn/`
       ].join('\n');
@@ -10334,7 +10865,7 @@
                   <div class="border border-blue-200 rounded-xl overflow-hidden">
                     <div class="bg-sa-navy text-white px-4 py-2 font-heading font-bold flex items-center justify-between">
                       <span>📞 2. HỒ SƠ CHĂM SÓC LEAD SALECARE (${cares.length} hồ sơ)</span>
-                      <span class="text-sa-gold text-[11px]">Đã loại trừ HAB &amp; OFFLINE ACTIVE</span>
+                      <span class="text-sa-gold text-[11px]">Đã loại trừ HAB, OFFLINE ACTIVE &amp; GOOGLE ADS (TOOL)</span>
                     </div>
                     <div class="overflow-x-auto">
                       <table class="min-w-full text-xs text-left divide-y divide-slate-200">
@@ -11038,9 +11569,8 @@
         if (dimType === 'SALE') return (c.sale || 'Chưa gán') === dimValue;
         if (dimType === 'SOURCE') return (c.s || 'Khác') === dimValue;
         if (dimType === 'FANPAGE') {
-          const sLow = (c.s || '').toLowerCase();
-          const isFb = sLow.includes('fb') || sLow.includes('facebook') || sLow.includes('page') || sLow.includes('mess') || !!c.pg;
-          const pgName = c.pg ? ('📘 ' + c.pg) : (isFb ? '📘 FB Ads (Chưa gắn mã Page phụ)' : '🌐 Kênh Khác (GG / TikTok / Zalo / Nội bộ)');
+          const isFb = isFacebookChannel(c.s) || !!c.pg;
+          const pgName = c.pg ? ('📘 ' + c.pg) : (isFb ? '📘 FACEBOOK (Chưa gắn mã Page phụ)' : '🌐 Kênh Khác (GOOGLE / TIKTOK / Organic)');
           return pgName === dimValue;
         }
         if (dimType === 'CAMPAIGN') {
